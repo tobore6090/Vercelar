@@ -1,0 +1,122 @@
+<svg
+  width="500"
+  height="500"
+  viewBox="0 0 500 500"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-labelledby="title desc"
+>
+  <title id="title">Vercelar Logo</title>
+  <desc id="desc">A gold hexagon logo with a rotating circular emblem and the word Vercelar.</desc>
+
+  <style>
+    .gold {
+      stroke: #d6a72f;
+      fill: none;
+    }
+
+    .gold-fill {
+      fill: #d6a72f;
+    }
+
+    .text {
+      fill: #d6a72f;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .center-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rotateLeftRight 3.5s ease-in-out infinite;
+    }
+
+    @keyframes rotateLeftRight {
+      0% {
+        transform: rotateY(0deg);
+      }
+      50% {
+        transform: rotateY(180deg);
+      }
+      100% {
+        transform: rotateY(360deg);
+      }
+    }
+  </style>
+
+  <!-- Transparent background: intentionally no background rectangle -->
+
+  <!-- Outer Hexagon -->
+  <polygon
+    points="250,45 402,135 402,315 250,405 98,315 98,135"
+    class="gold"
+    stroke-width="6"
+    stroke-linejoin="round"
+  />
+
+  <!-- Rotating Center Badge -->
+  <g class="center-spin">
+    <!-- Outer Circle -->
+    <circle
+      cx="250"
+      cy="175"
+      r="92"
+      class="gold"
+      stroke-width="6"
+    />
+
+    <!-- Inner Icon Mark -->
+    <g transform="translate(0, -3)">
+      <!-- Roof / Abstract Vercelar Mark -->
+      <path
+        d="M250 124 L292 154 L208 154 Z"
+        class="gold-fill"
+      />
+
+      <!-- Columns -->
+      <rect x="218" y="168" width="11" height="35" rx="1" class="gold-fill" />
+      <rect x="244.5" y="168" width="11" height="35" rx="1" class="gold-fill" />
+      <rect x="271" y="168" width="11" height="35" rx="1" class="gold-fill" />
+
+      <!-- Base -->
+      <rect x="207" y="207" width="86" height="9" rx="1.5" class="gold-fill" />
+      <rect x="198" y="219" width="104" height="8" rx="1.5" class="gold-fill" />
+    </g>
+  </g>
+
+  <!-- Brand Name -->
+  <text
+    x="250"
+    y="305"
+    text-anchor="middle"
+    class="text"
+    font-size="40"
+  >
+    VERCELAR
+  </text>
+
+  <!-- Small Standard Divider Line -->
+  <line
+    x1="170"
+    y1="330"
+    x2="330"
+    y2="330"
+    class="gold"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+
+  <!-- Optional Submark -->
+  <text
+    x="350"
+    y="465"
+    text-anchor="middle"
+    class="text"
+    font-size="12"
+    letter-spacing="5"
+  >
+   <!-- Tokenizing Real Estate -->
+  </text>
+</svg>
