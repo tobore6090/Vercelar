@@ -2,9 +2,21 @@
   {
     "walletAddress": "0xd98e7dfba777fcc69657d642b4aa57815096aa2a",
     "email": "tobore6090@gmail.com",
-    "amount": "1",
-    "submittedAt": "2026-07-30T12:48:28.881Z",
-    "status": "submitted",
-    "updatedAt": "2026-07-30T12:48:28.881Z"
+    "amount": "0.1",
+    "submittedAt": "2026-08-03T10:46:31.376Z",
+    "status": "interest_submitted",
+    "updatedAt": "2026-08-03T10:46:31.376Z",
+    "interested": true,
+    "paymentClaimed": false,
+    "paymentTxHash": null,
+    "paymentClaimedAt": "2026-07-31T15:04:40.670Z"
+  },
+  {
+    "walletAddress": "0x1111111111111111111111111111111111111111",
+    "interested": true,
+    "amount": "0.1",
+    "submittedAt": "2026-07-31T14:32:41.106Z",
+    "paymentClaimed": false,
+    "status": "interest_submitted"
   }
 ]

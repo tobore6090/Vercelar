@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vercelar Property Offering</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #030303;
+      --panel: rgba(18, 18, 18, 0.94);
+      --panel-soft: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.12);
+      --gold: #d6a93a;
+      --gold-bright: #facc15;
+      --orange: #ff6a2a;
+      --green: #00e17a;
+      --red: #ff4d4d;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.66);
+      --dim: rgba(255, 255, 255, 0.44);
+      --shadow: 0 28px 90px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 16%, rgba(214, 169, 58, 0.14), transparent 26%),
+        radial-gradient(circle at 86% 28%, rgba(255, 106, 42, 0.14), transparent 25%),
+        linear-gradient(rgba(214, 169, 58, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214, 169, 58, 0.055) 1px, transparent 1px),
+        #030303;
+      background-size: 100% 100%, 100% 100%, 78px 46px, 78px 46px, auto;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.72) 70%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.92));
+      z-index: 0;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1320px);
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+
+    .navbar {
+      min-height: 72px;
+      margin-bottom: 50px;
+      padding: 8px 14px 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 169, 58, 0.28);
+      background: linear-gradient(180deg, rgba(30, 30, 30, 0.96), rgba(12, 12, 12, 0.96));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      min-width: 220px;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .brand span {
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-actions a {
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 850;
+      transition: color 0.2s ease;
+    }
+
+    .nav-actions a:hover {
+      color: var(--gold-bright);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 42px;
+      align-items: start;
+    }
+
+    .hero-copy {
+      position: sticky;
+      top: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 169, 58, 0.32);
+      background: rgba(214, 169, 58, 0.08);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5vw, 72px);
+      line-height: 1.05;
+      letter-spacing: -0.07em;
+      font-weight: 950;
+      margin-bottom: 22px;
+    }
+
+    .summary-text {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 640px;
+    }
+
+    .notice-box {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(214, 169, 58, 0.28);
+      background: rgba(214, 169, 58, 0.08);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012)),
+        var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 28px 30px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .property-title h2 {
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+      margin-bottom: 8px;
+    }
+
+    .property-title p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .status-pill {
+      min-width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0, 225, 122, 0.1);
+      border: 1px solid rgba(0, 225, 122, 0.24);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .property-visual {
+      min-height: 220px;
+      background:
+        linear-gradient(135deg, rgba(214, 169, 58, 0.24), rgba(255, 106, 42, 0.1)),
+        radial-gradient(circle at 22% 22%, rgba(255, 255, 255, 0.25), transparent 18%),
+        linear-gradient(120deg, #161616, #080808);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .property-visual::before {
+      content: "";
+      position: absolute;
+      inset: 34px;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background:
+        linear-gradient(90deg, transparent 0 18%, rgba(255,255,255,0.08) 18% 19%, transparent 19% 38%, rgba(255,255,255,0.08) 38% 39%, transparent 39% 58%, rgba(255,255,255,0.08) 58% 59%, transparent 59% 78%, rgba(255,255,255,0.08) 78% 79%, transparent 79%),
+        linear-gradient(0deg, transparent 0 22%, rgba(255,255,255,0.07) 22% 23%, transparent 23% 46%, rgba(255,255,255,0.07) 46% 47%, transparent 47% 70%, rgba(255,255,255,0.07) 70% 71%, transparent 71%);
+    }
+
+    .property-visual::after {
+      content: "Tokenized Property Offering";
+      position: absolute;
+      left: 34px;
+      bottom: 28px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.54);
+      color: var(--gold-bright);
+      border: 1px solid rgba(214, 169, 58, 0.3);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .metrics {
+      padding: 26px 30px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .metric {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--panel-soft);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--dim);
+      font-size: 12px;
+      font-weight: 850;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .metric strong {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 950;
+    }
+
+    .metric strong.gold {
+      color: var(--gold-bright);
+    }
+
+    .metric strong.green {
+      color: var(--green);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.92fr;
+      gap: 0;
+    }
+
+    .details-column,
+    .payment-column {
+      padding: 30px;
+    }
+
+    .details-column {
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 950;
+      letter-spacing: -0.035em;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .info-row strong {
+      color: #ffffff;
+      text-align: right;
+    }
+
+    .payment-card {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid rgba(214, 169, 58, 0.28);
+      background: rgba(214, 169, 58, 0.07);
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 13px;
+      font-weight: 850;
+      margin-bottom: 8px;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.32);
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: rgba(214, 169, 58, 0.55);
+      box-shadow: 0 0 0 3px rgba(214, 169, 58, 0.08);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 10px;
+    }
+
+    .allocation-preview {
+      margin: 18px 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .preview-row strong {
+      color: #ffffff;
+      text-align: right;
+    }
+
+    .preview-row .green {
+      color: var(--green);
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      min-height: 48px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 950;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #050505;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold-bright);
+      border: 1px solid rgba(214, 169, 58, 0.42);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status-message {
+      min-height: 20px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .status-message.success {
+      color: var(--green);
+    }
+
+    .status-message.error {
+      color: #ff8989;
+    }
+
+    .tx-history {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tx-history h4 {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .tx-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    @media (max-width: 1040px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        position: static;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .details-column {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        padding: 20px 14px 56px;
+      }
+
+      .navbar {
+        border-radius: 24px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+      }
+
+      .brand {
+        justify-content: center;
+      }
+
+      .nav-actions {
+        justify-content: center;
+      }
+
+      .hero {
+        gap: 28px;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+
+      .panel-header,
+      .details-column,
+      .payment-column {
+        padding: 22px;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+
+      .button-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="navbar">
+      <a class="brand" href="index.html" aria-label="Go to Vercelar homepage">
+        <img src="Vercelar-Navlogo.png" alt="Vercelar logo">
+        <span>Vercelar</span>
+      </a>
+
+      <nav class="nav-actions" aria-label="Property offering navigation">
+        <a href="index.html">Campaign</a>
+        <a href="demo.html">Exchange Demo</a>
+        <a href="litepaper.html">Litepaper</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Initial Property Offering</div>
+        <h1>Reserve interest in upcoming tokenized properties.</h1>
+        <p class="summary-text">
+          This page lets interested users review an about-to-be-listed property, enter a proposed participation amount, and approve payment through MetaMask or another injected wallet.
+        </p>
+
+        <div class="notice-box">
+          <strong>Important:</strong> This page is a front-end payment flow. For production, Vercelar should connect every payment to backend verification, KYC eligibility, legal disclosures, investor limits, and transaction confirmation before allocating any property token rights.
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="property-title">
+            <h2 id="propertyName">Paris Haussmann Residence</h2>
+            <p id="propertyShort">Prime residential asset proposed for tokenization under the PAR-HAUS property token.</p>
+          </div>
+          <div class="status-pill">Pre-Listing</div>
+        </div>
+
+        <div class="property-visual"></div>
+
+        <div class="metrics">
+          <div class="metric">
+            <span>Property Worth</span>
+            <strong id="propertyWorth">$8.4M</strong>
+          </div>
+          <div class="metric">
+            <span>Tokenized Portion</span>
+            <strong id="tokenizedPercent">30%</strong>
+          </div>
+          <div class="metric">
+            <span>IPO Discount</span>
+            <strong class="green" id="discountPercent">15%</strong>
+          </div>
+          <div class="metric">
+            <span>Offering Symbol</span>
+            <strong class="gold" id="tokenSymbol">PAR-HAUS</strong>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="details-column">
+            <h3>Property Description</h3>
+            <p class="description" id="propertyDescription">
+              Paris Haussmann Residence is a proposed prime residential property concept located in a high-demand urban market. The property is presented as a curated example of Vercelar's intended pre-listing tokenization flow, where a fixed portion of the property value may be tokenized after due diligence, legal review, and approval.
+            </p>
+
+            <div class="info-list">
+              <div class="info-row">
+                <span>Location</span>
+                <strong id="propertyLocation">Paris, France</strong>
+              </div>
+              <div class="info-row">
+                <span>Property Type</span>
+                <strong id="propertyType">Prime Residential</strong>
+              </div>
+              <div class="info-row">
+                <span>Total Property Worth</span>
+                <strong id="worthVerbose">$8,400,000</strong>
+              </div>
+              <div class="info-row">
+                <span>Value Being Tokenized</span>
+                <strong id="tokenizedValue">$2,520,000</strong>
+              </div>
+              <div class="info-row">
+                <span>Standard Token Price</span>
+                <strong id="standardTokenPrice">$10.00</strong>
+              </div>
+              <div class="info-row">
+                <span>Initial Offering Price</span>
+                <strong id="discountTokenPrice">$8.50</strong>
+              </div>
+              <div class="info-row">
+                <span>Maximum Discount Rule</span>
+                <strong>Not more than 20%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-column">
+            <div class="payment-card">
+              <h3>Proposed Participation</h3>
+
+              <div class="field-group">
+                <label for="propertySelect">Select property</label>
+                <select id="propertySelect" class="select">
+                  <option value="paris">PAR-HAUS - Paris Haussmann Residence</option>
+                  <option value="london">LDN-MAYF - London Mayfair Office</option>
+                  <option value="miami">MIA-BAY - Miami Bayfront Residences</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="usdAmount">Proposed amount in USD</label>
+                <div class="input-row">
+                  <input id="usdAmount" class="input" type="number" min="50" step="10" value="500" placeholder="Enter amount">
+                  <select id="paymentCurrency" class="select">
+                    <option value="ETH">ETH</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="allocation-preview">
+                <div class="preview-row">
+                  <span>Estimated ETH payment</span>
+                  <strong id="estimatedEth">0.1667 ETH</strong>
+                </div>
+                <div class="preview-row">
+                  <span>Estimated token allocation</span>
+                  <strong id="estimatedTokens">58.82 PAR-HAUS</strong>
+                </div>
+                <div class="preview-row">
+                  <span>Discount applied</span>
+                  <strong class="green" id="discountApplied">15%</strong>
+                </div>
+                <div class="preview-row">
+                  <span>Receiving wallet</span>
+                  <strong id="shortTreasury">0x34Be...7773</strong>
+                </div>
+              </div>
+
+              <div class="button-row">
+                <button id="connectWalletBtn" class="btn btn-secondary" type="button">Connect Wallet</button>
+                <button id="payBtn" class="btn btn-primary" type="button" disabled>Approve Payment</button>
+              </div>
+
+              <p id="statusMessage" class="status-message">Connect your wallet to continue.</p>
+
+              <div class="tx-history" id="txHistory" hidden>
+                <h4>Last submitted transaction</h4>
+                <div class="tx-item" id="lastTx"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script>
+    // =========================
+    // Vercelar Property Offering Config
+    // =========================
+
+    const TREASURY_ADDRESS = "0x34Be3E5592b1Cab5CdAd492b2e2E2466abFB7773";
+
+    // Base Mainnet. For testnet, replace with Base Sepolia values:
+    // CHAIN_ID_HEX = "0x14a34";
+    // CHAIN_NAME = "Base Sepolia";
+    // RPC_URL = "https://sepolia.base.org";
+    // BLOCK_EXPLORER = "https://sepolia.basescan.org";
+    const CHAIN_ID_HEX = "0x2105";
+    const CHAIN_NAME = "Base";
+    const RPC_URL = "https://mainnet.base.org";
+    const BLOCK_EXPLORER = "https://basescan.org";
+
+    // Static estimate for demo only. In production, fetch this from a trusted oracle/API.
+    const ETH_USD_PRICE = 3000;
+
+    const properties = {
+      paris: {
+        name: "Paris Haussmann Residence",
+        short: "Prime residential asset proposed for tokenization under the PAR-HAUS property token.",
+        symbol: "PAR-HAUS",
+        location: "Paris, France",
+        type: "Prime Residential",
+        worth: 8400000,
+        tokenizedPercent: 30,
+        discountPercent: 15,
+        standardTokenPrice: 10,
+        description: "Paris Haussmann Residence is a proposed prime residential property concept located in a high-demand urban market. The property is presented as a curated example of Vercelar's intended pre-listing tokenization flow, where a fixed portion of the property value may be tokenized after due diligence, legal review, and approval."
+      },
+      london: {
+        name: "London Mayfair Office",
+        short: "Premium commercial office asset proposed for tokenization under the LDN-MAYF property token.",
+        symbol: "LDN-MAYF",
+        location: "London, United Kingdom",
+        type: "Commercial Office",
+        worth: 14200000,
+        tokenizedPercent: 25,
+        discountPercent: 12,
+        standardTokenPrice: 10,
+        description: "London Mayfair Office is a proposed commercial real estate opportunity designed to represent Vercelar's future institutional property onboarding flow. A defined portion of the asset value may be tokenized after legal structuring, valuation review, and platform approval."
+      },
+      miami: {
+        name: "Miami Bayfront Residences",
+        short: "Bayfront residential asset proposed for tokenization under the MIA-BAY property token.",
+        symbol: "MIA-BAY",
+        location: "Miami, United States",
+        type: "Luxury Residential",
+        worth: 11800000,
+        tokenizedPercent: 20,
+        discountPercent: 18,
+        standardTokenPrice: 10,
+        description: "Miami Bayfront Residences is a proposed luxury residential property concept in a high-demand coastal market. This listing demonstrates how Vercelar may present early access opportunities before a property enters final tokenization and listing approval."
+      }
+    };
+
+    let selectedKey = "paris";
+    let connectedAccount = null;
+
+    const propertySelect = document.getElementById("propertySelect");
+    const usdAmount = document.getElementById("usdAmount");
+    const connectWalletBtn = document.getElementById("connectWalletBtn");
+    const payBtn = document.getElementById("payBtn");
+    const statusMessage = document.getElementById("statusMessage");
+    const txHistory = document.getElementById("txHistory");
+    const lastTx = document.getElementById("lastTx");
+
+    function formatUSD(value) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function formatUSD2(value) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(value);
+    }
+
+    function shortAddress(address) {
+      return address.slice(0, 6) + "..." + address.slice(-4);
+    }
+
+    function getSelectedProperty() {
+      const raw = properties[selectedKey];
+      const safeDiscount = Math.min(Number(raw.discountPercent), 20);
+      const discountedTokenPrice = raw.standardTokenPrice * (1 - safeDiscount / 100);
+      return {
+        ...raw,
+        discountPercent: safeDiscount,
+        tokenizedValue: raw.worth * (raw.tokenizedPercent / 100),
+        discountedTokenPrice
+      };
+    }
+
+    function updatePropertyUI() {
+      const item = getSelectedProperty();
+
+      document.getElementById("propertyName").textContent = item.name;
+      document.getElementById("propertyShort").textContent = item.short;
+      document.getElementById("propertyWorth").textContent = formatUSD(item.worth).replace(".00", "");
+      document.getElementById("tokenizedPercent").textContent = item.tokenizedPercent + "%";
+      document.getElementById("discountPercent").textContent = item.discountPercent + "%";
+      document.getElementById("tokenSymbol").textContent = item.symbol;
+      document.getElementById("propertyDescription").textContent = item.description;
+      document.getElementById("propertyLocation").textContent = item.location;
+      document.getElementById("propertyType").textContent = item.type;
+      document.getElementById("worthVerbose").textContent = formatUSD(item.worth);
+      document.getElementById("tokenizedValue").textContent = formatUSD(item.tokenizedValue);
+      document.getElementById("standardTokenPrice").textContent = formatUSD2(item.standardTokenPrice);
+      document.getElementById("discountTokenPrice").textContent = formatUSD2(item.discountedTokenPrice);
+      document.getElementById("discountApplied").textContent = item.discountPercent + "%";
+      document.getElementById("shortTreasury").textContent = shortAddress(TREASURY_ADDRESS);
+
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const item = getSelectedProperty();
+      const usd = Math.max(Number(usdAmount.value || 0), 0);
+      const eth = usd / ETH_USD_PRICE;
+      const tokenEstimate = usd / item.discountedTokenPrice;
+
+      document.getElementById("estimatedEth").textContent = eth.toFixed(6) + " ETH";
+      document.getElementById("estimatedTokens").textContent = tokenEstimate.toFixed(2) + " " + item.symbol;
+    }
+
+    function setStatus(message, type) {
+      statusMessage.textContent = message;
+      statusMessage.className = "status-message";
+      if (type) statusMessage.classList.add(type);
+    }
+
+    async function ensureBaseNetwork() {
+      if (!window.ethereum) return;
+
+      const currentChainId = await window.ethereum.request({ method: "eth_chainId" });
+      if (currentChainId === CHAIN_ID_HEX) return;
+
+      try {
+        await window.ethereum.request({
+          method: "wallet_switchEthereumChain",
+          params: [{ chainId: CHAIN_ID_HEX }]
+        });
+      } catch (switchError) {
+        if (switchError.code === 4902) {
+          await window.ethereum.request({
+            method: "wallet_addEthereumChain",
+            params: [{
+              chainId: CHAIN_ID_HEX,
+              chainName: CHAIN_NAME,
+              nativeCurrency: {
+                name: "ETH",
+                symbol: "ETH",
+                decimals: 18
+              },
+              rpcUrls: [RPC_URL],
+              blockExplorerUrls: [BLOCK_EXPLORER]
+            }]
+          });
+        } else {
+          throw switchError;
+        }
+      }
+    }
+
+    async function connectWallet() {
+      if (!window.ethereum) {
+        setStatus("No injected wallet found. Please install MetaMask or use a wallet-enabled browser.", "error");
+        return;
+      }
+
+      try {
+        const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+        connectedAccount = accounts[0];
+        connectWalletBtn.textContent = shortAddress(connectedAccount);
+        payBtn.disabled = false;
+        setStatus("Wallet connected. Review the amount and approve payment when ready.", "success");
+      } catch (error) {
+        setStatus(error.message || "Wallet connection was rejected.", "error");
+      }
+    }
+
+    async function submitPayment() {
+      if (!window.ethereum) {
+        setStatus("No wallet found. Please install MetaMask or use a wallet-enabled browser.", "error");
+        return;
+      }
+
+      if (!connectedAccount) {
+        await connectWallet();
+        if (!connectedAccount) return;
+      }
+
+      const item = getSelectedProperty();
+      const usd = Number(usdAmount.value || 0);
+
+      if (!usd || usd < 50) {
+        setStatus("Please enter a proposed amount of at least $50.", "error");
+        return;
+      }
+
+      const ethAmount = usd / ETH_USD_PRICE;
+      const tokenEstimate = usd / item.discountedTokenPrice;
+
+      try {
+        payBtn.disabled = true;
+        setStatus("Opening wallet. Please review and approve the transaction.");
+
+        await ensureBaseNetwork();
+
+        const provider = new ethers.BrowserProvider(window.ethereum);
+        const signer = await provider.getSigner();
+
+        const tx = await signer.sendTransaction({
+          to: TREASURY_ADDRESS,
+          value: ethers.parseEther(ethAmount.toFixed(18))
+        });
+
+        const record = {
+          property: item.symbol,
+          propertyName: item.name,
+          usdAmount: usd,
+          ethAmount: ethAmount,
+          estimatedTokens: tokenEstimate,
+          txHash: tx.hash,
+          wallet: connectedAccount,
+          createdAt: new Date().toISOString()
+        };
+
+        localStorage.setItem("vercelar_last_property_payment", JSON.stringify(record));
+
+        txHistory.hidden = false;
+        lastTx.innerHTML = `
+          <strong>Property:</strong> ${record.property}<br>
+          <strong>Amount:</strong> ${formatUSD2(record.usdAmount)} / ${record.ethAmount.toFixed(6)} ETH<br>
+          <strong>Estimated Tokens:</strong> ${record.estimatedTokens.toFixed(2)} ${record.property}<br>
+          <strong>Tx:</strong> <a href="${BLOCK_EXPLORER}/tx/${record.txHash}" target="_blank" rel="noopener noreferrer">${record.txHash}</a>
+        `;
+
+        setStatus("Payment submitted. Transaction hash has been saved locally. Backend confirmation should verify the transaction before allocation.", "success");
+      } catch (error) {
+        setStatus(error.message || "Payment was rejected or failed.", "error");
+      } finally {
+        payBtn.disabled = false;
+      }
+    }
+
+    propertySelect.addEventListener("change", function () {
+      selectedKey = propertySelect.value;
+      updatePropertyUI();
+    });
+
+    usdAmount.addEventListener("input", updatePreview);
+    connectWalletBtn.addEventListener("click", connectWallet);
+    payBtn.addEventListener("click", submitPayment);
+
+    updatePropertyUI();
+
+    const savedTx = localStorage.getItem("vercelar_last_property_payment");
+    if (savedTx) {
+      try {
+        const record = JSON.parse(savedTx);
+        txHistory.hidden = false;
+        lastTx.innerHTML = `
+          <strong>Property:</strong> ${record.property}<br>
+          <strong>Amount:</strong> ${formatUSD2(record.usdAmount)} / ${Number(record.ethAmount).toFixed(6)} ETH<br>
+          <strong>Estimated Tokens:</strong> ${Number(record.estimatedTokens).toFixed(2)} ${record.property}<br>
+          <strong>Tx:</strong> <a href="${BLOCK_EXPLORER}/tx/${record.txHash}" target="_blank" rel="noopener noreferrer">${record.txHash}</a>
+        `;
+      } catch (_) {}
+    }
+  </script>
+</body>
+</html>

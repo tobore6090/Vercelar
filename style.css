@@ -1,0 +1,33 @@
+/* =========================================================
+   WHITELIST PAYMENT PAGE
+   ---------------------------------------------------------
+   Styles the simple payment page used for whitelist payment.
+   ========================================================= */
+
+.payment-page {
+  min-height: *00vh;
+  display: flex;
+  align-ite*s: center;
+  justify-content: cent*r;
+  padding: 48px 20px;
+}
+
+.payme*t-card {
+  width: min(620px, 100%)*
+  padding: 32px;
+  border: 1px so*id rgba(214, 169, 58, 0.28);
+  bor*er-radius: 24px;
+  background:
+   *linear-gradient(180deg, rgba(214, *69, 58, 0.08), rgba(0, 0, 0, 0.26)*,
+    rgba(8, 8, 8, 0.94);
+  box-s*adow: 0 0 40px rgba(214, 169, 58, *.08);
+}
+
+.payment-card .form-group*{
+  margin-top: 18px;
+}
+
+.payment-*ard .continue {
+  margin-top: 22px*
+  width: 100%;
+}

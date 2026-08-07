@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vercelar Litepaper | Tokenized Real Estate Infrastructure</title>
+  <style>
+    :root {
+      --bg: #030303;
+      --panel: rgba(18, 18, 18, 0.94);
+      --panel-2: rgba(28, 28, 28, 0.88);
+      --line: rgba(255, 255, 255, 0.1);
+      --line-gold: rgba(214, 169, 58, 0.34);
+      --gold: #d6a93a;
+      --gold-2: #facc15;
+      --orange: #ff6a2a;
+      --green: #00e17a;
+      --red: #ff4d4d;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.68);
+      --dim: rgba(255, 255, 255, 0.48);
+      --shadow: 0 30px 100px rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(214, 169, 58, 0.12), transparent 24%),
+        radial-gradient(circle at 86% 25%, rgba(255, 106, 42, 0.12), transparent 22%),
+        linear-gradient(rgba(214, 169, 58, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214, 169, 58, 0.045) 1px, transparent 1px),
+        #030303;
+      background-size: 100% 100%, 100% 100%, 70px 42px, 70px 42px, auto;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.7) 72%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.92));
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1320px);
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+
+    .navbar {
+      min-height: 72px;
+      padding: 8px 14px 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line-gold);
+      background: linear-gradient(180deg, rgba(30, 30, 30, 0.96), rgba(12, 12, 12, 0.96));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 220px;
+      min-height: 56px;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .brand span {
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: -0.055em;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-actions a {
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 850;
+      transition: color 0.2s ease;
+    }
+
+    .nav-actions a:hover {
+      color: var(--gold);
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      color: #ffffff !important;
+      background: linear-gradient(90deg, #ff7135, #a84a20);
+      box-shadow: 0 14px 34px rgba(255, 106, 42, 0.22);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .hero-card,
+    .toc-card {
+      border: 1px solid var(--line-gold);
+      background:
+        linear-gradient(180deg, rgba(214, 169, 58, 0.06), rgba(255, 255, 255, 0.012)),
+        var(--panel);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 169, 58, 0.32);
+      background: rgba(214, 169, 58, 0.08);
+      color: var(--gold-2);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -0.07em;
+      font-weight: 950;
+      margin-bottom: 24px;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+      max-width: 780px;
+    }
+
+    .hero-meta {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      font-weight: 750;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .toc-card {
+      padding: 30px;
+    }
+
+    .toc-card h2 {
+      font-size: 22px;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .toc-grid a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+      font-weight: 750;
+      transition: all 0.2s ease;
+    }
+
+    .toc-grid a:hover {
+      color: var(--gold-2);
+      border-color: rgba(214, 169, 58, 0.28);
+      background: rgba(214, 169, 58, 0.08);
+    }
+
+    .litepaper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    details {
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(18, 18, 18, 0.9);
+      box-shadow: 0 18px 70px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+    }
+
+    details[open] {
+      border-color: rgba(214, 169, 58, 0.38);
+      background:
+        linear-gradient(180deg, rgba(214, 169, 58, 0.055), rgba(255, 255, 255, 0.012)),
+        rgba(18, 18, 18, 0.94);
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 950;
+      letter-spacing: -0.035em;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .section-number {
+      color: var(--gold-2);
+      margin-right: 8px;
+    }
+
+    .summary-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(214, 169, 58, 0.34);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-2);
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] .summary-icon {
+      transform: rotate(45deg);
+    }
+
+    .content {
+      padding: 0 26px 28px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.78;
+    }
+
+    .content p {
+      margin: 0 0 16px;
+    }
+
+    .content h3 {
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 950;
+      letter-spacing: -0.025em;
+      margin: 24px 0 10px;
+    }
+
+    .content ul,
+    .content ol {
+      margin: 8px 0 18px 22px;
+    }
+
+    .content li {
+      margin: 6px 0;
+    }
+
+    .highlight-box {
+      margin: 18px 0;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(214, 169, 58, 0.28);
+      background: rgba(214, 169, 58, 0.07);
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .token-item {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .token-item strong {
+      color: #ffffff;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .risk {
+      color: #ffb4b4;
+    }
+
+    .positive {
+      color: var(--green);
+    }
+
+    .gold {
+      color: var(--gold-2);
+    }
+
+    .footer {
+      margin-top: 56px;
+      padding: 28px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(18, 18, 18, 0.82);
+      color: var(--dim);
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .toc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .token-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        padding: 20px 14px 48px;
+      }
+
+      .navbar {
+        border-radius: 24px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+      }
+
+      .brand {
+        justify-content: center;
+      }
+
+      .nav-actions {
+        justify-content: center;
+      }
+
+      .cta {
+        width: 100%;
+      }
+
+      .hero-card,
+      .toc-card {
+        padding: 26px;
+      }
+
+      summary {
+        font-size: 16px;
+        padding: 20px;
+      }
+
+      .content {
+        padding: 0 20px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="navbar">
+      <a class="brand" href="index.html" aria-label="Go to Vercelar homepage">
+        <img src="Vercelar-Navlogo.png" alt="Vercelar logo">
+        <span>Vercelar</span>
+      </a>
+
+      <nav class="nav-actions" aria-label="Litepaper navigation">
+        <a href="index.html">Join Campaign</a>
+        <a href="demo.html">Exchange</a>
+        <a href="ipo_Payment.html">See IPOs</a>
+        <a class="cta" href="seedphase.html">Join Seedphase</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Vercelar Litepaper v1.0</div>
+        <h1>Building the Infrastructure for Tokenized Real Estate</h1>
+        <p class="hero-subtitle">
+          Vercelar is a real estate tokenization and marketplace infrastructure project designed to make high-quality real estate opportunities more accessible, transparent, liquid, and community-driven.
+        </p>
+        <div class="hero-meta">
+          <span class="pill">Property Tokenization</span>
+          <span class="pill">VCL Token</span>
+          <span class="pill">NFT</span>
+          <span class="pill">DAO Governance</span>
+          <span class="pill">Compliance-First</span>
+        </div>
+      </div>
+
+      <aside class="toc-card">
+        <h2>Litepaper Contents</h2>
+        <div class="toc-grid">
+          <a href="#summary">Executive Summary</a>
+          <a href="#vision">Vision</a>
+          <a href="#problem">The Problem</a>
+          <a href="#solution">The Solution</a>
+          <a href="#building">What Vercelar Is Building</a>
+          <a href="#property-owner">Property Owner Concept</a>
+          <a href="#user-concept">Investor and User Concept</a>
+          <a href="#property-tokens">Property Tokens</a>
+          <a href="#vcl">VCL Token</a>
+          <a href="#tokenomics">VCL Tokenomics</a>
+          <a href="#pioneer"> NFTs</a>
+          <a href="#dao">DAO</a>
+          <a href="#marketplace">Marketplace Model</a>
+          <a href="#compliance">Compliance</a>
+          <a href="#revenue">Revenue Model</a>
+          <a href="#technology">Technology</a>
+          <a href="#growth">Growth</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#risks">Risks</a>
+          <a href="#conclusion">Conclusion</a>
+        </div>
+      </aside>
+    </section>
+
+    <main id="litepaper" class="litepaper">
+
+      <details id="disclaimer" open>
+        <summary><span><span class="section-number">01</span> Disclaimer</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>This litepaper is a conceptual business and ecosystem document. It is not legal, financial, tax, or investment advice. Vercelar’s token design, property tokenization model, ownership structure, marketplace operations, and DAO governance must be reviewed by qualified legal, financial, tax, and regulatory professionals before implementation.</p>
+          <p>Real estate tokenization may involve securities law, property law, anti-money laundering rules, investor eligibility rules, custody rules, and crypto-asset service provider regulations depending on jurisdiction.</p>
+        </div>
+      </details>
+
+      <details id="summary" open>
+        <summary><span><span class="section-number">02</span> Executive Summary</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p><strong class="gold">Vercelar</strong> is a real estate tokenization and marketplace infrastructure project designed to make high-quality real estate opportunities more accessible, transparent, liquid, and community-driven.</p>
+          <p>The platform is being developed to help approved property owners tokenize real estate assets and allow eligible users to buy into those properties through blockchain-based digital assets.</p>
+          <p>Vercelar is not designed to be a general crypto exchange. It is designed as a focused ecosystem for <strong>tokenized real estate</strong>, where properties go through review, legal structuring, documentation, and approval before listing.</p>
+          <h3>The long-term goal is to build a compliant digital marketplace where:</h3>
+          <ul>
+            <li>Property owners can submit real estate assets for tokenization.</li>
+            <li>Vercelar reviews and approves qualified properties.</li>
+            <li>Approved properties are represented by property-backed tokens.</li>
+            <li>Users can buy, hold, and potentially trade property tokens.</li>
+            <li>VCL token holders can participate in governance and ecosystem decisions.</li>
+            <li>NFT holders maintain a special role in the Vercelar DAO.</li>
+            <li>Campaign participants, referrers, and early supporters can earn rewards.</li>
+          </ul>
+          <h3>The Vercelar ecosystem will include three major asset layers:</h3>
+          <ol>
+            <li><strong>Property Tokens:</strong> Asset-specific tokens connected to approved real estate opportunities.</li>
+            <li><strong>VCL Token:</strong> The Vercelar ecosystem token with a proposed fixed supply of <strong>250,000,000 VCL</strong>.</li>
+            <li><strong>Pioneer NFT:</strong> Early community membership and DAO recognition for founding supporters.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details id="vision">
+        <summary><span><span class="section-number">03</span> Vision</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Vercelar’s vision is to make real estate participation more open, global, liquid, and accessible through blockchain technology and legally structured tokenization.</p>
+          <div class="highlight-box">
+            <strong>Vision Statement:</strong><br>
+            To create a global marketplace where approved real estate assets can be tokenized, accessed, traded, and governed through a compliant digital ownership ecosystem.
+          </div>
+          <div class="highlight-box">
+            <strong>Mission Statement:</strong><br>
+            To connect property owners, investors, and communities through tokenized real estate infrastructure that prioritizes compliance, transparency, liquidity, and long-term value creation.
+          </div>
+        </div>
+      </details>
+
+      <details id="problem">
+        <summary><span><span class="section-number">04</span> The Problem</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Traditional real estate investing has strong wealth-building potential, but it remains difficult for many people to access.</p>
+          <h3>4.1 High Capital Requirement</h3>
+          <p>Premium real estate normally requires large capital. Many people cannot buy into desirable properties in major cities, commercial centers, tourism locations, or high-growth markets.</p>
+          <h3>4.2 Low Liquidity</h3>
+          <p>Real estate is traditionally illiquid. Selling a property can take weeks or months. Selling a fractional stake in a private property deal can be even harder.</p>
+          <h3>4.3 Geographic Limitations</h3>
+          <p>Most investors are limited to their local property markets. Cross-border property participation is often complicated by banking, law, tax, currency, documentation, and trust barriers.</p>
+          <h3>4.4 Property Owner Funding Challenges</h3>
+          <p>Property owners and developers often need capital for renovation, development, expansion, debt restructuring, liquidity, property upgrades, and new acquisitions.</p>
+          <h3>4.5 Trust and Compliance Gaps</h3>
+          <p>Many tokenization concepts fail because they focus on technology before legal structure. Vercelar’s opportunity is to build a compliance-first brand where only reviewed and approved properties are listed.</p>
+        </div>
+      </details>
+
+      <details id="solution">
+        <summary><span><span class="section-number">05</span> The Vercelar Solution</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Vercelar provides infrastructure for tokenizing, listing, and managing approved real estate assets.</p>
+          <p>The platform allows property owners to submit properties for review. If a property passes legal, financial, ownership, market, and risk checks, the asset may be structured into a tokenized opportunity.</p>
+          <p>Users can then buy into the tokenized property opportunity, track the asset, and potentially trade the associated property token when legally available.</p>
+          <h3>Core Solution Components</h3>
+          <ul>
+            <li>Property owner submission portal</li>
+            <li>Due diligence and approval framework</li>
+            <li>Property token launch infrastructure</li>
+            <li>Tokenized real estate marketplace</li>
+            <li>Investor dashboard</li>
+            <li>Legal and risk disclosure system</li>
+            <li>VCL governance token</li>
+            <li>Pioneer NFT participation layer</li>
+            <li>Referral and campaign rewards engine</li>
+            <li>DAO governance framework</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="building">
+        <summary><span><span class="section-number">06</span> What Vercelar Is Building</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Vercelar is building a complete ecosystem around tokenized real estate.</p>
+          <h3>6.1 Property Tokenization Layer</h3>
+          <p>This layer supports the process of converting approved property opportunities into blockchain-based tokens.</p>
+          <h3>6.2 Marketplace Layer</h3>
+          <p>This is where users can discover, review, buy, and potentially sell property-backed tokens.</p>
+          <h3>6.3 Governance Layer</h3>
+          <p>This includes VCL token governance, DAO proposals, NFT roles, and ecosystem participation.</p>
+          <h3>6.4 Community Rewards Layer</h3>
+          <p>This includes campaign points, referrals, airdrops, Pioneer NFT rewards, and early supporter incentives.</p>
+          <h3>6.5 Compliance Layer</h3>
+          <p>This includes KYC, KYB, sanctions screening, wallet screening, investor eligibility, legal disclosures, property verification, and jurisdiction controls.</p>
+        </div>
+      </details>
+
+      <details id="property-owner">
+        <summary><span><span class="section-number">07</span> Property Owner Concept</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Vercelar is designed to allow property owners, developers, and asset managers to submit properties for tokenization and listing.</p>
+          <p>Not every submitted property will be accepted. Vercelar’s advantage should come from being selective.</p>
+          <h3>7.1 Who Can Submit a Property?</h3>
+          <ul>
+            <li>Individual property owners</li>
+            <li>Real estate developers</li>
+            <li>Property management companies</li>
+            <li>Commercial landlords</li>
+            <li>Hospitality asset owners</li>
+            <li>Real estate funds</li>
+            <li>Family offices</li>
+            <li>Landowners</li>
+            <li>Project sponsors</li>
+          </ul>
+          <h3>7.2 What Properties Can Be Submitted?</h3>
+          <ul>
+            <li>Residential apartment buildings</li>
+            <li>Luxury homes</li>
+            <li>Commercial offices</li>
+            <li>Retail spaces</li>
+            <li>Hotels and short-let properties</li>
+            <li>Student housing</li>
+            <li>Mixed-use buildings</li>
+            <li>Land development opportunities</li>
+            <li>Rental portfolios</li>
+            <li>High-yield renovation projects</li>
+            <li>Tourism-driven properties</li>
+            <li>Logistics and warehouse assets</li>
+          </ul>
+          <h3>7.3 Property Submission Requirements</h3>
+          <ul>
+            <li>Proof of ownership or control</li>
+            <li>Title documents</li>
+            <li>Property valuation</li>
+            <li>Financial records</li>
+            <li>Rental income history</li>
+            <li>Occupancy rate</li>
+            <li>Photos and videos</li>
+            <li>Insurance documents</li>
+            <li>Tax records</li>
+            <li>Legal documents</li>
+            <li>Property management plan</li>
+            <li>Proposed raise amount</li>
+            <li>Intended tokenization percentage</li>
+            <li>Exit strategy</li>
+            <li>Risk disclosures</li>
+          </ul>
+          <h3>7.4 Vercelar Review Process</h3>
+          <ul>
+            <li>Ownership legitimacy</li>
+            <li>Legal title</li>
+            <li>Valuation quality</li>
+            <li>Market demand</li>
+            <li>Rental income potential</li>
+            <li>Location strength</li>
+            <li>Property condition</li>
+            <li>Profitability potential</li>
+            <li>Regulatory feasibility</li>
+            <li>Investor protection requirements</li>
+            <li>Liquidity potential</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="user-concept">
+        <summary><span><span class="section-number">08</span> Investor and User Concept</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Vercelar users can access tokenized property opportunities through the marketplace.</p>
+          <h3>8.1 User Journey</h3>
+          <ol>
+            <li>Join the Vercelar waitlist or community.</li>
+            <li>Complete wallet connection.</li>
+            <li>Complete KYC when required.</li>
+            <li>Browse tokenized properties.</li>
+            <li>Review property documents and risks.</li>
+            <li>Buy property tokens.</li>
+            <li>Track portfolio value and performance.</li>
+            <li>Hold, trade, or exit when legally available.</li>
+          </ol>
+          <h3>8.2 What Users Can View</h3>
+          <ul>
+            <li>Property name</li>
+            <li>Location</li>
+            <li>Property type</li>
+            <li>Token symbol</li>
+            <li>Token price</li>
+            <li>Property valuation</li>
+            <li>Total token supply</li>
+            <li>Available token supply</li>
+            <li>Rental yield estimate</li>
+            <li>Expected return model</li>
+            <li>Legal structure</li>
+            <li>Investor rights</li>
+            <li>Risk factors</li>
+            <li>Property documents</li>
+            <li>Photos and videos</li>
+            <li>Property manager information</li>
+            <li>Market analysis</li>
+            <li>Trading activity</li>
+            <li>Historical updates</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="property-tokens">
+        <summary><span><span class="section-number">09</span> Property Tokens</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>A <strong>Property Token</strong> is an asset-specific token connected to an approved real estate opportunity.</p>
+          <h3>Example property tokens:</h3>
+          <ul>
+            <li><strong>PAR-HAUS:</strong> Paris Haussmann Residence</li>
+            <li><strong>LDN-MAYF:</strong> London Mayfair Office</li>
+            <li><strong>BER-MITTE:</strong> Berlin Mitte Apartments</li>
+            <li><strong>NYC-SOHO:</strong> New York SoHo Mixed-Use Property</li>
+            <li><strong>MIA-BAY:</strong> Miami Bayfront Residences</li>
+            <li><strong>DXB-PRIME:</strong> Dubai Prime Residences</li>
+          </ul>
+          <h3>9.1 What a Property Token May Represent</h3>
+          <ul>
+            <li>Fractional economic exposure</li>
+            <li>Rental income participation</li>
+            <li>Appreciation exposure</li>
+            <li>Shares in an SPV</li>
+            <li>Membership units</li>
+            <li>Revenue-sharing rights</li>
+            <li>Redemption rights</li>
+            <li>Fund or trust interests</li>
+            <li>Property-backed digital asset rights</li>
+          </ul>
+          <h3>9.2 Property Tokens Are Not VCL</h3>
+          <p>Vercelar must clearly separate:</p>
+          <ul>
+            <li><strong>VCL:</strong> ecosystem and governance token</li>
+            <li><strong>Property Tokens:</strong> asset-specific tokens tied to approved properties</li>
+          </ul>
+          <p>This distinction protects brand clarity, legal clarity, and user understanding.</p>
+        </div>
+      </details>
+
+      <details id="vcl">
+        <summary><span><span class="section-number">10</span> The VCL Token</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>VCL is the native ecosystem token of Vercelar.</p>
+          <h3>10.1 Token Overview</h3>
+          <div class="token-grid">
+            <div class="token-item"><strong>Token Name</strong>Vercelar Token</div>
+            <div class="token-item"><strong>Ticker</strong>VCL</div>
+            <div class="token-item"><strong>Proposed Supply</strong>250,000,000 VCL</div>
+            <div class="token-item"><strong>Role</strong>Ecosystem, governance, rewards, access, and coordination token</div>
+          </div>
+          <p><strong>Tradability:</strong> intended to be tradable subject to legal, exchange, and jurisdictional requirements.</p>
+          <h3>10.2 VCL Utility</h3>
+          <ul>
+            <li>DAO governance</li>
+            <li>Ecosystem proposals</li>
+            <li>Treasury participation</li>
+            <li>Referral rewards</li>
+            <li>Campaign incentives</li>
+            <li>Airdrops</li>
+            <li>Platform access</li>
+            <li>Marketplace utility</li>
+            <li>Fee discounts</li>
+            <li>Staking, if legally appropriate</li>
+            <li>Property launch priority</li>
+            <li>Community grants</li>
+            <li>Ambassador rewards</li>
+            <li>Pioneer NFT reward boosts</li>
+          </ul>
+          <h3>10.3 VCL Is Not a Property Ownership Token</h3>
+          <p>VCL should not represent ownership of a specific property. VCL is the ecosystem coordination token.</p>
+        </div>
+      </details>
+
+      <details id="tokenomics">
+        <summary><span><span class="section-number">11</span> Proposed VCL Tokenomics</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Total supply: <strong class="gold">250,000,000 VCL</strong></p>
+          <div class="token-grid">
+            <div class="token-item"><strong>Community Rewards and Airdrops: 25%</strong>62,500,000 VCL. Campaign rewards, referral rewards, user participation, community growth, testnet participation, and early contributor rewards.</div>
+            <div class="token-item"><strong>Ecosystem Treasury: 20%</strong>50,000,000 VCL. DAO treasury, grants, partnerships, ecosystem development, protocol expansion, and liquidity support.</div>
+            <div class="token-item"><strong>Team and Founders: 15%</strong>37,500,000 VCL. Founding team incentives, long-term alignment, product development, and operational commitment. Suggested vesting: 12-month cliff, then 36-month vesting.</div>
+            <div class="token-item"><strong>Strategic Partners and Advisors: 12%</strong>30,000,000 VCL. Legal advisors, real estate partners, compliance partners, growth partners, and technical partners. Suggested vesting: 6-month cliff, then 24-month vesting.</div>
+            <div class="token-item"><strong>Liquidity and Exchange Listings: 10%</strong>25,000,000 VCL. Initial liquidity, DEX pools, market access, and future exchange support.</div>
+            <div class="token-item"><strong>Pioneer NFT and Early Supporters: 8%</strong>20,000,000 VCL. Pioneer NFT benefits, Genesis community allocation, early user recognition, and DAO participation incentives.</div>
+            <div class="token-item"><strong>Property Owner Incentive Pool: 5%</strong>12,500,000 VCL. Property owner onboarding, developer incentives, listing incentives, and high-quality asset sourcing.</div>
+            <div class="token-item"><strong>Reserve: 5%</strong>12,500,000 VCL. Future needs, risk management, strategic opportunities, and emergency treasury support.</div>
+          </div>
+        </div>
+      </details>
+
+      <details id="pioneer">
+        <summary><span><span class="section-number">12</span> NFT</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>The <strong>Pioneer NFT</strong> represents early participation in the Vercelar ecosystem.</p>
+          <p>The <strong>Pioneer NFT</strong> will be convert to a special VIP NFT pass with only 3000 supplies.</p>
+          <p>NFT holders are part of the founding community and should keep a long-term role inside the Vercelar DAO.</p>
+          <h3>12.1 NFT Utility</h3>
+          <ul>
+            <li>DAO recognition</li>
+            <li>Early governance access</li>
+            <li>VCL reward eligibility</li>
+            <li>Special community role</li>
+            <li>Referral boost</li>
+            <li>Future whitelist priority</li>
+            <li>Early marketplace access</li>
+            <li>Beta platform access</li>
+            <li>Property launch priority</li>
+            <li>Historical founding member status</li>
+          </ul>
+          <h3>12.2  NFT Card holders and DAO</h3>
+          <p>NFT holders may become part of a special DAO group such as:</p>
+          <ul>
+            <li>Pioneer Members</li>
+            <li>Genesis Members</li>
+            <li>Pioneer Council</li>
+            <li>Founding Community</li>
+          </ul>
+          <p>The Pioneer NFT should not be treated only as a collectible. It could be a long-term identity and reputation layer for early Vercelar supporters.</p>
+        </div>
+      </details>
+
+      <details id="dao">
+        <summary><span><span class="section-number">13</span> Vercelar DAO</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>The Vercelar DAO is intended to support progressive decentralization of the ecosystem.</p>
+          <h3>13.1 DAO Participants</h3>
+          <ul>
+            <li>VCL holders</li>
+            <li> NFT holders</li>
+            <li>Community contributors</li>
+            <li>Property token holders, where legally appropriate</li>
+            <li>Ecosystem partners</li>
+          </ul>
+          <h3>13.2 DAO Responsibilities</h3>
+          <ul>
+            <li>Community grants</li>
+            <li>Campaign rewards</li>
+            <li>Referral budgets</li>
+            <li>Ambassador programs</li>
+            <li>Ecosystem treasury proposals</li>
+            <li>Platform feature priorities</li>
+            <li>Educational content</li>
+            <li>Partnership suggestions</li>
+            <li>Property category focus</li>
+            <li>Community expansion plans</li>
+          </ul>
+          <h3>13.3 DAO Boundaries</h3>
+          <p>The DAO should not immediately control regulated property investment decisions unless a proper legal structure is created.</p>
+          <p>Vercelar should separate community governance, platform governance, treasury governance, and regulated property governance. This helps reduce legal risk while still giving the community a meaningful role.</p>
+        </div>
+      </details>
+
+      <details id="marketplace">
+        <summary><span><span class="section-number">14</span> Marketplace and Exchange Model</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Vercelar Exchange is designed to be a marketplace for tokenized real estate assets.</p>
+          <p>It is not designed for general crypto tokens, meme coins, or unrelated digital assets.</p>
+          <h3>14.1 Vercelar Exchange Will List</h3>
+          <ul>
+            <li>Tokenized residential properties</li>
+            <li>Tokenized commercial properties</li>
+            <li>Tokenized hospitality assets</li>
+            <li>Tokenized rental portfolios</li>
+            <li>Tokenized development projects</li>
+            <li>Approved real estate-backed tokens</li>
+          </ul>
+          <h3>14.2 Vercelar Exchange Will Avoid</h3>
+          <ul>
+            <li>Meme coins</li>
+            <li>Unverified assets</li>
+            <li>Anonymous token projects</li>
+            <li>Non-real-estate assets</li>
+            <li>Unapproved property-backed claims</li>
+          </ul>
+          <h3>14.3 Marketplace Phases</h3>
+          <ol>
+            <li><strong>Demo Exchange:</strong> A simulated interface to show the public how the marketplace will work.</li>
+            <li><strong>Primary Property Offerings:</strong> Approved users can buy property tokens during official token launches.</li>
+            <li><strong>Portfolio Dashboard:</strong> Users can track their property exposure, value, rewards, and asset information.</li>
+            <li><strong>Compliant Transfers:</strong> Users may transfer property tokens where permitted.</li>
+            <li><strong>Secondary Marketplace:</strong> Users can buy and sell property tokens through compliant infrastructure.</li>
+            <li><strong>Global Tokenized Real Estate Exchange:</strong> Vercelar expands into a curated marketplace for global property-backed tokens.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details id="compliance">
+        <summary><span><span class="section-number">15</span> Compliance Framework</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Compliance is central to Vercelar’s business model.</p>
+          <p>Tokenized real estate may involve securities regulation, property regulation, AML/KYC, custody requirements, and exchange rules.</p>
+          <h3>15.1 Required Compliance Areas</h3>
+          <ul>
+            <li>KYC</li>
+            <li>KYB</li>
+            <li>AML checks</li>
+            <li>Sanctions screening</li>
+            <li>Wallet screening</li>
+            <li>Source-of-funds checks</li>
+            <li>Investor eligibility checks</li>
+            <li>Accredited investor rules where applicable</li>
+            <li>Property ownership verification</li>
+            <li>Legal disclosures</li>
+            <li>Risk disclosures</li>
+            <li>Jurisdiction restrictions</li>
+            <li>Tax reporting support</li>
+            <li>Transaction monitoring</li>
+          </ul>
+          <h3>15.2 Compliance-First Positioning</h3>
+          <div class="highlight-box">Vercelar should not market itself as a shortcut around regulation. Instead, Vercelar should position itself as a compliance-first infrastructure platform for tokenized real estate access.</div>
+        </div>
+      </details>
+
+      <details id="revenue">
+        <summary><span><span class="section-number">16</span> Revenue Model</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Vercelar can generate revenue from multiple sources.</p>
+          <h3>16.1 Property Submission and Review Fees</h3>
+          <p>Property owners pay for submission, review, and screening.</p>
+          <h3>16.2 Tokenization Service Fees</h3>
+          <ul>
+            <li>Legal structuring support</li>
+            <li>Smart contract setup</li>
+            <li>Token launch setup</li>
+            <li>Asset profile creation</li>
+            <li>Documentation support</li>
+          </ul>
+          <h3>16.3 Primary Offering Fees</h3>
+          <p>Vercelar earns a percentage from successful property token launches.</p>
+          <h3>16.4 Marketplace Trading Fees</h3>
+          <p>Vercelar earns a trading fee when property tokens are bought or sold.</p>
+          <h3>16.5 Premium Analytics</h3>
+          <ul>
+            <li>Property research</li>
+            <li>ROI analysis</li>
+            <li>Market dashboards</li>
+            <li>Risk ratings</li>
+            <li>Yield projections</li>
+          </ul>
+          <h3>16.6 Institutional Services</h3>
+          <p>Vercelar can offer services to property funds, developers, real estate companies, family offices, and asset managers.</p>
+          <h3>16.7 Partner Revenue</h3>
+          <p>Vercelar can partner with property managers, legal firms, valuation firms, custody providers, compliance providers, real estate developers, and insurance providers.</p>
+        </div>
+      </details>
+
+      <details id="technology">
+        <summary><span><span class="section-number">17</span> Technology Architecture</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Vercelar will require both Web2 and Web3 infrastructure.</p>
+          <h3>17.1 Platform Components</h3>
+          <ul>
+            <li>Landing page</li>
+            <li>Waitlist system</li>
+            <li>Referral engine</li>
+            <li>Wallet connection</li>
+            <li>KYC onboarding</li>
+            <li>Property owner portal</li>
+            <li>Admin review dashboard</li>
+            <li>Property token launchpad</li>
+            <li>Marketplace interface</li>
+            <li>Portfolio dashboard</li>
+            <li>DAO portal</li>
+            <li>Document room</li>
+            <li>Analytics system</li>
+            <li>Notification system</li>
+          </ul>
+          <h3>17.2 Smart Contract Components</h3>
+          <ul>
+            <li>VCL token contract</li>
+            <li> NFT contract</li>
+            <li>Property token contracts</li>
+            <li>Vesting contract</li>
+            <li>Treasury contract</li>
+            <li>DAO governance contract</li>
+            <li>Referral rewards contract</li>
+            <li>Distribution contract</li>
+            <li>Staking contract, if legally approved</li>
+          </ul>
+          <h3>17.3 Chain Strategy</h3>
+          <p>Vercelar may begin on an EVM-compatible chain because of wallet support, smart contract tooling, liquidity infrastructure, and developer accessibility.</p>
+          <p>Potential considerations include low transaction cost, user experience, security, exchange support, stablecoin availability, custody provider compatibility, and compliance partner support.</p>
+        </div>
+      </details>
+
+      <details id="growth">
+        <summary><span><span class="section-number">18</span> Community and Growth Model</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Vercelar’s early growth should come from community, trust, and education.</p>
+          <h3>18.1 Growth Channels</h3>
+          <ul>
+            <li>Waitlist</li>
+            <li>Referral system</li>
+            <li>X/Twitter</li>
+            <li>Discord</li>
+            <li>Telegram</li>
+            <li> NFT</li>
+            <li>Real estate communities</li>
+            <li>Web3 communities</li>
+            <li>Property owner outreach</li>
+            <li>Ambassador program</li>
+            <li>Educational content</li>
+          </ul>
+          <h3>18.2 Campaign Rewards</h3>
+          <ul>
+            <li>Joining the waitlist</li>
+            <li>Connecting wallet</li>
+            <li>Joining Discord</li>
+            <li>Following X</li>
+            <li>Sharing content</li>
+            <li>Referring friends</li>
+            <li>Inviting property owners</li>
+            <li>Minting NFT</li>
+            <li>Participating in beta testing</li>
+          </ul>
+          <h3>18.3 Referral System</h3>
+          <p>Referrals should reward users for inviting friends, family, investors, property owners, developers, real estate agents, and community members.</p>
+          <p>Referral rewards may include points, VCL allocation, NFT badges, Pioneer boosts, whitelist priority, and DAO reputation.</p>
+        </div>
+      </details>
+
+      <details id="roadmap">
+        <summary><span><span class="section-number">19</span> Roadmap</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <h3>Phase 1: Community and Waitlist</h3>
+          <ul>
+            <li>Launch landing page</li>
+            <li>Launch referral campaign</li>
+            <li>Build Discord and X community</li>
+            <li>Release demo exchange interface</li>
+            <li>Mint Pioneer NFT</li>
+            <li>Begin campaign points system</li>
+          </ul>
+          <h3>Phase 2: Compliance Framework and MVP</h3>
+          <ul>
+            <li>Legal research</li>
+            <li>Jurisdiction selection</li>
+            <li>Token structure review</li>
+            <li>Property token model design</li>
+            <li>KYC/AML vendor research</li>
+            <li>MVP investor dashboard</li>
+            <li>Property submission form</li>
+          </ul>
+          <h3>Phase 3: Property Onboarding Pilot</h3>
+          <ul>
+            <li>Accept early property owner submissions</li>
+            <li>Build due diligence checklist</li>
+            <li>Verify first property candidates</li>
+            <li>Create first sample asset pages</li>
+            <li>Prepare pilot tokenization structure</li>
+          </ul>
+          <h3>Phase 4: Marketplace Launch</h3>
+          <ul>
+            <li>Launch approved property listings</li>
+            <li>Enable eligible user participation</li>
+            <li>Release portfolio dashboard</li>
+            <li>Add compliant transfer logic</li>
+            <li>Begin primary property token offerings</li>
+          </ul>
+          <h3>Phase 5: DAO Evolution and International Expansion</h3>
+          <ul>
+            <li>Launch DAO governance</li>
+            <li>Release VCL governance features</li>
+            <li>Expand property sourcing</li>
+            <li>Open regional property pipelines</li>
+            <li>Develop institutional partnerships</li>
+            <li>Build compliant secondary marketplace access</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="risks">
+        <summary><span><span class="section-number">20</span> Risk Factors</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Vercelar should be transparent about risk.</p>
+          <h3>20.1 Legal Risk</h3>
+          <p class="risk">Property tokens may be treated as securities or regulated financial instruments.</p>
+          <h3>20.2 Market Risk</h3>
+          <p class="risk">Real estate prices can fall.</p>
+          <h3>20.3 Liquidity Risk</h3>
+          <p class="risk">Users may not always be able to sell quickly.</p>
+          <h3>20.4 Property Risk</h3>
+          <p class="risk">Properties may face vacancy, damage, lower income, legal disputes, maintenance costs, or valuation decline.</p>
+          <h3>20.5 Token Risk</h3>
+          <p class="risk">VCL may fluctuate in value and should not be marketed as guaranteed profit.</p>
+          <h3>20.6 Operational Risk</h3>
+          <p class="risk">Vercelar depends on technology, property partners, legal execution, smart contract security, and compliance systems.</p>
+          <h3>20.7 Compliance Risk</h3>
+          <p class="risk">Weak AML/KYC systems can expose digital asset platforms to regulatory enforcement.</p>
+        </div>
+      </details>
+
+      <details id="brand-positioning">
+        <summary><span><span class="section-number">21</span> Brand Positioning</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <div class="highlight-box">Vercelar should be positioned as a compliance-first real estate tokenization ecosystem for property owners, investors, and early community participants.</div>
+          <h3>Core Brand Pillars</h3>
+          <ul>
+            <li>Real estate-backed access</li>
+            <li>Legal structuring</li>
+            <li>Property owner liquidity</li>
+            <li>Global participation</li>
+            <li>Transparent asset information</li>
+            <li>Community rewards</li>
+            <li>DAO governance</li>
+            <li>Curated listings</li>
+            <li>Long-term trust</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="conclusion" open>
+        <summary><span><span class="section-number">22</span> Conclusion</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>Vercelar is building infrastructure for the next generation of real estate access.</p>
+          <p>The project combines real estate tokenization, property owner onboarding, digital asset marketplace infrastructure, VCL governance, NFT recognition, DAO participation, referral rewards, and compliance-first asset listing.</p>
+          <p>The opportunity is to make real estate more accessible while giving property owners new ways to unlock liquidity and reach a global digital investor base.</p>
+          <p>Vercelar’s success will depend on careful legal structuring, strong due diligence, reliable technology, trusted partnerships, and a community that understands the long-term vision.</p>
+        </div>
+      </details>
+
+      <details id="founder-summary" open>
+        <summary><span><span class="section-number">23</span> Short Founder Summary</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <div class="highlight-box">
+            Vercelar is a tokenized real estate infrastructure platform that allows approved property owners to tokenize assets and gives users access to property-backed digital opportunities. The ecosystem is powered by VCL, supported by NFTs, governed progressively through a DAO, and designed around compliance, transparency, and global real estate access.
+          </div>
+        </div>
+      </details>
+
+      <details id="sources">
+        <summary><span><span class="section-number">24</span> References and Regulatory Context</span><span class="summary-icon">+</span></summary>
+        <div class="content">
+          <p>For now, the regulatory context should note that tokenized real estate may involve securities law, crypto-asset rules, AML/KYC requirements, property law, custody requirements, and jurisdiction-specific restrictions.</p>
+          <ul>
+            <li>SEC statement on tokenized securities.</li>
+            <li>ESMA Markets in Crypto-Assets Regulation resources.</li>
+            <li>EU Regulation 2023/1114 on markets in crypto-assets.</li>
+            <li>FinCEN public enforcement materials related to virtual asset AML compliance.</li>
+          </ul>
+        </div>
+      </details>
+
+    </main>
+
+    <footer class="footer">
+      Vercelar Litepaper v1.0. This webpage is for informational purposes only and should not be treated as legal, financial, tax, or investment advice.
+    </footer>
+  </div>
+</body>
+</html>

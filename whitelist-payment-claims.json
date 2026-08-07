@@ -1,0 +1,9 @@
+[
+  {
+    "walletAddress": "0xd98e7dfba777fcc69657d642b4aa57815096aa2a",
+    "amount": "0.1",
+    "txHash": null,
+    "claimedAt": "2026-07-31T15:04:40.671Z",
+    "status": "pending_review"
+  }
+]

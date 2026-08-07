@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vercelar Whitelist Payment</title>
+
+  /style.css
+
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at top, rgba(214, 169, 58, 0.12), transparent 34%),
+        linear-gradient(180deg, #050505, #000000);
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    .payment-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+
+    .payment-card {
+      width: min(640px, 100%);
+      padding: 34px;
+      border: 1px solid rgba(214, 169, 58, 0.32);
+      border-radius: 26px;
+      background:
+        linear-gradient(180deg, rgba(214, 169, 58, 0.08), rgba(0, 0, 0, 0.28)),
+        rgba(8, 8, 8, 0.94);
+      box-shadow:
+        0 0 40px rgba(214, 169, 58, 0.1),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    }
+
+    .payment-logo {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+    }
+
+    .payment-tag {
+      color: #d6a93a;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .payment-title {
+      margin: 0 0 12px;
+      color: #ffffff;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+
+    .payment-desc {
+      margin: 0 0 24px;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .payment-form-group {
+      margin-top: 16px;
+    }
+
+    .payment-label {
+      display: block;
+      margin-bottom: 8px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .payment-input {
+      width: 100%;
+      min-height: 46px;
+      box-sizing: border-box;
+      padding: 0 14px;
+      border: 1px solid rgba(214, 169, 58, 0.22);
+      border-radius: 14px;
+      outline: none;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.34);
+      font-size: 14px;
+    }
+
+    .payment-input:focus {
+      border-color: rgba(214, 169, 58, 0.58);
+      box-shadow: 0 0 0 3px rgba(214, 169, 58, 0.1);
+    }
+
+    .payment-wallet-box {
+      word-break: break-all;
+    }
+
+    .payment-button {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 24px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      color: #050505;
+      background: linear-gradient(135deg, #f5cf62, #d6a93a);
+      font-size: 15px;
+      font-weight: 900;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .payment-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(214, 169, 58, 0.28);
+    }
+
+    .payment-button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .payment-message {
+      min-height: 22px;
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .payment-help {
+      margin-top: 18px;
+      padding: 14px;
+      border: 1px solid rgba(214, 169, 58, 0.18);
+      border-radius: 14px;
+      background: rgba(214, 169, 58, 0.06);
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="payment-page">
+    <section class="payment-card">
+      <div class="payment-tag">Seedphase · Payment</div>
+
+      <h1 class="payment-title">Complete Seedphase Payment</h1>
+
+      <p class="payment-desc">
+        Review your contribution amount, then complete payment from your connected wallet.
+      </p>
+
+      <div class="payment-form-group">
+        <label class="payment-label" for="paymentAmountInput">
+          Contribution Amount
+        </label>
+
+        <input
+          id="paymentAmountInput"
+          class="payment-input"
+          type="text"
+          readonly
+        >
+      </div>
+
+      <div class="payment-form-group">
+        <label class="payment-label" for="paymentWalletInput">
+          Your Wallet
+        </label>
+
+        <input
+          id="paymentWalletInput"
+          class="payment-input payment-wallet-box"
+          type="text"
+          readonly
+        >
+      </div>
+<!--
+      <div class="payment-form-group">
+        <label class="payment-label" for="treasuryWalletInput">
+          Vercelar Treasury Wallet
+        </label>
+
+        <input
+          id="treasuryWalletInput"
+          class="payment-input payment-wallet-box"
+          type="text"
+          readonly
+          value="0x34Be3E5592b1Cab5CdAd492b2e2E2466abFB7773"
+        >
+      </div> -->
+
+     <button
+    class="payment-button"
+    id="completePaymentBtn">
+    Complete Payment
+</button>
+
+      <p class="payment-message" id="paymentMessage"></p>
+
+      <div class="payment-help">
+        MetaMask will open when you click Complete Payment. The transaction must be confirmed by the wallet owner before any funds are sent.
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+
+  <script>
+    const TREASURY_WALLET = "0x34Be3E5592b1Cab5CdAd492b2e2E2466abFB7773";
+
+    const paymentAmountInput = document.getElementById("paymentAmountInput");
+    const paymentWalletInput = document.getElementById("paymentWalletInput");
+    const completePaymentBtn = document.getElementById("completePaymentBtn");
+    const paymentMessage = document.getElementById("paymentMessage");
+
+    function showPaymentMessage(message, type = "error") {
+      if (!paymentMessage) {
+        return;
+      }
+
+      paymentMessage.textContent = message;
+      paymentMessage.style.color = type === "success" ? "#31ff91" : "#ff6b6b";
+    }
+
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name) || "";
+    }
+
+    function loadPaymentDetails() {
+      const amountFromUrl = getQueryParam("amount");
+      const walletFromUrl = getQueryParam("wallet");
+
+      const savedAmount = localStorage.getItem("vercelarWhitelistAmount") || "";
+      const savedWallet = localStorage.getItem("vercelarWalletAddress") || "";
+
+      const amount = amountFromUrl || savedAmount;
+      const wallet = walletFromUrl || savedWallet;
+
+      if (paymentAmountInput) {
+        paymentAmountInput.value = amount ? amount + " ETH" : "";
+      }
+
+      if (paymentWalletInput) {
+        paymentWalletInput.value = wallet;
+      }
+    }
+
+    async function completeWhitelistPayment() {
+      const rawAmount = (

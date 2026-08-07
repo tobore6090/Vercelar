@@ -1,0 +1,18 @@
+[
+  {
+    "referrerWallet": "0x1111111111111111111111111111111111111111",
+    "referralCode": "VC11111111",
+    "successfulReferrals": 0,
+    "referralPoints": 0,
+    "referredUsers": [],
+    "createdAt": "2026-07-31T10:30:07.205Z"
+  },
+  {
+    "referrerWallet": "0xd98e7dfba777fcc69657d642b4aa57815096aa2a",
+    "referralCode": "VCD98E7DFB",
+    "successfulReferrals": 0,
+    "referralPoints": 0,
+    "referredUsers": [],
+    "createdAt": "2026-07-31T11:46:37.866Z"
+  }
+]

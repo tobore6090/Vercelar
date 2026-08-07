@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robinals Landing Page Replica</title>
+  <title>Vercelar Landing Page Replica</title>
 
   <style>
     :root {
@@ -25,12 +25,6 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-}
 
 html {
   background: url("./Background.png") center center / cover no-repeat fixed;
@@ -406,27 +400,24 @@ h1 .lime {
 /* =========================
    Logo Card
 ========================= */
-
 .logo-card {
-  width: 214px;
-  height: 214px;
-  border: 1px solid #343434;
-  border-radius: 11px;
-  background: linear-gradient(145deg, #111, #050505 55%, #080808);
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(214, 167, 47, 0.16);
+  border-radius: 22px;
+  background: none;
+  backdrop-filter: blur(1px);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 100px;
-  box-shadow:
-    0 0 0 1px rgba(255,255,255,0.015) inset,
-    0 30px 90px rgba(214, 167, 47, 0.12),
-    0 0 120px rgba(214, 167, 47, 0.08);
-  overflow: hidden;
+  margin-bottom: -22px;
+  box-shadow: 0 0 60px rgba(214, 167, 47, 0.08);
+  overflow: visible;
 }
 
 .logo {
-  width: 165px;
-  height: 165px;
+  width: 500px;
+  height: 500px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -438,6 +429,7 @@ h1 .lime {
   object-fit: contain;
   display: block;
 }
+
 
 /* =========================
    Steps
@@ -609,6 +601,7 @@ h1 .lime {
   background: #d6a93a;
   color: #050505;
   font-size: 13px;
+  float: right;
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
@@ -1128,7 +1121,623 @@ footer {
   font-weight: 800;
 }
 
-  </style>
+
+/* =========================================================
+   PREMIUM NAV MENU CONTAINER
+   ---------------------------------------------------------
+   Creates a luxury black/gold pill-style navigation container
+   with subtle depth and glow.
+   ========================================================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 52px;
+  padding: 0 10px;
+  border: 1px solid rgba(214, 169, 58, 0.18);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 18, 18, 0.95),
+    rgba(5, 5, 5, 0.92)
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 169, 58, 0.7),
+    0 0 28px rgba(214, 169, 58, 0.7);
+}
+
+.nav-links a {
+  position: relative;
+  padding: 0 34px;
+  color: rgba(214, 169, 58, 0.7);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.nav-links a:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 1px;
+  height: 18px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(214, 169, 58, 0.7),
+    transparent
+  );
+}
+
+.nav-links a:hover {
+  color: #d6a93a;
+  text-shadow: 0 0 12px rgba(214, 169, 58, 0.35);
+}
+
+/* =========================================================
+   REFERRAL PROGRAM STYLING
+   ---------------------------------------------------------
+   Styles referral code, referral link and stats box.
+   ========================================================= */
+
+.referral-card .input[readonly] {
+  cursor: text;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.referral-card .input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.referral-card .input-row .input {
+  flex: 1;
+}
+
+.stats-box {
+  padding: 14px 16px;
+  border: 1px solid rgba(214, 169, 58, 0.25);
+  border-radius: 14px;
+  background: rgba(214, 169, 58, 0.06);
+  color: rgba(214, 169, 58, 0.95);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#referralMessage {
+  margin-top: 10px;
+}
+
+#disconnectWalletBtn {
+  display: none !important;
+}
+
+
+/* Payment Modal */
+
+.payment-modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(5px);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+
+.payment-box {
+
+    width:90%;
+    max-width:700px;
+
+    background:#080808;
+    border:1px solid #7a5b13;
+    border-radius:22px;
+
+    padding:35px;
+
+    color:white;
+    position:relative;
+}
+
+
+.payment-header span {
+
+    color:#e8b936;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:2px;
+
+}
+
+
+.payment-box h2 {
+
+    font-size:32px;
+    margin-top:15px;
+}
+
+
+.payment-desc {
+
+    color:#bbb;
+    margin-bottom:30px;
+
+}
+
+
+.payment-box label {
+
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+
+    color:#ddd;
+}
+
+
+.payment-box input {
+
+    width:100%;
+
+    padding:14px;
+
+    background:#090909;
+
+    border:1px solid #5d4714;
+
+    border-radius:12px;
+
+    color:white;
+
+    font-size:15px;
+
+}
+
+
+.payment-button {
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#e7b934;
+
+    color:black;
+
+    font-weight:bold;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+
+.payment-note {
+
+    margin-top:30px;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    background:#17140d;
+
+    border:1px solid #4d3910;
+
+    color:#ccc;
+
+    font-size:13px;
+
+}
+
+
+.close-payment {
+
+    position:absolute;
+
+    right:20px;
+
+    top:15px;
+
+    background:none;
+
+    border:none;
+
+    color:white;
+
+    font-size:30px;
+
+    cursor:pointer;
+
+}
+
+/* =========================================================
+   SEEDPHASE PAYMENT POPUP
+   ========================================================= */
+
+.payment-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+.payment-modal[hidden] {
+  display: none !important;
+}
+
+.payment-modal-box {
+  position: relative;
+  width: min(500px, 100%);
+  padding: 30px;
+  border: 1px solid rgba(214, 169, 58, 0.38);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(214, 169, 58, 0.1), rgba(0, 0, 0, 0.35)),
+    #090909;
+  box-shadow:
+    0 0 45px rgba(214, 169, 58, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+.payment-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(214, 169, 58, 0.32);
+  border-radius: 50%;
+  color: #d6a93a;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.payment-modal-close:hover {
+  background: rgba(214, 169, 58, 0.12);
+}
+
+.payment-modal-tag {
+  margin-bottom: 10px;
+  color: #d6a93a;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.payment-modal-title {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.payment-modal-notice {
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.payment-amount-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 18px 0 22px;
+  padding: 16px;
+  border: 1px solid rgba(214, 169, 58, 0.26);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.payment-amount-box span {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.payment-amount-box strong {
+  color: #d6a93a;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.payment-complete-btn,
+.payment-cancel-btn {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+}
+
+.payment-cancel-btn {
+  background: transparent !important;
+  color: #d6a93a !important;
+  border: 1px solid rgba(214, 169, 58, 0.42) !important;
+}
+
+.payment-cancel-btn:hover {
+  background: rgba(214, 169, 58, 0.08) !important;
+}
+
+
+/* ===============================
+   Pioneer NFT Success Popup
+   This uses unique class names so it does not conflict with the mint warning modal.
+   =============================== */
+
+.nft-success-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.nft-success-modal.is-open {
+  display: flex;
+}
+
+.nft-success-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 22, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.nft-success-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+  border-radius: 24px;
+  background: #070b18;
+  color: #ffffff;
+  text-align: center;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.nft-success-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.nft-success-badge-wrap {
+  width: 338px;
+  height: 338px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  background: #000000;
+}
+
+.nft-success-badge {
+  width: 312px;
+  height: 312px;
+  object-fit: contain;
+}
+
+.mint-modal-title {
+  margin: 0 0 10px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.mint-modal-message {
+  margin: 0 0 20px;
+  color: #d1d5db;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.mint-referral-box {
+  margin: 0 0 20px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.mint-referral-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #a1a1aa;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+#mintReferralCode {
+  color: #facc15;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.mint-modal-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.mint-share-btn,
+.mint-copy-btn {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mint-share-btn {
+  background: #111111;
+  color: #ffffff;
+}
+
+.mint-copy-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.mint-popup-status {
+  min-height: 18px;
+  margin: 14px 0 0;
+  color: #86efac;
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .nft-success-card {
+    max-width: 94vw;
+    padding: 22px;
+  }
+
+  .nft-success-badge-wrap {
+    width: 250px;
+    height: 250px;
+  }
+
+  .nft-success-badge {
+    width: 230px;
+    height: 230px;
+  }
+}
+
+.signal-task a {
+  color: #050505;
+  background: #d6a93a;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.signal-task a:visited {
+  color: #050505;
+}
+
+.signal-task a:hover {
+  background: #facc15;
+  color: #050505;
+}
+
+/* =========================
+   Seedphase Verification Panel
+   ========================= */
+
+.seedphase-verification-panel {
+  margin-top: 16px;
+}
+
+.seedphase-verification-panel[hidden] {
+  display: none !important;
+}
+
+.seedphase-verification-box {
+  padding: 16px;
+  border: 1px solid rgba(214, 169, 58, 0.32);
+  border-radius: 14px;
+  background: rgba(214, 169, 58, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.seedphase-verification-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.seedphase-verification-text strong {
+  color: #d6a93a;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.seedphase-verification-text span {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.seedphase-verification-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.seedphase-verification-actions .verify-btn {
+  flex: 1;
+  min-height: 42px;
+}
+
+#checkWhitelistPaymentBtn {
+  background: #31ff91;
+  color: #050505;
+}
+
+#notifyWhitelistPaymentBtn {
+  background: transparent;
+  color: #d6a93a;
+  border: 1px solid rgba(214, 169, 58, 0.45);
+}
+
+@media (max-width: 640px) {
+  .seedphase-verification-actions {
+    flex-direction: column;
+  }
+
+  .seedphase-verification-actions .verify-btn {
+    width: 100%;
+  }
+}
+</style>
 
 <body>
   <div class="page">
@@ -1141,10 +1750,10 @@ footer {
 
   <nav class="nav-menu" aria-label="Main navigation">
     <ul class="nav-links">
-  <li><a href="#home" class="nav-red">Enter Exchange</a></li>
-  <li><a href="#about" class="nav-blue">About Vercelar</a></li>
-  <li><a href="#services" class="nav-purple">See Document</a></li>
-  <li><a href="#contact" class="nav-orange">Contact</a></li>
+  <li><a href="demo.html" class="nav-red">Enter Exchange</a></li>
+ <!--  <li><a href="litepaper.html" class="nav-blue">About Vercelar</a></li> -->
+  <li><a href="litepaper.html" class="nav-purple">See Document</a></li>
+  <li><a href="contact.html" class="nav-orange">Contact</a></li>
 </ul>
   </nav>
 
@@ -1154,13 +1763,14 @@ footer {
 
     <main>
        <h1>
-        Own a peice of iconic <br> <span class="lime">real-estate properties</span> <br />
-         on chain.
+        Own a stake in iconic <br>
+<span class="lime">real estate properties</span> <br>
+on-chain.
       </h1>
 
       <p class="subtitle">
-        Vercelar is tokeninzing real estate properties globally
-      </p>
+  Vercelar is tokenizing real estate ownership for global investors.
+</p>
 
       <div class="actions">
         <button class="btn btn-primary">Claim WhiteList</button>
@@ -1175,13 +1785,19 @@ footer {
       </div>
 
      
-  <section class="artifact-card logo-card" aria-label="Vercelar logo">
-    <div class="logo">
-    <img src="vercelar-logo.svg">
+ <section class="artifact-card logo-card" aria-label="Vercelar logo">
+  <div class="logo">
+    <img src="vercelar-logo.svg" alt="Vercelar logo">
   </div>
+</section>
+
+<div id="campaignBanner" class="campaign-banner">
+  Complete Missions • Earn 8,500 Points • Secure Your Genesis NFT
+</div>
+
+<section class="steps">
 
   
-  </section>
 <div class="Campaign">
              Complete Missions • Earn 8,500 Points • Secure Your Genesis NFT
             </div>
@@ -1189,7 +1805,7 @@ footer {
 
 <div class="campaign-points">
   Total Points: <span id="totalPoints">0</span>
-</div
+</div>
 
 
   <!-- Step 1: Wallet -->
@@ -1206,7 +1822,7 @@ footer {
     </div>
 
     <div class="status" id="walletPoints">
-      +500 Points
+      +100 Points
     </div>
   </div>
 
@@ -1232,122 +1848,245 @@ footer {
   </div>
 </article>
 
-  <!-- Step 2: Broadcast Signals -->
-  <!-- Broadcast Signals -->
-<article class="step-card active" id="xTaskStep">
+ <!-- Step 2: Community Signal Quest -->
+<article class="step-card active" id="communitySignalStep">
   <div class="step-head">
     <div class="step-left">
       <span class="step-index">02</span>
 
       <div class="step-title-area">
-        <div class="step-tag">Stage · <strong>X Task</strong></div>
-        <h3 class="step-title">Broadcast and Earn</h3>
+        <div class="step-tag">Stage · <strong>Community Signal</strong></div>
+        <h3 class="step-title">Broadcast, Join and Earn</h3>
       </div>
     </div>
 
-    <div class="status">+2000 Points</div>
+    <div class="status" id="communitySignalStatus">+2500 Points</div>
   </div>
 
   <p class="step-desc">
-    Complete all signal missions to earn your reward.
+    Complete the Vercelar community signal quest by engaging on X and joining the Discord announcement channel.
   </p>
 
   <div class="task-list">
     <div class="signal-task">
       <span>
-        https://x.com/Vercelar
-          Follow @Vercelar on X
+        Follow Vercelar  on X
+        <a href="https://x.com/Vercelar" target="_blank" rel="noopener noreferrer">
+          Here
         </a>
+       
       </span>
 
-      <button class="verify-btn" type="button" disabled>
-        Coming Soon
+      <button class="verify-btn" id="verifyFollowXBtn" type="button">
+        Verify
       </button>
     </div>
 
     <div class="signal-task">
-      <span>Like our pinned post</span>
-      <button class="verify-btn" type="button" disabled>
-        Coming Soon
+      <span>Like our pinned post on X</span>
+
+      <button class="verify-btn" id="verifyLikeXBtn" type="button">
+        Verify
       </button>
     </div>
 
     <div class="signal-task">
-      <span>Repost our pinned post</span>
-      <button class="verify-btn" type="button" disabled>
-        Coming Soon
+      <span>Repost our pinned post on X</span>
+
+      <button class="verify-btn" id="verifyRepostXBtn" type="button">
+        Verify
       </button>
     </div>
 
-    <div class="signal-task">
-      <span>Create a post using #Vercelar and tag @Vercelar</span>
-      <button class="verify-btn" type="button" disabled>
-        Coming Soon
+    <div class="signal-task signal-task-column">
+      <span>
+        Create a post using <strong>#Vercelar</strong> and tag <strong>@Vercelar</strong>
+      </span>
+
+      <input
+        id="xPostLinkInput"
+        class="input"
+        type="url"
+        placeholder="Paste link to your X post"
+      >
+
+      <button class="verify-btn" id="verifyCreatePostBtn" type="button">
+          Verify
       </button>
     </div>
-  </div>
-</article>
 
 
-  <!-- Step 3: Whitelist -->
-  <!-- Whitelist -->
-<article class="step-card locked" id="whitelistStep">
+    <div class="signal-task signal-task-column">
+       <span>Join Discord announcement channel</span>
+  <a href=" https://discord.gg/3gv4QKrab" target="_blank" rel="noopener noreferrer">
+    Here
+         </a>
+      
+  <input
+    id="discordIdInput"
+    class="input"
+    type="text"
+    placeholder="Discord username"
+  >
+
+  <button
+    class="verify-btn"
+    id="verifyDiscordBtn"
+    type="button">
+    Verify
+  </button>
+</div>
+
+   <div class="signal-task signal-task-column">
+       <span>Read Vercelar Document</span>
+  <a href=" " target="_blank" rel="noopener noreferrer">
+    Here
+         </a>
+  
+  <button
+    class="verify-btn"
+    id="verifyDiscordBtn"
+    type="button">
+    Verify
+  </button>
+</div>
+
+  <!-- ========================= -->
+<!-- Step 03: Waitlist -->
+<!-- ========================= -->
+<article class="step-card active" id="waitlistStep">
   <div class="step-head">
     <div class="step-left">
       <span class="step-index">03</span>
 
       <div class="step-title-area">
-        <div class="step-tag">stage · <strong>whitelist</strong></div>
-        <h3 class="step-title">Join Whitelist</h3>
+        <div class="step-tag">Optional · <strong>Waitlist</strong></div>
+        <h3 class="step-title">Join the Waitlist</h3>
       </div>
     </div>
 
-    <div class="status" id="whitelistStatus">
-      +500 Points
+    <div class="status" id="waitlistStatus">
+      Optional · +500 Points
     </div>
   </div>
 
   <p class="step-desc">
-    Join the whitelist and secure your allocation.
+    Stay informed about upcoming releases, exclusive announcements, and early access opportunities by joining our waitlist.
   </p>
 
-  <form class="whitelist-form" id="whitelistForm">
-    <div class="form-group">
-      <label class="input-label" for="whitelistEmail">Email Address</label>
+  <div class="task-list">
+    <div class="signal-task signal-task-column">
 
-      <input
-        id="whitelistEmail"
-        class="input"
-        type="email"
-        placeholder="your@email.com"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label class="input-label" for="whitelistAmount">
-        Minimum Amount
+      <label class="checkbox-row">
+        <input id="waitlistOptInCheckbox" type="checkbox">
+        <span>I would like to join the waitlist.</span>
       </label>
 
-      <div class="input-row">
-        <input
-          id="whitelistAmount"
-          class="input"
-          type="text"
-          placeholder="0.1 ETH"
-          required
-        >
+      <input
+        id="waitlistEmail"
+        class="input"
+        type="email"
+        placeholder="Enter your email address"
+      >
 
-        <button class="verify-btn" id="submitWhitelistBtn" type="submit">
-          Submit to Verify
-        </button>
+      <button
+        class="verify-btn"
+        id="submitWaitlistBtn"
+        type="button">
+        Join Waitlist
+      </button>
+
+    </div>
+  </div>
+
+  <p class="wallet-error" id="waitlistMessage"></p>
+</article>
+
+
+<!-- ========================= -->
+<!-- Step 04: Whitelist -->
+<!-- ========================= -->
+<article class="step-card active" id="whitelistStep">
+
+  <div class="step-head">
+    <div class="step-left">
+      <span class="step-index">04</span>
+
+      <div class="step-title-area">
+        <div class="step-tag">Optional · <strong>Seedphase</strong></div>
+        <h3 class="step-title">Join our Seedphase</h3>
       </div>
     </div>
 
-    <p class="wallet-error" id="whitelistMessage"></p>
-  </form>
-</article>
+    <div class="status" id="whitelistRewardStatus">
+      Optional · +5000 Points
+    </div>
+  </div>
 
+  <p class="step-desc">
+    Reserve your place, Enter an amount, then complete the payment process to confirm your participation.
+  </p>
+
+  <div class="task-list">
+
+    <div class="signal-task signal-task-column">
+
+      <label class="checkbox-row">
+        <input id="whitelistOptInCheckbox" type="checkbox">
+        <span>Join Seedphase.</span>
+      </label>
+
+      <input
+        id="whitelistAmount"
+        class="input"
+        type="number"
+        min="0.01"
+        step="0.01"
+        placeholder="Contribution amount in ETH"
+      >
+
+     <button
+    class="verify-btn"
+    id="submitWhitelistInterestBtn"
+    type="button">
+    Continue
+</button>
+
+    </div>
+
+  </div>
+
+  <!-- Seedphase Payment Verification Panel -->
+<div class="seedphase-verification-panel" id="whitelistPaymentPanel" hidden>
+  <div class="seedphase-verification-box">
+    <div class="seedphase-verification-text">
+      <strong id="whitelistStatus">Payment Required</strong>
+      <span>
+        After completing your Seedphase payment, click the verification button below to confirm your transaction.
+      </span>
+    </div>
+
+    <div class="seedphase-verification-actions">
+      <button
+        class="verify-btn"
+        id="notifyWhitelistPaymentBtn"
+        type="button">
+        I Have Completed Payment
+      </button>
+
+      <button
+        class="verify-btn"
+        id="checkWhitelistPaymentBtn"
+        type="button">
+        Verify
+      </button>
+    </div>
+  </div>
+
+  <p class="wallet-error" id="whitelistMessage"></p>
+</div>
+
+  </article>
 
   <!-- Step 4: Genesis NFT -->
   <!-- NFT -->
@@ -1379,51 +2118,84 @@ footer {
   </div>
 
   <p class="wallet-error" id="mintNftMessage"></p>
+
+  <!--<button id="testMintPopupBtn" type="button">
+  Test Mint Success Popup
+</button> -->
+
 </article>
+<!-- ========================= -->
+<!-- Bonus: Referral Program -->
+<!-- ========================= -->
+<article class="step-card referral-card" id="referralStep">
+  <div class="step-head">
+    <div class="step-left">
+      <span class="step-index bonus">BONUS</span>
 
-  <!-- Bonus: Referral -->
-  <article class="step-card referral-card">
-    <div class="step-head">
-      <div class="step-left">
-        <span class="step-index bonus">BONUS</span>
-
-        <div class="step-title-area">
-          <div class="step-tag">reward · <strong>referrals</strong></div>
-          <h3 class="step-title">Invite Friends & Family</h3>
-        </div>
-      </div>
-
-      <div class="status">+200 Points / Referral</div>
-    </div>
-
-    <p class="step-desc">
-      Campaign completed! Earn extra rewards by inviting friends.
-    </p>
-
-    <div class="form-group">
-      <label class="input-label" for="referral">Referral Link</label>
-
-      <div class="input-row">
-        <input
-          id="referral"
-          class="input"
-          type="text"
-          value="https://vercelar.xyz/ref/USER123"
-          readonly
-        >
-
-        <button class="continue">Copy Link</button>
+      <div class="step-title-area">
+        <div class="step-tag">Reward · <strong>Referrals</strong></div>
+        <h3 class="step-title">Invite Friends & Family</h3>
       </div>
     </div>
 
-    <div class="form-group">
-      <div class="input-label">Referral Statistics</div>
-
-      <div class="stats-box">
-        Referrals: 0 | Bonus Points: 0
-      </div>
+    <div class="status" id="referralStatus">
+      +200 Points / Referral
     </div>
-  </article>
+  </div>
+
+  <p class="step-desc">
+    Share your referral link. You earn +200 bonus points for each.
+  </p>
+
+  <div class="form-group">
+    <label class="input-label" for="preferredReferralCodeInput">
+      Preferred Referral Code
+    </label>
+
+    <div class="input-row">
+      <input
+        id="preferredReferralCodeInput"
+        class="input"
+        type="text"
+        placeholder="Choose a custom code, optional"
+      >
+
+      <button class="continue" id="saveReferralCodeBtn" type="button">
+        Save Code
+      </button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="input-label" for="referralLinkInput">
+      Referral Link
+    </label>
+
+    <div class="input-row">
+      <input
+        id="referralLinkInput"
+        class="input"
+        type="text"
+        placeholder="Connect wallet to generate referral link"
+        readonly
+      >
+
+      <button class="continue" id="copyReferralLinkBtn" type="button">
+        Copy Link
+      </button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <div class="input-label">Referral Statistics</div>
+
+    <div class="stats-box" id="referralStats">
+      Referrals: 0 | Bonus Points: 0
+    </div>
+  </div>
+
+  <p class="wallet-error" id="referralMessage"></p>
+</article>
 
 </section>
     </main>
@@ -1431,14 +2203,14 @@ footer {
     <footer>
       <div class="footer-brand">
         <span class="brand-mark"></span>
-        robinals
+        Vercelar 
       </div>
 
       <div class="chain">
-        chain · <strong>Robinhood</strong> · protocol · <strong>inscription</strong>
+        <strong>BaseChain</strong> · protocol · <strong></strong>
       </div>
 
-      <div class="handle">@0x2efApp</div>
+      <div class="handle">@VercelarDev</div>
    </footer>
 </div>
 
@@ -1472,9 +2244,9 @@ footer {
     </div>
 
     <div class="mint-modal-actions">
-      <button class="disconnect-btn" id="cancelMintBtn" type="button">
+      <!--<button class="disconnect-btn" id="cancelMintBtn" type="button">
         Cancel
-      </button>
+      </button>  -->
 
       <button class="continue" id="confirmMintBtn" type="button">
   I Understand, Continue
@@ -1482,11 +2254,106 @@ footer {
     </div>
   </div>
 </div>
+
+<!-- ========================= -->
+<!-- Seedphase Payment Popup -->
+<!-- ========================= -->
+<div class="payment-modal" id="paymentModal" hidden>
+  <div class="payment-modal-box">
+    <button
+      class="payment-modal-close"
+      id="closePaymentPopup"
+      type="button"
+      aria-label="Close payment popup">
+      ×
+    </button>
+
+    <div class="payment-modal-tag">
+      Seedphase Payment
+    </div>
+
+    <h3 class="payment-modal-title">
+      Confirm Your Payment
+    </h3>
+
+    <p class="payment-modal-notice" id="paymentNoticeText">
+      You are about to make a Seedphase payment. Please confirm before continuing.
+    </p>
+
+    <div class="payment-amount-box">
+      <span>Amount</span>
+      <strong id="paymentAmountText">0 ETH</strong>
+    </div>
+
+    <input id="contributionAmount" type="hidden">
+    <input id="paymentWallet" type="hidden">
+
+    <button
+      class="verify-btn payment-complete-btn"
+      id="completePaymentBtn"
+      type="button">
+      Complete Payment
+    </button>
+
+    <button
+      class="verify-btn payment-cancel-btn"
+      id="cancelPaymentPopup"
+      type="button">
+      Cancel
+    </button>
+
+    <p class="wallet-error" id="paymentModalMessage"></p>
+  </div>
+</div>
+
+  <!-- Pioneer NFT Mint Celebration Popup -->
+<div id="mintSuccessModal" class="nft-success-modal">
+    <div class="nft-success-backdrop"></div>
+
+    <div class="nft-success-card">
+      <button id="closeMintModalBtn" class="nft-success-close" type="button">
+        ×
+      </button>
+
+      <div class="nft-success-badge-wrap">
+        <img
+          id="mintedBadgeImage"
+          class="nft-success-badge"
+          src="https://vercelar-pioneer-nft.pages.dev/images/vercelar-pioneer-badge.svg"
+          alt="Vercelar Pioneer Badge"
+        />
+      </div>
+
+      <h2 class="mint-modal-title">🎉 Pioneer Badge Minted!</h2>
+
+      <p class="mint-modal-message">
+        Congratulations! You are now officially a Vercelar Pioneer.
+        Share your badge and invite friends to earn more points.
+      </p>
+
+      <div class="mint-referral-box">
+        <span class="mint-referral-label">Your Referral Code</span>
+        <strong id="mintReferralCode">Loading...</strong>
+      </div>
+
+      <div class="mint-modal-actions">
+        <button id="shareMintTwitterBtn" class="mint-share-btn" type="button">
+          Share on Twitter / X
+        </button>
+
+        <button id="copyReferralBtn" class="mint-copy-btn" type="button">
+          Copy Referral Code
+        </button>
+      </div>
+
+      <p id="mintPopupStatus" class="mint-popup-status"></p>
+    </div>
+  </div>
+
 <!-- Ethers.js library: required for NFT smart contract interaction -->
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
 
 <!-- Main Vercelar app logic -->
 <script src="app.js"></script>
-
 </body>
 </html>

@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vercelar Seed Phase Payment</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #030303;
+      --panel: rgba(18, 18, 18, 0.94);
+      --panel-soft: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.12);
+      --gold: #d6a93a;
+      --gold-bright: #facc15;
+      --orange: #ff6a2a;
+      --green: #00e17a;
+      --red: #ff4d4d;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.66);
+      --dim: rgba(255, 255, 255, 0.44);
+      --shadow: 0 28px 90px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 48% 12%, rgba(214, 169, 58, 0.14), transparent 28%),
+        radial-gradient(circle at 86% 28%, rgba(255, 106, 42, 0.13), transparent 25%),
+        linear-gradient(rgba(214, 169, 58, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214, 169, 58, 0.05) 1px, transparent 1px),
+        #030303;
+      background-size: 100% 100%, 100% 100%, 78px 46px, 78px 46px, auto;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.74) 72%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.92));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1180px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+
+    .navbar {
+      min-height: 72px;
+      margin-bottom: 58px;
+      padding: 8px 14px 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 169, 58, 0.28);
+      background: linear-gradient(180deg, rgba(30, 30, 30, 0.96), rgba(12, 12, 12, 0.96));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 210px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .brand span {
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-actions a {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      font-weight: 850;
+      transition: color 0.2s ease;
+    }
+
+    .nav-actions a:hover {
+      color: var(--gold-bright);
+    }
+
+    .cta-small {
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff !important;
+      background: linear-gradient(90deg, #ff7135, #a84a20);
+      box-shadow: 0 14px 34px rgba(255, 106, 42, 0.22);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 42px;
+      align-items: start;
+    }
+
+    .hero-card,
+    .payment-card {
+      border: 1px solid rgba(214, 169, 58, 0.28);
+      background:
+        linear-gradient(180deg, rgba(214, 169, 58, 0.065), rgba(255, 255, 255, 0.012)),
+        var(--panel);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 46px;
+      position: sticky;
+      top: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 169, 58, 0.32);
+      background: rgba(214, 169, 58, 0.08);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -0.07em;
+      font-weight: 950;
+      margin-bottom: 24px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 620px;
+      margin-bottom: 24px;
+    }
+
+    .info-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .info-box {
+      min-height: 106px;
+      padding: 17px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.042);
+    }
+
+    .info-box span {
+      display: block;
+      color: var(--dim);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .info-box strong {
+      display: block;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 950;
+      margin-bottom: 6px;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .important-note {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(214, 169, 58, 0.28);
+      background: rgba(214, 169, 58, 0.08);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .payment-card {
+      padding: 34px;
+    }
+
+    .payment-card h2 {
+      font-size: 31px;
+      line-height: 1.14;
+      font-weight: 950;
+      letter-spacing: -0.045em;
+      margin-bottom: 10px;
+    }
+
+    .payment-card > p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 13px;
+      font-weight: 850;
+      margin-bottom: 8px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      height: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.32);
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+      padding: 0 14px;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: rgba(214, 169, 58, 0.55);
+      box-shadow: 0 0 0 3px rgba(214, 169, 58, 0.08);
+    }
+
+    .amount-row {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 10px;
+    }
+
+    .summary-box {
+      margin: 8px 0 20px;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 0;
+      color: var(--muted);
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-row strong {
+      color: #ffffff;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .summary-row .green {
+      color: var(--green);
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      min-height: 52px;
+      border-radius: 999px;
+      border: none;
+      font-size: 15px;
+      font-weight: 950;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #050505;
+      box-shadow: 0 14px 34px rgba(214, 169, 58, 0.18);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold-bright);
+      border: 1px solid rgba(214, 169, 58, 0.42);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status {
+      min-height: 20px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .status.success {
+      color: var(--green);
+    }
+
+    .status.error {
+      color: #ff8989;
+    }
+
+    .tx-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 225, 122, 0.22);
+      background: rgba(0, 225, 122, 0.07);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+      word-break: break-word;
+    }
+
+    .tx-box a {
+      color: var(--gold-bright);
+      text-decoration: underline;
+    }
+
+    .fine-print {
+      margin-top: 24px;
+      color: var(--dim);
+      font-size: 12px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 44px;
+      color: var(--dim);
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        padding: 20px 14px 54px;
+      }
+
+      .navbar {
+        border-radius: 24px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+      }
+
+      .brand,
+      .nav-actions {
+        justify-content: center;
+      }
+
+      .cta-small,
+      .btn {
+        width: 100%;
+      }
+
+      .hero-card,
+      .payment-card {
+        padding: 24px;
+      }
+
+      .info-list,
+      .form-grid,
+      .button-row {
+        grid-template-columns: 1fr;
+      }
+
+      .amount-row {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="navbar">
+      <a class="brand" href="index.html" aria-label="Go to Vercelar homepage">
+        <img src="Vercelar-Navlogo.png" alt="Vercelar logo">
+        <span>Vercelar</span>
+      </a>
+
+      <nav class="nav-actions" aria-label="Seed payment navigation">
+        <a href="index.html">Campaign</a>
+        <a href="demo.html">Exchange Demo</a>
+        <a href="litepaper.html">Litepaper</a>
+        <a href="contact.html">Contact</a>
+        <a class="cta-small" href="#seedPayment">Seed Payment</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <div class="eyebrow">Seed Phase Payment</div>
+          <h1>Direct seed participation for serious supporters.</h1>
+          <p class="subtitle">
+            This page is for people who prefer a simple seed phase payment route instead of completing the public airdrop campaign tasks.
+          </p>
+          <p class="subtitle">
+            Enter your name, contact details, proposed contribution amount, connect your wallet, and approve the payment through MetaMask or another injected wallet.
+          </p>
+
+          <div class="info-list">
+            <div class="info-box">
+              <span>Payment Network</span>
+              <strong>Base</strong>
+              <p>Native ETH payment routed to the Vercelar treasury wallet.</p>
+            </div>
+
+            <div class="info-box">
+              <span>Minimum Amount</span>
+              <strong>$100</strong>
+              <p>Minimum seed phase payment amount enforced by the page.</p>
+            </div>
+
+            <div class="info-box">
+              <span>Purpose</span>
+              <strong>Seed Interest</strong>
+              <p>For early supporters who want a direct route to participate.</p>
+            </div>
+
+            <div class="info-box">
+              <span>Status</span>
+              <strong>Payment Record</strong>
+              <p>Transaction hash is shown after wallet approval.</p>
+            </div>
+          </div>
+
+          <div class="important-note">
+            <strong>Important:</strong> This page creates a blockchain payment transaction to the Vercelar treasury wallet. In production, Vercelar should still verify every transaction, store user details in a secure backend, run eligibility checks, and confirm allocation manually or automatically before issuing any token, reward, or seed phase benefit.
+          </div>
+        </div>
+
+        <section class="payment-card" id="seedPayment">
+          <h2>Seed Phase Payment</h2>
+          <p>Complete your details, enter the amount, connect your wallet, and approve payment.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Full name</label>
+              <input id="fullName" type="text" placeholder="Your full name" required>
+            </div>
+
+            <div class="field">
+              <label for="contactEmail">Contact email</label>
+              <input id="contactEmail" type="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="field full">
+              <label for="telegramOrDiscord">Telegram or Discord handle</label>
+              <input id="telegramOrDiscord" type="text" placeholder="Optional but recommended">
+            </div>
+
+            <div class="field full">
+              <label for="usdAmount">Seed amount</label>
+              <div class="amount-row">
+                <input id="usdAmount" type="number" min="100" step="10" value="500" placeholder="Enter amount">
+                <select id="currencySelect">
+                  <option value="USD">USD</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Estimated ETH payment</span>
+              <strong id="estimatedEth">0.166667 ETH</strong>
+            </div>
+            <div class="summary-row">
+              <span>Seed amount</span>
+              <strong id="seedAmountPreview">$500.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Payment network</span>
+              <strong class="green">Base</strong>
+            </div>
+            <div class="summary-row">
+              <span>Treasury wallet</span>
+              <strong id="treasuryPreview">0x34Be...7773</strong>
+            </div>
+            <div class="summary-row">
+              <span>Connected wallet</span>
+              <strong id="walletPreview">Not connected</strong>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="connectWalletBtn" class="btn btn-secondary" type="button">Connect Wallet</button>
+            <button id="payBtn" class="btn btn-primary" type="button" disabled>Make Payment</button>
+          </div>
+
+          <p id="statusMessage" class="status">Connect your wallet to continue.</p>
+          <div id="txBox" class="tx-box" hidden></div>
+
+          <p class="fine-print">
+            This page is for seed phase payment processing only. It is not a public token sale, investment advice, legal advice, or a guaranteed allocation. Vercelar should confirm eligibility and allocations separately.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      Vercelar Seed Phase Payment. For early supporter payment processing only. Not legal, financial, tax, or investment advice.
+    </footer>
+  </div>
+
+  <script>
+    // =========================
+    // Vercelar Seed Payment Config
+    // =========================
+
+    const TREASURY_ADDRESS = "0x34Be3E5592b1Cab5CdAd492b2e2E2466abFB7773";
+
+    // Base Mainnet. For Base Sepolia testing, replace with:
+    // const CHAIN_ID_HEX = "0x14a34";
+    // const CHAIN_NAME = "Base Sepolia";
+    // const RPC_URL = "https://sepolia.base.org";
+    // const BLOCK_EXPLORER = "https://sepolia.basescan.org";
+    const CHAIN_ID_HEX = "0x2105";
+    const CHAIN_NAME = "Base";
+    const RPC_URL = "https://mainnet.base.org";
+    const BLOCK_EXPLORER = "https://basescan.org";
+
+    // Static ETH/USD estimate for demo use. In production, fetch from a trusted oracle/API.
+    const ETH_USD_PRICE = 3000;
+    const MIN_USD_AMOUNT = 100;
+
+    let connectedAccount = null;
+
+    const fullName = document.getElementById("fullName");
+    const contactEmail = document.getElementById("contactEmail");
+    const telegramOrDiscord = document.getElementById("telegramOrDiscord");
+    const usdAmount = document.getElementById("usdAmount");
+    const connectWalletBtn = document.getElementById("connectWalletBtn");
+    const payBtn = document.getElementById("payBtn");
+    const statusMessage = document.getElementById("statusMessage");
+    const txBox = document.getElementById("txBox");
+
+    function shortAddress(address) {
+      return address.slice(0, 6) + "..." + address.slice(-4);
+    }
+
+    function formatUSD(value) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(value);
+    }
+
+    function getAmountData() {
+      const usd = Math.max(Number(usdAmount.value || 0), 0);
+      const eth = usd / ETH_USD_PRICE;
+      return { usd, eth };
+    }
+
+    function setStatus(message, type) {
+      statusMessage.textContent = message;
+      statusMessage.className = "status";
+      if (type) statusMessage.classList.add(type);
+    }
+
+    function updatePreview() {
+      const { usd, eth } = getAmountData();
+      document.getElementById("estimatedEth").textContent = eth.toFixed(6) + " ETH";
+      document.getElementById("seedAmountPreview").textContent = formatUSD(usd);
+      document.getElementById("treasuryPreview").textContent = shortAddress(TREASURY_ADDRESS);
+      document.getElementById("walletPreview").textContent = connectedAccount ? shortAddress(connectedAccount) : "Not connected";
+    }
+
+    function validateDetails() {
+      const nameOk = fullName.value.trim().length >= 2;
+      const emailOk = contactEmail.value.trim().includes("@");
+      const amountOk = Number(usdAmount.value || 0) >= MIN_USD_AMOUNT;
+
+      if (!nameOk) {
+        setStatus("Please enter your full name.", "error");
+        return false;
+      }
+
+      if (!emailOk) {
+        setStatus("Please enter a valid contact email.", "error");
+        return false;
+      }
+
+      if (!amountOk) {
+        setStatus("Seed phase payment minimum is " + formatUSD(MIN_USD_AMOUNT) + ".", "error");
+        return false;
+      }
+
+      return true;
+    }
+
+    async function ensureTargetNetwork() {
+      if (!window.ethereum) return;
+
+      const currentChainId = await window.ethereum.request({ method: "eth_chainId" });
+      if (currentChainId === CHAIN_ID_HEX) return;
+
+      try {
+        await window.ethereum.request({
+          method: "wallet_switchEthereumChain",
+          params: [{ chainId: CHAIN_ID_HEX }]
+        });
+      } catch (switchError) {
+        if (switchError.code === 4902) {
+          await window.ethereum.request({
+            method: "wallet_addEthereumChain",
+            params: [{
+              chainId: CHAIN_ID_HEX,
+              chainName: CHAIN_NAME,
+              nativeCurrency: {
+                name: "ETH",
+                symbol: "ETH",
+                decimals: 18
+              },
+              rpcUrls: [RPC_URL],
+              blockExplorerUrls: [BLOCK_EXPLORER]
+            }]
+          });
+        } else {
+          throw switchError;
+        }
+      }
+    }
+
+    async function connectWallet() {
+      if (!window.ethereum) {
+        setStatus("No injected wallet found. Please install MetaMask or use a wallet-enabled browser.", "error");
+        return;
+      }
+
+      try {
+        const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+        connectedAccount = accounts[0];
+        connectWalletBtn.textContent = shortAddress(connectedAccount);
+        payBtn.disabled = false;
+        updatePreview();
+        setStatus("Wallet connected. Enter your details and make payment when ready.", "success");
+      } catch (error) {
+        setStatus(error.message || "Wallet connection was rejected.", "error");
+      }
+    }
+
+    function saveLocalPaymentRecord(record) {
+      const existing = JSON.parse(localStorage.getItem("vercelar_seed_payments") || "[]");
+      existing.unshift(record);
+      localStorage.setItem("vercelar_seed_payments", JSON.stringify(existing.slice(0, 10)));
+      localStorage.setItem("vercelar_last_seed_payment", JSON.stringify(record));
+    }
+
+    async function makePayment() {
+      if (!validateDetails()) return;
+
+      if (!window.ethereum) {
+        setStatus("No wallet found. Please install MetaMask or use a wallet-enabled browser.", "error");
+        return;
+      }
+
+      if (!connectedAccount) {
+        await connectWallet();
+        if (!connectedAccount) return;
+      }
+
+      const { usd, eth } = getAmountData();
+
+      try {
+        payBtn.disabled = true;
+        setStatus("Opening MetaMask. Please review and approve the transaction.");
+
+        await ensureTargetNetwork();
+
+        const provider = new ethers.BrowserProvider(window.ethereum);
+        const signer = await provider.getSigner();
+
+        const tx = await signer.sendTransaction({
+          to: TREASURY_ADDRESS,
+          value: ethers.parseEther(eth.toFixed(18))
+        });
+
+        const record = {
+          name: fullName.value.trim(),
+          email: contactEmail.value.trim(),
+          contact: telegramOrDiscord.value.trim() || "N/A",
+          usdAmount: usd,
+          ethAmount: eth,
+          wallet: connectedAccount,
+          treasury: TREASURY_ADDRESS,
+          txHash: tx.hash,
+          network: CHAIN_NAME,
+          createdAt: new Date().toISOString()
+        };
+
+        saveLocalPaymentRecord(record);
+
+        txBox.hidden = false;
+        txBox.innerHTML = `
+          <strong>Payment submitted.</strong><br>
+          Name: ${record.name}<br>
+          Email: ${record.email}<br>
+          Amount: ${formatUSD(record.usdAmount)} / ${record.ethAmount.toFixed(6)} ETH<br>
+          Wallet: ${shortAddress(record.wallet)}<br>
+          Transaction: <a href="${BLOCK_EXPLORER}/tx/${record.txHash}" target="_blank" rel="noopener noreferrer">${record.txHash}</a>
+        `;
+
+        setStatus("Transaction submitted successfully. Vercelar should verify the transaction before confirming seed allocation.", "success");
+      } catch (error) {
+        setStatus(error.message || "Payment was rejected or failed.", "error");
+      } finally {
+        payBtn.disabled = false;
+      }
+    }
+
+    usdAmount.addEventListener("input", updatePreview);
+    connectWalletBtn.addEventListener("click", connectWallet);
+    payBtn.addEventListener("click", makePayment);
+
+    updatePreview();
+
+    const lastRecord = localStorage.getItem("vercelar_last_seed_payment");
+    if (lastRecord) {
+      try {
+        const record = JSON.parse(lastRecord);
+        txBox.hidden = false;
+        txBox.innerHTML = `
+          <strong>Last local seed payment record.</strong><br>
+          Name: ${record.name}<br>
+          Email: ${record.email}<br>
+          Amount: ${formatUSD(record.usdAmount)} / ${Number(record.ethAmount).toFixed(6)} ETH<br>
+          Wallet: ${shortAddress(record.wallet)}<br>
+          Transaction: <a href="${BLOCK_EXPLORER}/tx/${record.txHash}" target="_blank" rel="noopener noreferrer">${record.txHash}</a>
+        `;
+      } catch (_) {}
+    }
+  </script>
+</body>
+</html>

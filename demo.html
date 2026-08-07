@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Vercelar Exchange Demo</title>
+
+  <style>
+    :root {
+      --bg: #030303;
+      --panel: #181818;
+      --border: rgba(255, 255, 255, 0.12);
+      --gold: #d6a93a;
+      --orange: #ff6a2a;
+      --orange-dark: #b64d20;
+      --green: #00e17a;
+      --yellow: #facc15;
+      --red: #ff4d4d;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.62);
+      --dim: rgba(255, 255, 255, 0.42);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 56% 64%, rgba(255, 106, 42, 0.13), transparent 33%),
+        linear-gradient(rgba(255, 106, 42, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 106, 42, 0.06) 1px, transparent 1px),
+        #030303;
+      background-size: 100% 100%, 86px 48px, 86px 48px, auto;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.76) 63%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.93));
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: 34px 36px 60px;
+    }
+
+    .shell {
+      width: min(100%, 1660px);
+      margin: 0 auto;
+    }
+
+    /* =========================
+       Navbar
+       ========================= */
+
+    .navbar {
+      width: min(100%, 1320px);
+      height: 72px;
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 8px 14px 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        linear-gradient(180deg, rgba(30, 30, 30, 0.96), rgba(12, 12, 12, 0.96));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      overflow: hidden;
+      box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      height: 56px;
+      min-width: 230px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      color: #c9a328;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-box {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      max-width: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .nav-logo-box img {
+      width: 82px !important;
+      height: 82px !important;
+      max-width: 82px !important;
+      max-height: 82px !important;
+      object-fit: contain !important;
+      display: block;
+    }
+
+    .brand-text {
+      color: #c9a328;
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: -0.055em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 18px;
+    }
+
+    .nav-link {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 13px;
+      font-weight: 850;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        color 0.2s ease,
+        text-shadow 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+      text-shadow: 0 0 16px rgba(214, 169, 58, 0.3);
+    }
+
+    .start-btn,
+    .hero-cta {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff7135, #a84a20);
+      color: #ffffff;
+      font-weight: 950;
+      cursor: pointer;
+      box-shadow: 0 18px 50px rgba(255, 106, 42, 0.18);
+    }
+
+    .start-btn {
+      min-width: 150px;
+      height: 46px;
+      font-size: 15px;
+      box-shadow:
+        inset -12px 0 0 rgba(0, 0, 0, 0.13),
+        0 10px 30px rgba(255, 106, 42, 0.18);
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        inset -12px 0 0 rgba(0, 0, 0, 0.13),
+        0 16px 42px rgba(255, 106, 42, 0.3);
+    }
+
+    /* =========================
+       Hero
+       ========================= */
+
+    .hero {
+      min-height: 720px;
+      display: grid;
+      grid-template-columns: minmax(520px, 0.85fr) minmax(740px, 1.15fr);
+      align-items: center;
+      gap: 110px;
+      padding: 88px 86px 54px;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+    }
+
+    .hero-copy h1 {
+      color: #c9a328;
+      font-size: clamp(58px, 5.4vw, 92px);
+      line-height: 1.11;
+      letter-spacing: -0.07em;
+      font-weight: 950;
+      text-shadow: 0 2px 0 rgba(255, 106, 42, 0.22);
+    }
+
+    .hero-copy p {
+      max-width: 620px;
+      margin-top: 30px;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 16px;
+      line-height: 1.75;
+      font-weight: 550;
+    }
+
+    .hero-cta {
+      width: min(390px, 100%);
+      height: 64px;
+      margin-top: 40px;
+      font-size: 22px;
+    }
+
+    /* =========================
+       Hero Market Card
+       ========================= */
+
+    .market-card-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .market-card {
+      width: 100%;
+      max-width: 780px;
+      min-height: 470px;
+      padding: 40px 44px 38px;
+      border-radius: 20px;
+      background: rgba(24, 24, 24, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        0 34px 110px rgba(0, 0, 0, 0.62),
+        0 0 70px rgba(255, 106, 42, 0.05),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+    }
+
+    .market-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      padding-bottom: 20px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .market-tabs {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .market-tabs span {
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 23px;
+      font-weight: 950;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+    }
+
+    .market-tabs .active-tab {
+      color: #ffffff;
+    }
+
+    .view-assets-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 13px;
+      font-weight: 850;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .property-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .property-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px 92px;
+      align-items: center;
+      gap: 28px;
+      padding: 18px 0;
+    }
+
+    .property-left {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .property-icon,
+    .asset-token-icon {
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #050505;
+      font-weight: 950;
+      flex-shrink: 0;
+    }
+
+    .property-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 15px;
+    }
+
+    .property-info {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+    }
+
+    .property-info strong {
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 950;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .property-info span {
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 16px;
+      font-weight: 650;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .property-price,
+    .property-change {
+      font-size: 18px;
+      font-weight: 950;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .property-price {
+      color: #ffffff;
+    }
+
+    .property-change {
+      color: var(--green);
+    }
+
+    .paris { background: #d6a93a; }
+    .london { background: #ff6a2a; }
+    .berlin { background: #31ff91; }
+    .nyc { background: #60a5fa; color: #ffffff; }
+    .miami { background: #facc15; }
+    .tokyo { background: #fb923c; }
+    .singapore { background: #22c55e; }
+    .dubai { background: #f97316; }
+
+    /* =========================
+       Market Table
+       ========================= */
+
+    .asset-market-section {
+      width: min(100%, 1380px);
+      margin: 34px auto 76px;
+      padding: 40px 48px 44px;
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.01)),
+        rgba(18, 18, 18, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 34px 110px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.018);
+    }
+
+    .asset-market-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .asset-market-title {
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 950;
+      letter-spacing: -0.045em;
+    }
+
+    .asset-market-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .asset-filter,
+    .asset-search {
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.045);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .asset-filter {
+      min-width: 160px;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+
+    .asset-search {
+      width: 250px;
+      padding: 0 14px;
+    }
+
+    .asset-search::placeholder {
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .asset-search:focus,
+    .asset-filter:focus {
+      outline: none;
+      border-color: rgba(214, 169, 58, 0.56);
+      background: rgba(255, 255, 255, 0.065);
+    }
+
+    .asset-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .asset-table {
+      width: 100%;
+      min-width: 1080px;
+      border-collapse: collapse;
+    }
+
+    .asset-table thead {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .asset-table th {
+      padding: 14px 12px 18px;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .asset-table th.align-right,
+    .table-right {
+      text-align: right;
+    }
+
+    .asset-table tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      transition: background 0.18s ease;
+    }
+
+    .asset-table tbody tr:hover {
+      background: rgba(214, 169, 58, 0.055);
+    }
+
+    .asset-table td {
+      padding: 19px 12px;
+      color: #ffffff;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    .watch-cell {
+      width: 42px;
+      color: rgba(255, 255, 255, 0.42);
+      font-size: 18px;
+    }
+
+    .watch-star {
+      cursor: pointer;
+    }
+
+    .watch-star:hover {
+      color: var(--gold);
+    }
+
+    .asset-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 270px;
+    }
+
+    .asset-token-icon {
+      width: 35px;
+      height: 35px;
+      min-width: 35px;
+      font-size: 14px;
+    }
+
+    .asset-token-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .asset-token-meta strong {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 950;
+      letter-spacing: -0.02em;
+    }
+
+    .asset-token-meta span {
+      color: rgba(255, 255, 255, 0.46);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .table-price {
+      color: #ffffff;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .table-volume {
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .table-marketcap {
+      color: var(--yellow);
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .table-positive {
+      color: var(--green);
+      font-weight: 950;
+      text-shadow: 0 0 14px rgba(0, 225, 122, 0.12);
+    }
+
+    .table-negative {
+      color: var(--red);
+      font-weight: 950;
+      text-shadow: 0 0 14px rgba(255, 77, 77, 0.12);
+    }
+
+    .asset-market-note {
+      margin-top: 18px;
+      color: rgba(255, 255, 255, 0.42);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       Roadmap
+       ========================= */
+
+    .roadmap {
+      width: min(100%, 1320px);
+      margin: 0 auto;
+      padding: 8px 0 42px;
+    }
+
+    .timeline {
+      position: relative;
+      height: 2px;
+      margin: 0 0 22px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: -8px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 9px rgba(214, 169, 58, 0.16);
+    }
+
+    .dot-1 { left: 8%; }
+    .dot-2 { left: 30%; }
+    .dot-3 { left: 52%; }
+
+    .dot-4 {
+      left: 74%;
+      background: #ff8b2b;
+      box-shadow: 0 0 0 9px rgba(255, 139, 43, 0.18);
+    }
+
+    .roadmap-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .roadmap-card {
+      min-height: 94px;
+      padding: 17px;
+      border-radius: 8px;
+      background: rgba(28, 28, 28, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+    }
+
+    .roadmap-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .roadmap-card p {
+      color: #ffffff;
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+
+    .scroll-note {
+      margin-top: 44px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 15px;
+    }
+
+    .scroll-arrows {
+      margin-top: 8px;
+      font-size: 26px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* =========================
+       Demo Notice Modal
+       ========================= */
+
+    .demo-notice-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .demo-notice-modal.is-open {
+      display: flex;
+    }
+
+    .demo-notice-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 22, 0.58);
+      backdrop-filter: blur(5px);
+    }
+
+    .demo-notice-box {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 540px);
+      padding: 34px;
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(214, 169, 58, 0.09), rgba(0, 0, 0, 0.28)),
+        #090909;
+      border: 1px solid rgba(214, 169, 58, 0.38);
+      box-shadow:
+        0 0 45px rgba(214, 169, 58, 0.18),
+        0 24px 80px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+
+    .demo-notice-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(214, 169, 58, 0.32);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.5);
+      color: var(--gold);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .demo-notice-tag {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(214, 169, 58, 0.12);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .demo-notice-title {
+      margin: 0 0 14px;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+    }
+
+    .demo-notice-text {
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .demo-notice-highlight {
+      margin: 18px 0 22px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(214, 169, 58, 0.25);
+      color: var(--yellow);
+      font-size: 14px;
+      font-weight: 850;
+      line-height: 1.6;
+    }
+
+    .demo-notice-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .notice-primary,
+    .notice-secondary {
+      min-height: 46px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 950;
+      cursor: pointer;
+    }
+
+    .notice-primary {
+      border: none;
+      background: var(--gold);
+      color: #050505;
+    }
+
+    .notice-secondary {
+      border: 1px solid rgba(214, 169, 58, 0.44);
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .demo-status {
+      min-height: 18px;
+      margin-top: 14px;
+      color: #31ff91;
+      font-size: 13px;
+    }
+
+    /* =========================
+       Responsive
+       ========================= */
+
+    @media (max-width: 1200px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 82px 24px 54px;
+        gap: 56px;
+      }
+
+      .hero-copy {
+        max-width: 780px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .hero-copy p,
+      .hero-cta {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-cta {
+        display: block;
+      }
+
+      .market-card {
+        margin: 0 auto;
+        max-width: 820px;
+      }
+
+      .roadmap {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 22px 14px 48px;
+      }
+
+      .navbar {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        border-radius: 22px;
+        padding: 16px;
+        flex-direction: column;
+        align-items: stretch;
+        overflow: visible;
+      }
+
+      .brand {
+        width: 100%;
+        min-width: 100%;
+        height: 58px;
+        justify-content: center;
+      }
+
+      .nav-logo-box {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+      }
+
+      .nav-logo-box img {
+        width: 52px !important;
+        height: 52px !important;
+      }
+
+      .brand-text {
+        font-size: 24px;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .nav-link {
+        font-size: 13px;
+      }
+
+      .start-btn {
+        width: 100%;
+        min-width: 100%;
+        margin-top: 4px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 62px 0 42px;
+      }
+
+      .hero-copy h1 {
+        font-size: 44px;
+      }
+
+      .hero-cta {
+        width: 100%;
+      }
+
+      .market-card {
+        padding: 26px 20px;
+        min-height: auto;
+      }
+
+      .market-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .market-tabs span {
+        font-size: 18px;
+      }
+
+      .property-row {
+        grid-template-columns: 1fr 74px 64px;
+        gap: 10px;
+        padding: 14px 0;
+      }
+
+      .property-icon {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+      }
+
+      .property-info {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .property-info strong {
+        font-size: 14px;
+      }
+
+      .property-info span {
+        font-size: 12px;
+      }
+
+      .property-price,
+      .property-change {
+        font-size: 13px;
+      }
+
+      .asset-market-section {
+        padding: 26px 18px 30px;
+        margin: 16px auto 52px;
+      }
+
+      .asset-market-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .asset-market-controls {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .asset-filter,
+      .asset-search {
+        width: 100%;
+      }
+
+      .roadmap-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-notice-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page" id="demoPage">
+    <div class="shell">
+      <header class="navbar">
+        <a href="index.html" class="brand" aria-label="Go to Vercelar homepage">
+          <span class="nav-logo-box">
+            <img src="Vercelar-Navlogo.png" alt="Vercelar logo">
+          </span>
+
+          <span class="brand-text">Vercelar</span>
+        </a>
+
+        <nav class="nav-actions" aria-label="Demo navigation">
+          <button class="nav-link" type="button">X</button>
+          <button class="nav-link" type="button">Discord</button>
+          <button class="nav-link" type="button">Telegram</button>
+          <button class="nav-link" type="button">Docs</button>
+          <button class="start-btn" type="button">Start Trading</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <h1>
+              Access Tokenized Real Estate<br>
+              for the Global Market
+            </h1>
+
+            <p>
+              Vercelar is building a dedicated exchange for tokenized real estate assets,
+              where only property-backed tokens and real estate investment opportunities
+              will be listed.
+            </p>
+
+            <button class="hero-cta" type="button">Start Trading</button>
+          </div>
+
+          <div class="market-card-wrap">
+            <aside class="market-card" aria-label="Trending tokenized real estate assets">
+              <div class="market-head">
+                <div class="market-tabs">
+                  <span class="active-tab">Trending</span>
+                  <span>New Listing</span>
+                </div>
+
+                <button class="view-assets-btn" type="button">View All Assets ›</button>
+              </div>
+
+              <div class="property-list">
+                <div class="property-row">
+                  <div class="property-left">
+                    <span class="property-icon paris">P</span>
+                    <div class="property-info">
+                      <strong>PAR-HAUS</strong>
+                      <span>Paris Haussmann Residence</span>
+                    </div>
+                  </div>
+                  <div class="property-price">$8.4M</div>
+                  <div class="property-change">+2.8%</div>
+                </div>
+
+                <div class="property-row">
+                  <div class="property-left">
+                    <span class="property-icon london">L</span>
+                    <div class="property-info">
+                      <strong>LDN-MAYF</strong>
+                      <span>Mayfair Prime Office</span>
+                    </div>
+                  </div>
+                  <div class="property-price">$14.2M</div>
+                  <div class="property-change">+3.1%</div>
+                </div>
+
+                <div class="property-row">
+                  <div class="property-left">
+                    <span class="property-icon berlin">B</span>
+                    <div class="property-info">
+                      <strong>BER-MITTE</strong>
+                      <span>Berlin Mitte Apartments</span>
+                    </div>
+                  </div>
+                  <div class="property-price">$6.7M</div>
+                  <div class="property-change">+1.9%</div>
+                </div>
+
+                <div class="property-row">
+                  <div class="property-left">
+                    <span class="property-icon nyc">N</span>
+                    <div class="property-info">
+                      <strong>NYC-SOHO</strong>
+                      <span>SoHo Mixed-Use Property</span>
+                    </div>
+                  </div>
+                  <div class="property-price">$22.5M</div>
+                  <div class="property-change">+4.4%</div>
+                </div>
+
+                <div class="property-row">
+                  <div class="property-left">
+                    <span class="property-icon miami">M</span>
+                    <div class="property-info">
+                      <strong>MIA-BAY</strong>
+                      <span>Miami Bayfront Residences</span>
+                    </div>
+                  </div>
+                  <div class="property-price">$11.8M</div>
+                  <div class="property-change">Soon</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="asset-market-section" aria-label="Real estate tokens market">
+          <div class="asset-market-header">
+            <h2 class="asset-market-title">Real Estate Tokens Market</h2>
+
+            <div class="asset-market-controls">
+              <select class="asset-filter" id="assetFilter">
+                <option value="all">All Assets</option>
+                <option value="europe">Europe</option>
+                <option value="us">United States</option>
+                <option value="asia">Asia</option>
+              </select>
+
+              <input class="asset-search" id="assetSearch" type="text" placeholder="Search assets...">
+            </div>
+          </div>
+
+          <div class="asset-table-wrap">
+            <table class="asset-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Asset</th>
+                  <th class="align-right">Token Price</th>
+                  <th class="align-right">24H Change</th>
+                  <th class="align-right">24H Volume</th>
+                  <th class="align-right">Property Value</th>
+                  <th class="align-right">1M ROI</th>
+                  <th class="align-right">1Y ROI</th>
+                </tr>
+              </thead>
+
+              <tbody id="assetTableBody">
+                <tr data-region="europe">
+                  <td class="watch-cell"><span class="watch-star">★</span></td>
+                  <td>
+                    <div class="asset-name-cell">
+                      <span class="asset-token-icon paris">P</span>
+                      <div class="asset-token-meta">
+                        <strong>PAR-HAUS</strong>
+                        <span>Paris Haussmann Residence</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="table-price table-right">$8.40</td>
+                  <td class="table-positive table-right">+2.80%</td>
+                  <td class="table-volume table-right">$25.79M</td>
+                  <td class="table-marketcap table-right">$8.4M</td>
+                  <td class="table-positive table-right">+0.10%</td>
+                  <td class="table-negative table-right">-4.62%</td>
+                </tr>
+
+                <tr data-region="europe">
+                  <td class="watch-cell"><span class="watch-star">★</span></td>
+                  <td>
+                    <div class="asset-name-cell">
+                      <span class="asset-token-icon london">L</span>
+                      <div class="asset-token-meta">
+                        <strong>LDN-MAYF</strong>
+                        <span>London Mayfair Office</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="table-price table-right">$14.20</td>
+                  <td class="table-positive table-right">+1.10%</td>
+                  <td class="table-volume table-right">$7.24M</td>
+                  <td class="table-marketcap table-right">$14.2M</td>
+                  <td class="table-positive table-right">+4.41%</td>
+                  <td class="table-negative table-right">-9.90%</td>
+                </tr>
+
+                <tr data-region="europe">
+                  <td class="watch-cell"><span class="watch-star">★</span></td>
+                  <td>
+                    <div class="asset-name-cell">
+                      <span class="asset-token-icon berlin">B</span>
+                      <div class="asset-token-meta">
+                        <strong>BER-MITTE</strong>
+                        <span>Berlin Mitte Apartments</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="table-price table-right">$6.70</td>
+                  <td class="table-positive table-right">+0.02%</td>
+                  <td class="table-volume table-right">$38.64M</td>
+                  <td class="table-marketcap table-right">$6.7M</td>
+                  <td class="table-negative table-right">-0.02%</td>
+                  <td class="table-negative table-right">-0.09%</td>
+                </tr>
+
+                <tr data-region="us">
+                  <td class="watch-cell"><span class="watch-star">★</span></td>
+                  <td>
+                    <div class="asset-name-cell">
+                      <span class="asset-token-icon nyc">N</span>
+                      <div class="asset-token-meta">
+                        <strong>NYC-SOHO</strong>
+                        <span>New York SoHo Mixed-Use</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="table-price table-right">$22.50</td>
+                  <td class="table-positive table-right">+1.19%</td>
+                  <td class="table-volume table-right">$520.23M</td>
+                  <td class="table-marketcap table-right">$22.5M</td>
+                  <td class="table-positive table-right">+0.13%</td>
+                  <td class="table-negative table-right">-3.16%</td>
+                </tr>
+
+                <tr data-region="us">
+                  <td class="watch-cell"><span class="watch-star">★</span></td>
+                  <td>
+                    <div class="asset-name-cell">
+                      <span class="asset-token-icon miami">M</span>
+                      <div class="asset-token-meta">
+                        <strong>MIA-BAY</strong>
+                        <span>Miami Bayfront Residences</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="table-price table-right">$11.80</td>
+                  <td class="table-negative table-right">-0.02%</td>
+                  <td class="table-volume table-right">$10.52M</td>
+                  <td class="table-marketcap table-right">$11.8M</td>
+                  <td class="table-positive table-right">+0.02%</td>
+                  <td class="table-negative table-right">-0.03%</td>
+                </tr>
+
+                <tr data-region="asia">
+                  <td class="watch-cell"><span class="watch-star">★</span></td>
+                  <td>
+                    <div class="asset-name-cell">
+                      <span class="asset-token-icon tokyo">T</span>
+                      <div class="asset-token-meta">
+                        <strong>TYO-CENT</strong>
+                        <span>Tokyo Central Retail Tower</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="table-price table-right">$18.60</td>
+                  <td class="table-positive table-right">+0.98%</td>
+                  <td class="table-volume table-right">$924.58M</td>
+                  <td class="table-marketcap table-right">$18.6M</td>
+                  <td class="table-negative table-right">-6.78%</td>
+                  <td class="table-negative table-right">-6.88%</td>
+                </tr>
+
+                <tr data-region="asia">
+                  <td class="watch-cell"><span class="watch-star">★</span></td>
+                  <td>
+                    <div class="asset-name-cell">
+                      <span class="asset-token-icon singapore">S</span>
+                      <div class="asset-token-meta">
+                        <strong>SGP-MAIN</strong>
+                        <span>Singapore Main Commercial</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="table-price table-right">$16.30</td>
+                  <td class="table-positive table-right">+1.65%</td>
+                  <td class="table-volume table-right">$1.39B</td>
+                  <td class="table-marketcap table-right">$16.3M</td>
+                  <td class="table-negative table-right">-9.65%</td>
+                  <td class="table-negative table-right">-5.62%</td>
+                </tr>
+
+                <tr data-region="asia">
+                  <td class="watch-cell"><span class="watch-star">★</span></td>
+                  <td>
+                    <div class="asset-name-cell">
+                      <span class="asset-token-icon dubai">D</span>
+                      <div class="asset-token-meta">
+                        <strong>DXB-PRIME</strong>
+                        <span>Dubai Prime Residences</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="table-price table-right">$19.90</td>
+                  <td class="table-positive table-right">+1.17%</td>
+                  <td class="table-volume table-right">$367.59M</td>
+                  <td class="table-marketcap table-right">$19.9M</td>
+                  <td class="table-positive table-right">+0.09%</td>
+                  <td class="table-negative table-right">-0.99%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="asset-market-note">
+            Demo values are sample estimates for interface preview only. Vercelar Exchange will list tokenized real estate assets when public access launches.
+          </p>
+        </section>
+
+        <section class="roadmap" aria-label="Vercelar roadmap">
+          <div class="timeline">
+            <span class="timeline-dot dot-1"></span>
+            <span class="timeline-dot dot-2"></span>
+            <span class="timeline-dot dot-3"></span>
+            <span class="timeline-dot dot-4"></span>
+          </div>
+
+          <div class="roadmap-cards">
+            <div class="roadmap-card">
+              <strong>2026 Q3</strong>
+              <p>Community waitlist and early reward campaign.</p>
+            </div>
+
+            <div class="roadmap-card">
+              <strong>2026 Q4</strong>
+              <p>Private access, campaign rewards, and Genesis NFT utility.</p>
+            </div>
+
+            <div class="roadmap-card">
+              <strong>2027 Q2</strong>
+              <p>Public launch preparation and partner onboarding.</p>
+            </div>
+
+            <div class="roadmap-card">
+              <strong>2027 Q3</strong>
+              <p>Real estate investment vault and community expansion.</p>
+            </div>
+          </div>
+
+          <div class="scroll-note">
+            Scroll to Learn More
+            <div class="scroll-arrows">⌄⌄</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="demo-notice-modal" id="demoNoticeModal">
+    <div class="demo-notice-backdrop"></div>
+
+    <div class="demo-notice-box">
+      <button class="demo-notice-close" id="closeDemoNotice" type="button">×</button>
+
+      <div class="demo-notice-tag">Launch Notice</div>
+
+      <h2 class="demo-notice-title">Vercelar Exchange is not public yet</h2>
+
+      <p class="demo-notice-text">
+         Public trading is not available yet. Join the waitlist or community
+        to receive launch notices, early access updates, and campaign announcements.
+      </p>
+
+      <div class="demo-notice-highlight">
+        You will also be able to earn rewards by inviting family and friends
+        to Vercelar through the referral campaign.
+      </div>
+
+      <div class="demo-notice-actions">
+        <button class="notice-primary" id="joinWaitlistBtn" type="button">See IPOs</button>
+        <button class="notice-secondary" id="joinCommunityBtn" type="button">Join Community</button>
+      </div>
+
+      <p class="demo-status" id="demoNoticeStatus"></p>
+    </div>
+  </div>
+
+  <script>
+    const demoPage = document.getElementById("demoPage");
+    const demoNoticeModal = document.getElementById("demoNoticeModal");
+    const closeDemoNotice = document.getElementById("closeDemoNotice");
+    const joinWaitlistBtn = document.getElementById("joinWaitlistBtn");
+    const joinCommunityBtn = document.getElementById("joinCommunityBtn");
+    const demoNoticeStatus = document.getElementById("demoNoticeStatus");
+    const assetFilter = document.getElementById("assetFilter");
+    const assetSearch = document.getElementById("assetSearch");
+    const assetRows = Array.from(document.querySelectorAll("#assetTableBody tr"));
+
+    function openDemoNotice() {
+      demoNoticeModal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+
+      if (demoNoticeStatus) {
+        demoNoticeStatus.textContent = "";
+      }
+    }
+
+    function closeDemoNoticeModal() {
+      demoNoticeModal.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    function filterAssetTable() {
+      const region = assetFilter ? assetFilter.value : "all";
+      const search = assetSearch ? assetSearch.value.trim().toLowerCase() : "";
+
+      assetRows.forEach(function (row) {
+        const matchesRegion =
+          region === "all" || row.getAttribute("data-region") === region;
+
+        const matchesSearch =
+          !search || row.textContent.toLowerCase().includes(search);
+
+        row.style.display = matchesRegion && matchesSearch ? "" : "none";
+      });
+    }
+
+    demoPage.addEventListener("click", openDemoNotice);
+
+    closeDemoNotice.addEventListener("click", function (event) {
+      event.stopPropagation();
+      closeDemoNoticeModal();
+    });
+
+    demoNoticeModal.addEventListener("click", function (event) {
+      if (event.target.classList.contains("demo-notice-backdrop")) {
+        closeDemoNoticeModal();
+      }
+    });
+
+    joinWaitlistBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      demoNoticeStatus.textContent =
+        "Waitlist access is coming soon. Please use the main Vercelar campaign page to join.";
+    });
+
+    joinCommunityBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      demoNoticeStatus.textContent =
+        "Community access is coming soon. Follow Vercelar for launch updates.";
+    });
+
+    if (assetFilter) {
+      assetFilter.addEventListener("click", function (event) {
+        event.stopPropagation();
+      });
+
+      assetFilter.addEventListener("change", function (event) {
+        event.stopPropagation();
+        filterAssetTable();
+        openDemoNotice();
+      });
+    }
+
+    if (assetSearch) {
+      assetSearch.addEventListener("click", function (event) {
+        event.stopPropagation();
+      });
+
+      assetSearch.addEventListener("input", function (event) {
+        event.stopPropagation();
+        filterAssetTable();
+      });
+
+      assetSearch.addEventListener("focus", function (event) {
+        event.stopPropagation();
+        openDemoNotice();
+      });
+    }
+
+    document.querySelectorAll(".nav-link, .start-btn, .hero-cta, .view-assets-btn").forEach(function (button) {
+      button.addEventListener("click", function (event) {
+        event.stopPropagation();
+        openDemoNotice();
+      });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeDemoNoticeModal();
+      }
+    });
+  </script>
+</body>
+</html>
