@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vercelar tokenized real estate marketplace">
+<title>Vercelar | Real Estate IPO Marketplace</title>
+<style>
+:root{--bg:#070707;--panel:#0e0e0f;--border:#242424;--gold:#d6a93a;--gold-light:#f0c75e;--gold-dark:#9e7920;--text:#f5f5f5;--muted:#8e8e8e;--green:#42d392;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{min-height:100vh;background:radial-gradient(circle at 75% 0%,rgba(214,169,58,.08),transparent 30%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}
+.header{min-height:74px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:100;background:rgba(7,7,7,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.brand-mark{width:30px;height:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:9px}.nav-logo{width:30px;height:30px;object-fit:contain}.brand-name{font-size:14px;font-weight:700;white-space:nowrap}.brand-name span{color:#f5c542}
+.nav{display:flex;gap:28px}.nav a{color:#999;text-decoration:none;font-size:14px}.nav a:hover{color:#fff}.header-actions{display:flex;align-items:center;gap:12px}.network{display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--border);border-radius:999px;background:#0d0d0d;color:#aaa;font-size:12px}.network-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 8px rgba(66,211,146,.7)}
+.wallet-btn{padding:10px 18px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold-light);font-size:13px;font-weight:700}.wallet-btn:hover{background:var(--gold);color:#080808}
+.page{width:min(1500px,100%);margin:auto;padding:34px 32px 70px}.breadcrumb{color:#686868;font-size:12px;margin-bottom:18px}.breadcrumb span{color:var(--gold)}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}.heading-left h1{font-size:30px;letter-spacing:-1px}.heading-left p{margin-top:7px;color:var(--muted);font-size:14px}.market-status{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #254a39;border-radius:999px;background:rgba(66,211,146,.06);color:var(--green);font-size:12px;font-weight:600;white-space:nowrap}.market-status i{width:7px;height:7px;background:var(--green);border-radius:50%}
+.market-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.85fr);gap:20px;align-items:start}.viewer{overflow:hidden;background:linear-gradient(145deg,#111,#0b0b0b);border:1px solid var(--border);border-radius:var(--radius)}.hero{height:460px;position:relative;overflow:hidden;background:#111}.hero img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.hero:hover img{transform:scale(1.025)}.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.05) 65%);pointer-events:none}.hero-top{position:absolute;top:20px;left:20px;right:20px;display:flex;justify-content:space-between;gap:10px}.badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);font-size:11px;font-weight:700}.badge.gold{color:var(--gold-light);border-color:rgba(214,169,58,.4)}.hero-info{position:absolute;left:25px;right:25px;bottom:24px}.hero-info h2{font-size:34px;letter-spacing:-1px}.hero-location{margin-top:7px;color:#ddd;font-size:14px}.pin{color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:12px}.gallery-item{height:75px;overflow:hidden;border:1px solid transparent;border-radius:10px;background:#111;opacity:.65}.gallery-item:hover,.gallery-item.active{opacity:1;border-color:var(--gold)}.gallery-item img{width:100%;height:100%;object-fit:cover}
+.property-content{padding:0 25px 25px}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px;overflow:hidden;border:1px solid var(--border);border-radius:14px}.stat{padding:18px;background:#101010;border-right:1px solid var(--border)}.stat:last-child{border-right:0}.stat-label{color:#707070;font-size:11px;text-transform:uppercase;letter-spacing:.8px}.stat-value{margin-top:7px;font-size:19px;font-weight:700}.stat-value.gold{color:var(--gold-light)}.description{margin-top:22px;color:#aaa;font-size:14px;line-height:1.7}.description-title{margin-bottom:8px;color:#fff;font-weight:700}#description{white-space:pre-line}
+.market-sidebar{display:flex;flex-direction:column;gap:20px}.sidebar-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sidebar-title h3{font-size:15px}.sidebar-title span{color:#666;font-size:11px}.property-list{display:grid;gap:10px;max-height:400px;overflow-y:auto;padding-right:8px}.property-card{width:100%;display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px;text-align:left;background:#0e0e0e;color:inherit;border:1px solid var(--border);border-radius:13px}.property-card:hover{border-color:#4a3b1c;background:#121212}.property-card.active{border-color:var(--gold);box-shadow:inset 3px 0 var(--gold)}.property-card img{width:88px;height:70px;object-fit:cover;border-radius:9px;background:#161616}.card-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-location{margin-top:4px;color:#707070;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-price{margin-top:7px;color:var(--gold-light);font-size:12px;font-weight:700}.card-yield{text-align:right;color:var(--green);font-size:12px;font-weight:700;white-space:nowrap}.card-yield small{color:#666;font-size:9px}
+.payment-panel{padding:22px;background:linear-gradient(145deg,#15120c,#0d0d0d 55%);border:1px solid #3b3019;border-radius:var(--radius);box-shadow:0 20px 60px rgba(0,0,0,.3)}.ipo-header{display:flex;justify-content:space-between;gap:15px;margin-bottom:20px}.ipo-header h2{font-size:19px}.ipo-header p{margin-top:5px;color:#777;font-size:12px}.ipo-badge{padding:6px 10px;border-radius:7px;background:rgba(214,169,58,.1);color:var(--gold-light);border:1px solid rgba(214,169,58,.2);font-size:10px;font-weight:800}.selected-property{padding:14px;margin-bottom:18px;background:#0b0b0b;border:1px solid var(--border);border-radius:12px}.selected-label{color:#666;font-size:10px;text-transform:uppercase}.selected-name{margin-top:5px;font-size:14px;font-weight:700}.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;margin-bottom:20px;background:#080808;border:1px solid var(--border);border-radius:11px}.mode-option{padding:10px;border-radius:8px;text-align:center;color:#777;font-size:11px;cursor:pointer}.mode-option.active{background:#1d1d1d;color:var(--gold-light);border:1px solid #3c311c}.field-label{display:block;margin-bottom:7px;color:#777;font-size:11px}.amount-field{position:relative}.amount-field input{width:100%;height:54px;padding:0 65px 0 15px;outline:0;background:#090909;color:#fff;border:1px solid var(--border);border-radius:11px;font-size:17px;font-weight:600}.amount-field input:focus{border-color:var(--gold-dark);box-shadow:0 0 0 3px rgba(214,169,58,.07)}.amount-field input:read-only{color:var(--gold-light);border-color:#4a3b1c}.currency{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:11px;font-weight:800}.investment-info{display:grid;gap:8px;margin-top:14px}.info-row{display:flex;justify-content:space-between;gap:15px;font-size:12px}.info-row span:first-child{color:#707070}.info-row span:last-child{color:#ddd;text-align:right}.info-row .gold{color:var(--gold-light)}.progress-section{margin-top:20px}.progress-header{display:flex;justify-content:space-between;margin-bottom:7px;color:#777;font-size:11px}.progress-header strong{color:#ddd}.progress{height:6px;overflow:hidden;background:#1c1c1c;border-radius:999px}.progress-bar{width:0;height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));border-radius:999px;transition:width .35s}.buttons{display:grid;grid-template-columns:1fr 1.4fr;gap:9px;margin-top:20px}.btn{height:48px;border-radius:10px;border:1px solid transparent;font-size:12px;font-weight:800}.connect{background:transparent;border-color:#393939;color:#ddd}.connect:hover{border-color:var(--gold-dark);color:var(--gold-light)}.pay{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#090909}.pay:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(214,169,58,.15)}.disclaimer{margin-top:14px;color:#555;font-size:9px;line-height:1.5;text-align:center}
+.toast{position:fixed;right:22px;bottom:22px;z-index:300;max-width:calc(100vw - 44px);padding:13px 16px;background:#111;border:1px solid #3b3019;border-radius:12px;color:#ddd;font-size:12px;box-shadow:0 15px 50px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:none}.toast.error{border-color:#542828}.toast.success{border-color:#254a39}
+@media(max-width:1100px){.market-grid{grid-template-columns:1fr}.market-sidebar{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.header{padding:0 18px}.nav,.network{display:none}.page{padding:24px 16px 50px}.page-heading{align-items:flex-start;flex-direction:column}.heading-left h1{font-size:25px}.hero{height:330px}.hero-info h2{font-size:25px}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--border)}.market-sidebar{display:flex}.property-card{grid-template-columns:75px minmax(0,1fr) auto}.property-card img{width:75px;height:62px}}
+@media(max-width:480px){.gallery{grid-template-columns:repeat(2,1fr)}.buttons{grid-template-columns:1fr}.hero{height:270px}.property-content{padding:0 15px 18px}.hero-top{left:12px;right:12px;top:12px}.hero-info{left:15px;right:15px}.badge{font-size:9px;padding:7px 9px}.property-card{grid-template-columns:62px minmax(0,1fr)}.property-card img{width:62px;height:58px}.card-yield{display:none}}
+
+/* =========================================================
+   PROPERTY PRIZE DRAW POPUP — MATCHED TO APPROVED CONCEPT
+========================================================= */
+.prize-launcher{position:fixed;right:24px;bottom:24px;z-index:90;display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #59471e;border-radius:999px;background:linear-gradient(135deg,#191408,#0d0d0d);color:#f4ce68;box-shadow:0 14px 40px rgba(0,0,0,.45);cursor:pointer;font-size:12px;font-weight:800;transition:.2s}
+.prize-launcher:hover{transform:translateY(-2px);border-color:#d6a93a}.prize-launcher-dot{width:8px;height:8px;border-radius:50%;background:#42d392;box-shadow:0 0 10px rgba(66,211,146,.7)}
+.prize-modal{position:fixed;inset:0;background:rgba(0,0,0,.86);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:28px;z-index:500}
+.prize-modal.show{display:flex}
+.prize-modal-box{width:min(1120px,100%);height:min(820px,calc(100vh - 56px));overflow:hidden;background:#0b0b0b;border:1px solid #5b4617;border-radius:24px;box-shadow:0 35px 120px rgba(0,0,0,.78);position:relative;display:grid;grid-template-columns:minmax(0,1.56fr) minmax(360px,.94fr);grid-template-rows:1fr 54px}
+.prize-modal-close{position:absolute;right:18px;top:17px;width:46px;height:46px;border:1px solid #333;border-radius:50%;background:rgba(10,10,10,.86);color:#999;font-size:25px;line-height:1;cursor:pointer;z-index:10;transition:.2s}.prize-modal-close:hover{color:#fff;border-color:#666;background:#161616}
+.prize-left{grid-column:1;grid-row:1;padding:38px 32px 28px;overflow:auto;border-right:1px solid #292929;background:radial-gradient(circle at 50% 0%,rgba(214,169,58,.055),transparent 34%),#0d0d0d}
+.prize-left::-webkit-scrollbar,.prize-right::-webkit-scrollbar{width:5px}.prize-left::-webkit-scrollbar-thumb,.prize-right::-webkit-scrollbar-thumb{background:#40341b;border-radius:20px}
+.prize-left-head{text-align:center;padding-right:20px}.prize-eyebrow{display:inline-flex;align-items:center;justify-content:center;color:#f4ce68;border:1px solid #59471e;background:rgba(214,169,58,.07);padding:8px 13px;border-radius:999px;font-size:10px;font-weight:850;letter-spacing:.65px}
+.prize-left h2{font-size:43px;line-height:1.06;letter-spacing:-2px;margin:19px 0 4px}.prize-left h2 span{color:#f4ce68}.prize-big{font-size:64px;line-height:1;font-weight:950;color:#f4ce68;letter-spacing:-4px;margin:11px 0 3px}.prize-sub{font-size:11px;color:#777}
+.prize-feature-image{height:220px;margin:24px 4px 18px;position:relative;overflow:hidden;border:1px solid #373737;border-radius:14px;background:#151515}.prize-feature-image img{width:100%;height:90%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.04)}.prize-feature-image:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.05) 68%);pointer-events:none}
+.prize-image-stats{position:absolute;left:12px;right:12px;bottom:10px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.18);border-radius:11px;overflow:hidden;background:rgba(8,8,8,.74);backdrop-filter:blur(12px)}.prize-image-stat{padding:12px 7px;text-align:center;border-right:1px solid rgba(255,255,255,.14)}.prize-image-stat:last-child{border-right:0}.prize-image-stat strong{display:block;color:#f4ce68;font-size:17px;line-height:1.1}.prize-image-stat span{display:block;color:#a0a0a0;font-size:9px;margin-top:4px}
+.prize-info-card{border:1px solid #493a1c;border-radius:13px;background:#0a0a0a;padding:16px 17px;margin-top:12px}.prize-info-card h3{font-size:13px;margin-bottom:5px}.prize-info-card p{font-size:10px;line-height:1.55;color:#777}.prize-info-card strong{color:#ddd}.prize-info-card.gold-card{border-color:#59471e}
+.prize-disclosure{margin-top:12px;border:1px solid #59471e;border-radius:13px;background:rgba(214,169,58,.035);padding:14px 16px;color:#737373;font-size:9px;line-height:1.55}.prize-disclosure strong{color:#f0c75e;letter-spacing:.2px}
+.prize-right{grid-column:2;grid-row:1;padding:39px 32px 24px;overflow:auto;background:linear-gradient(180deg,#0e0e0e,#0a0a0a)}.prize-right-head{margin-bottom:24px}.prize-right-head h3{font-size:20px;letter-spacing:-.5px}.prize-right-head p{margin-top:6px;color:#777;font-size:11px}
+.prize-entry-label{display:block;color:#777;font-size:10px;text-transform:uppercase;letter-spacing:.75px;margin:0 0 8px}.entry-stepper{height:56px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;border:1px solid #343434;border-radius:12px;background:#080808;overflow:hidden}.entry-stepper button{height:100%;border:0;background:#111;color:#aaa;font-size:25px;cursor:pointer;transition:.15s}.entry-stepper button:hover{background:#191919;color:#f4ce68}.entry-stepper input{width:100%;height:100%;border:0;outline:0;text-align:center;background:transparent;color:#fff;font-size:20px;font-weight:800}.entry-presets{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:9px}.entry-preset{height:34px;border:1px solid #2d2d2d;border-radius:8px;background:#0b0b0b;color:#aaa;font-size:10px;font-weight:700;cursor:pointer}.entry-preset:hover,.entry-preset.active{border-color:#d6a93a;color:#f4ce68;background:#17130a}
+.prize-amount{height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:0 14px;border:1px solid #343434;border-radius:11px;background:#080808}.prize-amount strong{font-size:18px;color:#fff}.prize-token{display:flex;align-items:center;gap:7px;color:#ddd;font-size:12px;font-weight:800}.usdc-icon{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#2775ca;color:#fff;font-size:12px;font-weight:900}.prize-amount-note{margin-top:7px;color:#666;font-size:10px}
+.prize-age{display:flex;gap:9px;align-items:flex-start;margin-top:20px;color:#999;font-size:10px;line-height:1.5}.prize-age input{margin-top:2px;accent-color:#d6a93a}.prize-age strong{color:#ddd}
+.wallet-status{display:flex;align-items:center;gap:8px;margin-top:18px;padding:12px 13px;border:1px solid #59471e;border-radius:10px;background:#0a0a0a;font-size:11px;color:#d7bb72}.wallet-status .status-dot{width:7px;height:7px;border-radius:50%;background:#d6a93a;flex:none}.wallet-status.connected{border-color:#27553f;color:#9be7c4}.wallet-status.connected .status-dot{background:#42d392;box-shadow:0 0 9px rgba(66,211,146,.65)}
+.wallet-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}.wallet-btn{height:46px;border:1px solid #3a3a3a;border-radius:10px;background:#111;color:#ddd;font-weight:800;font-size:11px;cursor:pointer;transition:.2s}.wallet-btn:hover{border-color:#9e7920;color:#f0c75e}.wallet-btn:disabled{opacity:.45;cursor:not-allowed}.wallet-btn.primary-wallet{border-color:#d6a93a;color:#f0c75e;background:rgba(214,169,58,.035)}
+.wallet-network{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:12px 13px;border:1px solid #292929;border-radius:10px;background:#0a0a0a}.wallet-network[hidden]{display:none}.wallet-network-main{display:flex;align-items:center;gap:9px;min-width:0}.wallet-network-main strong{display:block;font-size:11px;color:#ddd}.wallet-network-main small{display:block;margin-top:2px;color:#777;font-size:9px}.network-indicator{width:8px;height:8px;flex:none;border-radius:50%;background:#777}.wallet-network.base{border-color:#27553f}.wallet-network.base .network-indicator{background:#42d392;box-shadow:0 0 9px rgba(66,211,146,.65)}.wallet-network.wrong{border-color:#59471e}.wallet-network.wrong .network-indicator{background:#d6a93a;box-shadow:0 0 9px rgba(214,169,58,.45)}.switch-base-btn{display:none;height:36px;padding:0 12px;white-space:nowrap;font-size:9px;border-color:#9e7920;color:#f0c75e}.wallet-network.wrong .switch-base-btn{display:block}.wallet-address{margin-top:7px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;color:#888}
+.prize-submit{width:100%;height:50px;border:0;border-radius:10px;margin-top:18px;background:linear-gradient(135deg,#f0c75e,#d6a93a);color:#080808;font-weight:900;font-size:12px;cursor:pointer;transition:.2s}.prize-submit:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 9px 26px rgba(214,169,58,.18)}.prize-submit:disabled{opacity:.32;cursor:not-allowed}
+.prize-secure-note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:#666;font-size:9px}.prize-secure-note span{color:#8c8c8c}.prize-success{display:none;margin-top:12px;padding:12px;border-radius:10px;border:1px solid #27553f;background:rgba(66,211,146,.07);color:#9be7c4;font-size:10px;line-height:1.55}.prize-success.show{display:block}.payment-state{display:none;margin-top:10px;padding:11px;border-radius:10px;border:1px solid #294c3b;background:rgba(66,211,146,.06);color:#9be7c4;font-size:10px;line-height:1.55}.payment-state.show{display:block}.payment-state.error{border-color:#5b2c2c;background:rgba(255,107,107,.06);color:#ffb1b1}
+.prize-footer{grid-column:1 / -1;grid-row:2;border-top:1px solid #292929;background:#0b0b0b;display:flex;align-items:center;justify-content:center;gap:18px;color:#f0c75e;font-size:11px;font-weight:700}.prize-footer .sep{color:#5c5c5c}.prize-footer .shield{font-size:14px}
+@media(max-width:900px){.prize-modal{padding:14px}.prize-modal-box{height:min(900px,calc(100vh - 28px));grid-template-columns:1fr;grid-template-rows:auto auto 50px;overflow:auto}.prize-left{grid-column:1;grid-row:1;border-right:0;border-bottom:1px solid #292929;overflow:visible}.prize-right{grid-column:1;grid-row:2;overflow:visible}.prize-footer{grid-column:1;grid-row:3}.prize-feature-image{height:210px}}
+@media(max-width:620px){.prize-modal{padding:8px}.prize-modal-box{width:100%;height:calc(100vh - 16px);border-radius:18px}.prize-left{padding:30px 18px 22px}.prize-right{padding:28px 18px 22px}.prize-left h2{font-size:32px;letter-spacing:-1.3px}.prize-big{font-size:50px}.prize-feature-image{height:175px;margin-left:0;margin-right:0}.prize-image-stats{grid-template-columns:repeat(2,1fr)}.prize-image-stat:nth-child(2){border-right:0}.prize-image-stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}.prize-footer{font-size:9px;gap:9px}.prize-footer .sep{display:none}.prize-launcher{right:14px;bottom:14px}}
+/* ================= WALLET SELECTION MODAL ================= */
+.wallet-modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);z-index:700;display:none;align-items:center;justify-content:center;padding:20px}.wallet-modal.show{display:flex}.wallet-modal-card{width:min(430px,100%);background:#111;border:1px solid #3b301b;border-radius:18px;padding:22px;box-shadow:0 30px 90px rgba(0,0,0,.55)}.wallet-modal-card h3{font-size:18px}.wallet-modal-card p{font-size:11px;color:#777;line-height:1.55;margin-top:5px}.wallet-choice{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding:13px;border:1px solid #292929;border-radius:11px;background:#0b0b0b;color:#eee;cursor:pointer;text-align:left}.wallet-choice:hover{border-color:#9e7920;background:#14120d}.wallet-choice small{color:#777}.wallet-close{float:right;background:none;border:0;color:#888;font-size:22px;cursor:pointer}
+
+/* ===== OPTIMIZED PRIZE DRAW RESPONSIVE PATCH ===== */
+body.modal-open{overflow:hidden;}
+.prize-modal{overscroll-behavior:contain;}
+.prize-modal-box{isolation:isolate;}
+.prize-left,.prize-right{min-width:0;}
+.entry-stepper input{appearance:textfield;-moz-appearance:textfield;}
+.entry-stepper input::-webkit-outer-spin-button,.entry-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.prize-submit:disabled{opacity:.42;cursor:not-allowed;transform:none!important;box-shadow:none!important;}
+.wallet-network[hidden]{display:none!important;}
+.prize-success{overflow-wrap:anywhere;}
+.one{
+  colour:var(--green)
+}
+@media(max-width:900px){
+  .prize-modal-box{display:flex;flex-direction:column;height:min(920px,calc(100vh - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;}
+  .prize-left,.prize-right{flex:0 0 auto;}
+  .prize-left{order:1;}
+  .prize-right{order:2;}
+  .prize-footer{order:3;flex:0 0 50px;}
+}
+@media(max-width:620px){
+  .prize-modal{padding:6px;align-items:stretch;}
+  .prize-modal-box{height:calc(100dvh - 12px);max-height:none;border-radius:16px;}
+  .prize-modal-close{top:10px;right:10px;width:40px;height:40px;font-size:22px;}
+  .prize-left{padding:26px 14px 18px;}
+  .prize-right{padding:20px 14px 18px;}
+  .prize-left h2{font-size:28px;line-height:1.08;max-width:92%;}
+  .prize-big{font-size:44px;line-height:1;}
+  .prize-feature-image{height:150px;}
+  .entry-stepper{grid-template-columns:48px minmax(0,1fr) 48px;}
+  .entry-stepper button{min-height:48px;}
+  .entry-stepper input{min-width:0;font-size:18px;}
+  .entry-presets{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}
+  .entry-preset{min-width:0;padding:9px 4px;}
+  .prize-amount{min-height:54px;}
+  .wallet-network{flex-direction:column;align-items:stretch;}
+  .switch-base-btn{width:100%;}
+  .prize-launcher{left:12px;right:12px;bottom:12px;justify-content:center;width:auto;padding:12px 14px;}
+}
+@media(max-width:380px){
+  .prize-left h2{font-size:25px;}
+  .prize-big{font-size:38px;}
+  .prize-sub{font-size:10px;}
+  .prize-info-card{padding:11px;}
+  .prize-entry-label{margin-top:2px;}
+}
+
+</style>
+</head>
+<body>
+<header class="header">
+<div class="brand"><div class="brand-mark"><img src="Vercelar-Navlogo.png" alt="Vercelar logo" class="nav-logo"></div><div class="brand-name">Vercelar<span>.</span></div></div>
+<nav class="nav" aria-label="Main navigation"><a href="demo.html">Market</a><a href="litepaper.html">Litepaper</a><a href="seedphase.html">Join Seedphase</a><a href="contact.html">Contact</a></nav>
+<div class="header-actions"><div class="network"><span class="network-dot"></span>Base Network</div><button type="button" class="wallet-btn connect-wallet-btn">Connect Wallet</button></div>
+</header>
+
+<main class="page">
+<div class="breadcrumb">Marketplace / <span>Real Estate IPO</span></div>
+<div class="page-heading"><div class="heading-left"><h1>Real Estate Marketplace</h1><p>Access institutional-grade properties through tokenized ownership.</p></div><div class="market-status"><i></i> Marketplace Live</div></div>
+<div class="market-grid">
+<section class="viewer">
+<div class="hero"><img id="heroImage" src="" alt="Selected property"><div class="hero-overlay"></div><div class="hero-top"><div class="badge gold">TOKENIZED PROPERTY</div><div class="badge">IPO OPEN</div></div><div class="hero-info"><h2 id="title"></h2><div class="hero-location"><span class="pin">●</span> <span id="location"></span></div></div></div>
+<div class="gallery" id="gallery"></div>
+<div class="property-content"><div class="stats">
+<div class="stat"><div class="stat-label">Property Value</div><div class="stat-value" id="value"></div></div>
+<div class="stat"><div class="stat-label">IPO Discount</div><div class="stat-value gold" id="discount"></div></div>
+<div class="stat"><div class="stat-label">Token Supply</div><div class="stat-value" id="supply"></div></div>
+<div class="stat"><div class="stat-label">Target Yield</div><div class="stat-value gold" id="yield"></div></div>
+</div><div class="description"><div class="description-title">Investment Overview</div><p id="description"></p></div></div>
+</section>
+
+<aside class="market-sidebar">
+<div><div class="sidebar-title"><h3>Available Properties</h3><span id="assetCount">0 assets</span></div><div class="property-list" id="propertyList"></div></div>
+<div class="payment-panel">
+<div class="ipo-header"><div><h2>Participate in IPO</h2><p>Secure your tokenized allocation</p></div><div class="ipo-badge">OPEN</div></div>
+<div class="selected-property"><div class="selected-label">Selected Asset</div><div class="selected-name" id="selectedProperty"></div></div>
+<div class="mode-switch" role="tablist"><div class="mode-option active" id="ipoMode" role="tab" tabindex="0">IPO Participation</div><div class="mode-option" id="entirePropertyMode" role="tab" tabindex="0">Buy Entire Property</div></div>
+<label class="field-label" for="investmentAmount">Amount</label><div class="amount-field"><input id="investmentAmount" type="number" placeholder="0.00" min="0" step="0.01" inputmode="decimal"><span class="currency">USD</span></div>
+<div class="investment-info"><div class="info-row"><span>IPO price</span><span class="gold">$0.10 / token</span></div><div class="info-row"><span>Estimated tokens</span><span id="estimatedTokens">0</span></div><div class="info-row"><span>Target yield</span><span id="sidebarYield">—</span></div></div>
+<div class="progress-section"><div class="progress-header"><span>IPO Progress</span><strong id="progressPercentage">0%</strong></div><div class="progress"><div class="progress-bar" id="progressBar"></div></div></div>
+<div class="buttons"><button type="button" class="btn connect connect-wallet-btn">Connect Wallet</button><button type="button" class="btn pay" id="paymentBtn">Continue to Payment</button></div>
+<div class="disclaimer">By continuing, you acknowledge that tokenized real-estate investments are subject to applicable terms, risks and regulatory requirements.</div>
+</div>
+</aside>
+</div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* All property content from the supplied page is kept here. */
+const properties=[
+{name:"Ladbroke Grove Residence",location:"Ladbroke Grove, London, UK",value:"$5,500,000",discount:"12%",supply:"100M",yield:"20%",progress:22,image:"./images/F1.jpg",gallery:["./images/F1.jpg","./images/F2.jpg","./images/F3.jpg","./images/F4.jpg","./images/F5.jpg","./images/F6.jpg","./images/F8.jpg","./images/F9.jpg","./images/F7.jpg"],description:`A beautifully finished lateral apartment arranged across the first and second floors of a handsome stucco-fronted building in Ladbroke Grove, London.
+
+The approximately 1,313 sq ft residence features 2 bedrooms, 2 bathrooms and two private balconies overlooking the communal gardens and surrounding streetscape.
+
+The principal living level combines a generous open-plan kitchen and reception area with soaring ceilings, intricate cornicing, tall sash windows and dark timber flooring. A marble-topped island and full-height windows create a bright and sophisticated entertaining space, with direct access to one of the balconies.
+
+A separate dining room provides additional entertaining space and opens onto a second balcony through French doors.
+
+Upstairs, the principal bedroom includes fitted wardrobes and a large ensuite bathroom featuring a freestanding bath, walk-in shower and sauna. The second double bedroom benefits from excellent natural light and access to a walk-in wardrobe, with a separate shower room serving the space.
+
+The residence is positioned close to Westbourne Grove, Portobello Road and Golborne Road, placing residents near independent shops, restaurants, cafés, garden squares and the wider Notting Hill area.
+
+A distinctive London residential asset combining period architecture, contemporary interiors, dual outdoor spaces and a highly desirable West London location.`},
+
+
+{name:"Villa Il Cesto",location:"Greve in Chianti, Tuscany, Italy",value:"$1,680,000",discount:"15%",supply:"100M",yield:"11%",progress:12,image:"./images/A1.jpg",gallery:["./images/A1.jpg","./images/A2.jpg","./images/A3.jpg","./images/A4.jpg","./images/A5.jpg","./images/A7.jpg","./images/A8.jpg"],description:`THIS $1.68M STONE VILLA PUTS YOU IN THE HEART OF CHIANTI — WITH 1.35 HECTARES, A POOL AND COMPLETE PRIVACY 🇮🇹
+
+Hidden among the vineyards and centuries-old woods of Greve in Chianti, Tuscany, Villa Il Cesto is a historic stone estate combining traditional Tuscan architecture with the privacy of a secluded country retreat.
+
+Built in 1920 and carefully renovated in 2021, the property offers approximately 460 m² of total commercial space, including the main residence, a converted former barn and garage.
+
+The main stone house spans around 346 m² over two floors, retaining classic Tuscan details throughout: exposed wooden beams, Florentine terracotta floors, stone fireplaces and generous living spaces.
+
+Inside are multiple living and dining areas, kitchens and 6 bedrooms in total, including an independently accessed guest apartment with its own living room, kitchen, 2 bedrooms, pantry and laundry room.
+
+The upper floor includes another kitchen, dining room, 3 bedrooms and 2 bathrooms.
+
+A 92 m² former barn has been converted into an entertaining area with a dining/tasting room and professional kitchen — potentially ideal for private dinners, events or a hospitality operation.
+
+Outside, the estate extends across approximately 1.35 hectares, including around 2,000 m² of landscaped garden, open land and mature woodland.
+
+There is also a private 3 × 6 m swimming pool, a 50 m² panoramic terrace, a 25 m² garage and parking for another 6 cars.
+
+Despite the privacy, everyday services are approximately 3 km away, while Florence Airport is around 45 km from the property.
+
+Greve in Chianti — Florence, Tuscany
+
+$1,680,000
+Approx. 460 m² total commercial area
+6 bedrooms
+Approx. 1.35 hectares
+Private pool
+92 m² entertaining/dining annex
+Garage + 6 outdoor parking spaces
+Renovated in 2021
+Energy class G
+
+A property that could work equally well as a private Tuscan residence, luxury holiday home or boutique hospitality project in one of Italy's most internationally recognized wine regions.`},
+{name:"Four Oaks — Fess Parker's Historic Santa Barbara Estate",location:"Hope Ranch, Santa Barbara, California, USA",value:"$21,950,000",discount:"12%",supply:"---",yield:"23%",progress:16,image:"./images/B1.jpg",gallery:["./images/B1.jpg","./images/B2.jpg","./images/B3.jpg","./images/B4.jpg"],description:`FESS PARKER'S HISTORIC FOUR OAKS ESTATE — A 1934 SANTA BARBARA LANDMARK LISTED FOR $21.95 MILLION
+
+Four Oaks is a historic 3-acre estate in the prestigious Hope Ranch community of Santa Barbara. The property was once home to Fess Parker, the actor best known for portraying Davy Crockett and Daniel Boone.
+
+The New England-style country house was built in 1934 for Clarence Mitchell, the son of Chicago banking heir John J. Mitchell, and was designed by Santa Barbara architectural firm Edwards & Plunkett.
+
+The estate takes its name from four mature trees on the grounds and features an exceptional collection of amenities, including a private swimming pool, tennis court, rose gardens and a citrus allée.
+
+The property also has a remarkable connection to television history. Julia Child, a friend of Fess Parker, filmed her 13-episode PBS cooking series "Dinner at Julia's" at the residence during 1983 and 1984.
+
+The main residence contains five bedrooms and seven bathrooms. Its interiors include a grand central staircase, paneled library, large sun-filled living room, trellised outdoor dining patio and a chef's kitchen featuring double islands and a professional range.
+
+The primary suite includes a sitting room, two large closets, a spa-like bathroom and a covered deck overlooking the gardens.
+
+A separate wing provides additional sleeping quarters, while a detached guest house adds another bedroom and bathroom.
+
+The property has been renovated and modernized while retaining its historic character. The 3-acre grounds provide unusually large, relatively flat acreage for Hope Ranch.
+
+Residents of Hope Ranch have private access to the beach, tennis courts and approximately 23 miles of equestrian trails. Boutiques, restaurants and a country club with a golf course are also located nearby.
+
+Four Oaks represents a rare combination of Santa Barbara real estate, architectural history, celebrity provenance and established luxury amenities.
+
+Property Highlights:
+
+• Asking price: $21.95 million
+• Approximately 3-acre estate
+• Located in Hope Ranch, Santa Barbara
+• Main residence built in 1934
+• New England-style country house
+• 5 bedrooms
+• 7 bathrooms
+• Detached guest house with 1 bedroom and 1 bathroom
+• Private swimming pool
+• Tennis court
+• Rose gardens
+• Citrus allée
+• Paneled library
+• Chef's kitchen with double islands
+• Professional range
+• Grand central staircase
+• Primary suite with sitting room and two large closets
+• Covered primary-suite deck
+• Historic connection to Fess Parker
+• Filming location for Julia Child's "Dinner at Julia's"
+
+A rare Santa Barbara estate combining historic architecture, celebrity heritage, privacy, expansive grounds and access to one of California's most prestigious coastal residential communities.`},
+{name:"Luxury Residential Property",location:"Lagos, Nigeria",value:"$550,000",discount:"10%",supply:"---",yield:"52%",progress:4,image:"./images/D1.jpg",gallery:["./images/D1.jpg","./images/D2.jpg","./images/D3.jpg","./images/D4.jpg"],description:`LUXURY RESIDENTIAL PROPERTY IN LAGOS — PRIVATE, SECURE AND DESIGNED FOR PREMIUM LIVING
+
+Discover an elegant luxury residential property positioned within one of Lagos' sought-after residential communities, offering a combination of privacy, comfort and a premium lifestyle.
+
+Designed for residents who value security and exclusivity, the property is situated within a controlled residential environment where gated access, estate management and security infrastructure provide an additional layer of privacy and peace of mind.
+
+The residence combines contemporary architecture with spacious living areas, creating an environment suitable for both comfortable family living and long-term investment.
+
+Its Lagos location places residents within reach of the city's major business, entertainment and lifestyle districts, while maintaining the privacy expected from an upscale residential community.
+
+The surrounding luxury residential market includes established neighbourhoods such as Ikoyi, Banana Island, Victoria Island and Lekki, which are recognized for premium homes, gated communities and high-end residential developments.
+
+PROPERTY HIGHLIGHTS:
+
+• Asking price: $550,000
+• Premium residential property
+• Located in Lagos
+• Situated within a private residential environment
+• Controlled/gated access
+• Security-focused residential setting
+• Spacious contemporary living environment
+• Suitable for private residential use
+• Attractive location for professionals and families
+• Potential long-term real-estate investment
+• Access to Lagos' major business and lifestyle districts
+
+LIFESTYLE & LOCATION:
+
+Lagos is one of West Africa's most important commercial and residential markets. Prime residential districts such as Ikoyi, Banana Island, Victoria Island and Lekki attract high-end residential developments because of their proximity to business districts, restaurants, shopping, hospitality and other lifestyle amenities.
+
+For buyers seeking a combination of luxury, privacy and accessibility, a well-managed gated residential environment can provide an attractive alternative to conventional open-access neighbourhoods.
+
+This property presents an opportunity to acquire a premium residential asset in one of Africa's most dynamic cities, with potential for both personal occupancy and long-term real-estate investment.
+
+A sophisticated Lagos residence for buyers who value privacy, security, accessibility and modern luxury.`},
+{name:"342 Saginaw Parkway",location:"Cambridge, Ontario, Canada",value:"$1,069,000",discount:"10%",supply:"100M",yield:"18%",progress:32,image:"./images/E2.webp",gallery:["./images/E2.webp","./images/E3.webp","./images/E7.webp","./images/E8.webp","./images/E9.webp","./images/E10.webp","./images/E5.webp","./images/E6.webp"],description:`A substantial family residence in the sought-after Clemens Mill community of North Galt, Cambridge, offering approximately 4,563 sq ft of total finished living space.
+
+The property features 4 generously sized bedrooms, 3 full bathrooms and 1 half bathroom, together with a main-floor office, den, formal living and dining areas, and a bright modern kitchen with extensive cabinetry, a large island and heated ceramic flooring.
+
+The main living areas feature elegant hardwood flooring, while the finished lower level provides additional flexible space with a wet bar, making it suitable for a home theatre, gym, recreation area or additional family living.
+
+Situated on a private corner lot, the residence includes a double attached garage, additional parking, a balcony, deck, patio, gazebo and shed. The property also benefits from a full basement, newer windows, air purification, reverse osmosis, water softening and owned water-heating equipment.
+
+The location combines residential privacy with convenient access to schools, parks, trails, shopping, Cambridge Centre Mall, Shades Mill Lake, downtown Cambridge and Highway 401.
+
+An established residential asset combining generous interior space, family-oriented amenities and convenient access to the wider Waterloo Region.`},
+{name:"Dimora Belvedere",location:"Montalto delle Marche, Marche, Italy",value:"$800,000",discount:"15%",supply:"---",yield:"21%",progress:1,image:"./images/C1.jpg",gallery:["./images/C1.jpg","./images/C2.jpg","./images/C3.jpg","./images/C4.jpg","./images/C5.jpg","./images/C7.jpg","./images/C8.jpg","./images/C9.jpg","./images/C6.jpg"],description:`DIMORA BELVEDERE — A RENOVATED STONE FARMHOUSE WITH PANORAMIC POOL AND SIBILLINI MOUNTAIN VIEWS 🇮🇹
+
+Set in the rolling hills of Montalto delle Marche in Italy's Marche region, Dimora Belvedere is an elegant, fully renovated stone farmhouse occupying a private and panoramic position overlooking the Sibillini Mountains.
+
+The property combines traditional Marche architecture with contemporary comfort and is surrounded by approximately 1,400 m² of landscaped garden featuring fruit and ornamental trees.
+
+The farmhouse extends across three levels and offers approximately 330 m² of living space.
+
+The ground floor features a large living area with a fireplace, dining room, eat-in kitchen with direct access to the covered porch, study and utility rooms.
+
+The first floor contains the sleeping area with four bedrooms, two bathrooms, two balconies and a small panoramic terrace overlooking the surrounding countryside.
+
+The basement level provides additional flexible space that can be used as a hobby room, gym or kitchen, together with storage rooms and a large garage of approximately 31 m².
+
+Outside, the landscaped garden surrounds the residence and features a panoramic swimming pool with a dedicated solarium area and a large covered porch designed for outdoor lunches and dinners.
+
+A private courtyard provides parking, while the surrounding grounds create a secluded setting offering privacy and tranquility throughout the year.
+
+The property has been renovated while preserving traditional Marche materials and architectural character. It is described as being in excellent condition and ready to be inhabited.
+
+PROPERTY HIGHLIGHTS:
+
+• Asking price: $800,000
+• Approximately 330 m² property
+• Approximately 1,400 m² of land
+• 4 bedrooms
+• 4 bathrooms
+• Large garage of approximately 31 m²
+• Renovated stone farmhouse
+• Panoramic swimming pool
+• Pool solarium area
+• Covered outdoor porch
+• Fireplace
+• Private garden
+• Fruit and ornamental trees
+• Private parking
+• Two balconies
+• Panoramic terrace
+• Sibillini Mountains views
+• Furniture included in the sale
+• Energy Class D
+
+LOCATION:
+
+Montalto delle Marche is approximately 5 minutes away.
+The Adriatic Sea is approximately 30 minutes away.
+San Benedetto del Tronto is approximately 35 minutes away.
+Ascoli Piceno is approximately 40 minutes away.
+Sibillini Mountains National Park is approximately 45 minutes away.
+Ancona and Pescara airports are approximately one hour away.
+
+Dimora Belvedere offers the potential to function as a private Italian residence, holiday home or boutique accommodation property, combining historic stone architecture, modern renovation, panoramic scenery and a private pool in the Marche countryside.`}
+];
+
+const $=id=>document.getElementById(id);
+const heroImage=$("heroImage"),title=$("title"),locationEl=$("location"),valueEl=$("value"),discountEl=$("discount"),supplyEl=$("supply"),yieldEl=$("yield"),descriptionEl=$("description"),gallery=$("gallery"),selectedProperty=$("selectedProperty"),propertyList=$("propertyList"),sidebarYield=$("sidebarYield"),investmentAmount=$("investmentAmount"),estimatedTokens=$("estimatedTokens"),paymentBtn=$("paymentBtn"),ipoMode=$("ipoMode"),entirePropertyMode=$("entirePropertyMode"),progressPercentage=$("progressPercentage"),progressBar=$("progressBar"),assetCount=$("assetCount"),toast=$("toast");
+const walletButtons=document.querySelectorAll(".connect-wallet-btn");
+let selectedIndex=0,purchaseMode="ipo",walletProvider=null,walletInfo=null;
+
+function priceOf(p){return Number(String(p?.value||"").replace(/[^\d.]/g,""))||0}
+function shortAddress(a){return a?`${a.slice(0,6)}...${a.slice(-4)}`:"Connect Wallet"}
+function toastMsg(msg,type=""){toast.textContent=msg;toast.className=`toast show ${type}`;clearTimeout(toastMsg.t);toastMsg.t=setTimeout(()=>toast.className="toast",4000)}
+function updateProgress(p){let n=Number(p?.progress);if(!Number.isFinite(n))n=0;n=Math.max(0,Math.min(n,100));progressPercentage.textContent=`${n}%`;progressBar.style.width=`${n}%`;progressBar.setAttribute("aria-valuenow",n)}
+function updateTokens(){if(purchaseMode==="entire")return;const amount=Number(investmentAmount.value)||0;estimatedTokens.textContent=Math.floor(amount/.10).toLocaleString()}
+function updateEntireAmount(){const amount=priceOf(properties[selectedIndex]);investmentAmount.value=amount||"";estimatedTokens.textContent=amount?Math.floor(amount/.10).toLocaleString():"0"}
+
+function renderGallery(p){
+    gallery.innerHTML="";
+    const imgs=(p.gallery?.length?p.gallery:[p.image]).filter(Boolean);
+    imgs.forEach((src,i)=>{
+        const item=document.createElement("button");item.type="button";item.className="gallery-item";item.setAttribute("aria-label",`View image ${i+1}`);
+        if(i===0)item.classList.add("active");
+        const img=document.createElement("img");img.src=src;img.alt=`${p.name} image ${i+1}`;img.loading=i?"lazy":"eager";
+        img.onerror=()=>{item.style.display="none";console.warn("Missing image asset (hidden):",src)};
+        item.appendChild(img);item.onclick=()=>{setHeroImage(src,p.name||"Property");document.querySelectorAll(".gallery-item").forEach(x=>x.classList.remove("active"));item.classList.add("active")};gallery.appendChild(item);
+    });
+}
+function setHeroImage(src, alt){
+    heroImage.onerror = function(){
+        heroImage.onerror = null;
+        heroImage.removeAttribute("src");
+        heroImage.style.visibility = "hidden";
+        console.warn("Hero image unavailable:", src);
+    };
+    heroImage.style.visibility = "visible";
+    heroImage.src = src || "";
+    heroImage.alt = alt || "Property";
+}
+function displayProperty(index){
+    if(!properties[index])return;selectedIndex=index;const p=properties[index];
+    setHeroImage(p.image||"",p.name||"Property");title.textContent=p.name||"";locationEl.textContent=p.location||"";valueEl.textContent=p.value||"";discountEl.textContent=p.discount||"---";supplyEl.textContent=p.supply||"---";yieldEl.textContent=p.yield||"---";sidebarYield.textContent=p.yield||"---";descriptionEl.textContent=p.description||"";selectedProperty.textContent=p.name||"";updateProgress(p);renderGallery(p);
+    document.querySelectorAll(".property-card").forEach((c,i)=>{c.classList.toggle("active",i===index);c.setAttribute("aria-selected",i===index?"true":"false")});
+    if(purchaseMode==="entire")updateEntireAmount();
+}
+function createCards(){
+    propertyList.innerHTML="";assetCount.textContent=`${properties.length} assets`;
+    properties.forEach((p,i)=>{
+        const card=document.createElement("button");card.type="button";card.className="property-card";card.setAttribute("aria-selected","false");
+        const img=document.createElement("img");img.src=p.image||"";img.alt=p.name||"Property";img.loading="lazy";img.onerror=()=>{img.style.visibility="hidden";img.alt="Image unavailable"};
+        const d=document.createElement("div"),n=document.createElement("div"),l=document.createElement("div"),v=document.createElement("div"),y=document.createElement("div"),s=document.createElement("small");
+        n.className="card-name";n.textContent=p.name||"";l.className="card-location";l.textContent=p.location||"";v.className="card-price";v.textContent=p.value||"";d.append(n,l,v);y.className="card-yield";y.textContent=p.yield||"---";y.append(document.createElement("br"));s.textContent="Yield";y.append(s);card.append(img,d,y);card.onclick=()=>displayProperty(i);propertyList.append(card);
+    });
+}
+function mode(mode){purchaseMode=mode;const entire=mode==="entire";ipoMode.classList.toggle("active",!entire);entirePropertyMode.classList.toggle("active",entire);investmentAmount.readOnly=entire;if(entire)updateEntireAmount();else{investmentAmount.value="";estimatedTokens.textContent="0"}}
+ipoMode.onclick=()=>mode("ipo");entirePropertyMode.onclick=()=>mode("entire");investmentAmount.oninput=updateTokens;
+[ipoMode,entirePropertyMode].forEach(x=>x.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();x.click()}});
+
+/* =========================================================
+   ROBUST WEB3 WALLET CONNECTION
+   Supports:
+   - EIP-6963 multi-wallet discovery
+   - MetaMask / injected EIP-1193 providers
+   - window.ethereum.providers
+   - Existing connected accounts
+   - Account/network changes
+   - file:// diagnostics
+========================================================= */
+
+window.walletProvider = null;
+window.walletInfo = null;
+const discoveredWallets = [];
+let walletListenersAttached = new WeakSet();
+
+function walletName(provider){
+    if(provider?.isMetaMask) return "MetaMask";
+    if(provider?.isCoinbaseWallet) return "Coinbase Wallet";
+    return "Web3 Wallet";
+}
+
+function requestWallets(){
+    try { window.dispatchEvent(new Event("eip6963:requestProvider")); } catch(e) {}
+}
+
+window.addEventListener("eip6963:announceProvider", event => {
+    const detail = event.detail;
+    if(!detail?.provider) return;
+    if(!discoveredWallets.some(w => w.provider === detail.provider)){
+        discoveredWallets.push(detail);
+    }
+});
+
+function collectInjectedProviders(){
+    const providers = [];
+    const eth = window.ethereum;
+    if(!eth) return providers;
+
+    if(Array.isArray(eth.providers)){
+        eth.providers.forEach(p => { if(p && !providers.includes(p)) providers.push(p); });
+    }
+    if(!providers.includes(eth)) providers.push(eth);
+    return providers;
+}
+
+function findWallet(){
+    /* Prefer EIP-6963 MetaMask */
+    let entry = discoveredWallets.find(w =>
+        String(w.info?.name || "").toLowerCase().includes("metamask")
+    );
+    if(entry){
+        window.walletInfo = entry.info || {name:"MetaMask"};
+        return entry.provider;
+    }
+
+    /* Then any EIP-6963 wallet */
+    entry = discoveredWallets[0];
+    if(entry){
+        window.walletInfo = entry.info || {name:"Web3 Wallet"};
+        return entry.provider;
+    }
+
+    /* Then injected providers */
+    const injected = collectInjectedProviders();
+    const meta = injected.find(p => p?.isMetaMask);
+    const provider = meta || injected[0] || null;
+    if(provider){
+        window.walletInfo = {name: walletName(provider)};
+        return provider;
+    }
+
+    return null;
+}
+
+function setWalletButtons(address){
+    walletButtons.forEach(button => {
+        button.textContent = address ? shortAddress(address) : "Connect Wallet";
+        button.style.borderColor = address ? "var(--green)" : "";
+        button.style.color = address ? "var(--green)" : "";
+        if(address) button.dataset.connected = "true";
+        else delete button.dataset.connected;
+    });
+}
+
+function attachWalletListeners(provider){
+    if(!provider || typeof provider.on !== "function") return;
+    if(walletListenersAttached.has(provider)) return;
+    walletListenersAttached.add(provider);
+
+    provider.on("accountsChanged", accounts => {
+        const address = accounts?.[0] || null;
+        setWalletButtons(address);
+        if(address) toastMsg(`Wallet connected: ${shortAddress(address)}`, "success");
+        else toastMsg("Wallet disconnected.", "error");
+    });
+
+    provider.on("chainChanged", chainId => {
+        console.log("Wallet network changed:", chainId);
+    });
+}
+
+async function getExistingAccount(provider){
+    if(!provider?.request) return null;
+    try{
+        const accounts = await provider.request({method:"eth_accounts"});
+        return accounts?.[0] || null;
+    }catch(error){
+        console.warn("Could not read existing wallet account:", error);
+        return null;
+    }
+}
+
+async function discoverWallet(timeoutMs = 1800){
+    requestWallets();
+
+    let provider = findWallet();
+    if(provider) return provider;
+
+    const started = Date.now();
+    while(Date.now() - started < timeoutMs){
+        await new Promise(resolve => setTimeout(resolve, 100));
+        provider = findWallet();
+        if(provider) return provider;
+    }
+    return null;
+}
+
+function walletEnvironmentMessage(){
+    if(location.protocol === "file:"){
+        return "Your page is being opened directly as a file (file://). Browser wallet extensions often do not inject their Web3 provider into local files. Run this page through a local web server (for example http://localhost) or deploy it to your website, then connect the wallet again.";
+    }
+    return "No browser Web3 wallet provider was detected. Make sure MetaMask or another EIP-1193 wallet extension is installed, enabled for this site, and unlocked.";
+}
+
+async function connectWallet(){
+    const provider = await discoverWallet();
+
+    if(!provider){
+        console.error("No EIP-1193 wallet provider detected.", {
+            protocol: location.protocol,
+            ethereum: !!window.ethereum,
+            eip6963Wallets: discoveredWallets.length,
+            url: location.href
+        });
+        toastMsg(walletEnvironmentMessage(), "error");
+        return null;
+    }
+
+    window.walletProvider = provider;
+    attachWalletListeners(provider);
+
+    try{
+        const accounts = await provider.request({method:"eth_requestAccounts"});
+        const address = accounts?.[0];
+
+        if(!address){
+            toastMsg("The wallet did not return an account. Unlock the wallet and try again.", "error");
+            return null;
+        }
+
+        setWalletButtons(address);
+        toastMsg(`Connected to ${window.walletInfo?.name || walletName(provider)}: ${shortAddress(address)}`, "success");
+        return address;
+    }catch(error){
+        console.error("Wallet connection failed:", error);
+
+        if(error?.code === 4001){
+            toastMsg("Wallet connection was rejected.", "error");
+        }else if(error?.code === -32002){
+            toastMsg("Your wallet already has a connection request open. Open the wallet extension and complete it.", "error");
+        }else{
+            toastMsg(`Unable to connect: ${error?.message || "Unknown wallet error"}`, "error");
+        }
+        return null;
+    }
+}
+
+walletButtons.forEach(button => {
+    button.addEventListener("click", connectWallet);
+});
+
+/* Detect a wallet that is already connected when the page loads. */
+(async function initializeWallet(){
+    requestWallets();
+    const provider = await discoverWallet(1000);
+    if(!provider) return;
+
+    window.walletProvider = provider;
+    attachWalletListeners(provider);
+
+    const address = await getExistingAccount(provider);
+    if(address) setWalletButtons(address);
+})();
+
+requestWallets();createCards();displayProperty(0);
+
+</script>
+
+<!-- =========================================================
+     PROPERTY PRIZE DRAW LAUNCHER + POPUP
+========================================================= -->
+<button class="prize-launcher" id="prizeLauncher" type="button">
+  <span class="prize-launcher-dot"></span>
+  $50,000 Property shares Prize Draw
+</button>
+
+<div class="prize-modal" id="prizeModal" aria-hidden="true">
+  <div class="prize-modal-box" role="dialog" aria-modal="true" aria-labelledby="prizeModalTitle">
+    <button class="prize-modal-close" id="prizeModalClose" type="button" aria-label="Close">×</button>
+
+    <section class="prize-left">
+      <div class="prize-left-head">
+        <div class="prize-eyebrow">18+ • PROPERTY PRIZE DRAW • PRE-LAUNCH</div>
+        <h2 id="prizeModalTitle">A chance with <span class="one">$1</span> to win property share value.</h2>
+        <div class="prize-big">$50,000</div>
+        <div class="prize-sub">Property prize pool • 20 potential winners</div>
+      </div>
+
+      <div class="prize-feature-image">
+        <img src="./images/AB1.png" alt="Luxury property illustration">
+        <div class="prize-image-stats">
+          <div class="prize-image-stat"><strong>$50,000</strong><span>Property Pool</span></div>
+          <div class="prize-image-stat"><strong>20</strong><span>Winners</span></div>
+          <div class="prize-image-stat"><strong>$1</strong><span>Per Entry</span></div>
+          <div class="prize-image-stat"><strong>✓</strong><span>Secure &amp; Transparent</span></div>
+        </div>
+      </div>
+
+      <div class="prize-info-card gold-card">
+        <h3>🏆 &nbsp;20 potential winners</h3>
+        <p>Concept: The prize pool is represented as shared property value. Final prize structure and allocation are subject to approved official rules and legality.</p>
+      </div>
+
+      <div class="prize-info-card gold-card">
+        <h3>🎟 &nbsp;Multiple entries</h3>
+        <p>Users may choose to have multiple entries, Final entry mechanics, odds and eligibility will be established before launch.</p>
+      </div>
+
+      <div class="prize-disclosure">
+        <strong>⚠  </div>
+    </section>
+
+    <section class="prize-right">
+      <div class="prize-right-head">
+        <h3>Enter the draw</h3>
+        <p>Select the number of entries you would like.</p>
+      </div>
+
+      <label class="prize-entry-label" for="prizeEntries">Number of entries</label>
+      <div class="entry-stepper">
+        <button id="entryMinus" type="button" aria-label="Decrease entries">−</button>
+        <input id="prizeEntries" type="number" min="1" max="100" value="1" inputmode="numeric" aria-label="Number of entries">
+        <button id="entryPlus" type="button" aria-label="Increase entries">+</button>
+      </div>
+
+      <div class="entry-presets" aria-label="Entry presets">
+        <button class="entry-preset active" type="button" data-entry="1">1</button>
+        <button class="entry-preset" type="button" data-entry="5">5</button>
+        <button class="entry-preset" type="button" data-entry="10">10</button>
+        <button class="entry-preset" type="button" data-entry="20">20</button>
+        <button class="entry-preset" type="button" data-entry="50">50</button>
+      </div>
+
+      <div class="prize-amount">
+        <strong id="prizeTotal">$1.00</strong>
+        <div class="prize-token"><span class="usdc-icon">$</span> USDC</div>
+      </div>
+      <div class="prize-amount-note">$1.00 per entry • You can enter as many times as you like.</div>
+
+      <label class="prize-age">
+        <input id="prizeAge" type="checkbox">
+        <span>I confirm that I am <strong>18 years of age or older</strong> and understand this promotion is intended for adults only.</span>
+      </label>
+
+      <div class="wallet-status warn" id="walletStatus">
+        <span class="status-dot"></span>
+        <span id="walletStatusText">Wallet not connected</span>
+      </div>
+
+      <div class="wallet-actions">
+        <button class="wallet-btn primary-wallet" id="connectPrizeWallet" type="button">CONNECT EVM WALLET</button>
+      </div>
+
+      <!-- This panel is hidden until a wallet has actually connected. -->
+      <div class="wallet-network" id="walletNetwork" hidden>
+        <div class="wallet-network-main">
+          <span class="network-indicator" id="networkIndicator"></span>
+          <div>
+            <strong id="networkName">Network</strong>
+            <small id="networkHint">Checking network…</small>
+          </div>
+        </div>
+        <button class="wallet-btn switch-base-btn" id="switchBase" type="button">SWITCH TO BASE</button>
+      </div>
+
+      <div class="wallet-address" id="walletAddress"></div>
+      <div class="payment-state" id="paymentState"></div>
+
+      <button class="prize-submit" id="prizeSubmit" type="button" disabled>PAY &amp; ENTER</button>
+      <div class="prize-secure-note"><span>♙</span><span>Wallet connection only requests approval from your wallet.</span></div>
+
+      <div class="prize-success" id="prizeSuccess">
+        <strong>Goodluck, You're in.</strong><br>
+        Your selected <span id="prizeSuccessCount">1</span> entry/entries have been simulated. <strong>No payment was taken and no real lottery entry was created.</strong>
+      </div>
+    </section>
+
+    <footer class="prize-footer">
+      <span class="shield">♢</span><span>Secure</span><span class="sep">•</span><span>Transparent</span><span class="sep">•</span><span>Fair</span>
+    </footer>
+  </div>
+</div>
+
+
+<div class="wallet-modal" id="walletModal" aria-hidden="true">
+  <div class="wallet-modal-card">
+    <button class="wallet-close" id="walletModalClose" type="button" aria-label="Close">×</button>
+    <h3>Choose an EVM wallet</h3>
+    <p>Select a wallet compatible with Ethereum/Base. The site uses the standard EIP-1193 provider interface and EIP-6963 discovery where available.</p>
+    <div id="walletChoices"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const launcher = $('prizeLauncher');
+  const modal = $('prizeModal');
+  const closeBtn = $('prizeModalClose');
+  const entries = $('prizeEntries');
+  const total = $('prizeTotal');
+  const age = $('prizeAge');
+  const submit = $('prizeSubmit');
+  const success = $('prizeSuccess');
+  const successCount = $('prizeSuccessCount');
+  const connectBtn = $('connectPrizeWallet');
+  const walletModal = $('walletModal');
+  const walletChoices = $('walletChoices');
+  const walletModalClose = $('walletModalClose');
+  const walletStatus = $('walletStatus');
+  const walletStatusText = $('walletStatusText');
+  const walletAddress = $('walletAddress');
+  const walletNetwork = $('walletNetwork');
+  const networkIndicator = $('networkIndicator');
+  const networkName = $('networkName');
+  const networkHint = $('networkHint');
+  const switchBaseBtn = $('switchBase');
+  const paymentState = $('paymentState');
+
+  const MIN_ENTRIES = 1;
+  const MAX_ENTRIES = 100;
+  const ENTRY_PRICE_USD = 1;
+  const BASE_CHAIN_ID = '0x2105'; // Base Mainnet, 8453
+
+  // Keep the prototype safe until the approved production address is supplied.
+  const PAYMENT_RECIPIENT = 'REPLACE_WITH_APPROVED_TREASURY_OR_ENTRY_CONTRACT';
+  const PAYMENT_ENABLED = /^0x[a-fA-F0-9]{40}$/.test(PAYMENT_RECIPIENT);
+
+  const BASE_PARAMS = {
+    chainId: BASE_CHAIN_ID,
+    chainName: 'Base Mainnet',
+    nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+    rpcUrls: ['https://mainnet.base.org'],
+    blockExplorerUrls: ['https://basescan.org/']
+  };
+
+  let provider = null;
+  let account = null;
+  let chainId = null;
+  let connectedProviderName = 'EVM Wallet';
+  let previousFocus = null;
+  let lastBoundProvider = null;
+  const discovered = [];
+
+  const clampEntries = (value) => {
+    const n = Number.parseInt(value, 10);
+    return Number.isFinite(n)
+      ? Math.min(MAX_ENTRIES, Math.max(MIN_ENTRIES, n))
+      : MIN_ENTRIES;
+  };
+
+  const shortAddress = (address) =>
+    address ? `${address.slice(0, 6)}…${address.slice(-4)}` : '';
+
+  function isBase() {
+    return chainId === BASE_CHAIN_ID;
+  }
+
+  function setStatus(kind, text) {
+    walletStatus.className = `wallet-status ${kind}`;
+    walletStatusText.textContent = text;
+  }
+
+  function setPaymentState(text = '', error = false) {
+    paymentState.textContent = text;
+    paymentState.className = text
+      ? `payment-state show${error ? ' error' : ''}`
+      : 'payment-state';
+  }
+
+  function updateEntryTotal() {
+    const n = clampEntries(entries.value);
+    entries.value = n;
+    total.textContent = `$${(n * ENTRY_PRICE_USD).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })}`;
+
+    document.querySelectorAll('.entry-preset').forEach((button) => {
+      button.classList.toggle('active', Number(button.dataset.entry) === n);
+    });
+
+    success.classList.remove('show');
+    updateSubmitState();
+  }
+
+  function updateSubmitState() {
+    submit.disabled = !(
+      age.checked &&
+      account &&
+      isBase() &&
+      PAYMENT_ENABLED
+    );
+  }
+
+  function updateNetworkUI() {
+    if (!provider || !account) {
+      walletNetwork.hidden = true;
+      switchBaseBtn.hidden = true;
+      return;
+    }
+
+    walletNetwork.hidden = false;
+    const onBase = isBase();
+    networkIndicator.className = `network-indicator ${onBase ? 'ok' : 'bad'}`;
+    networkName.textContent = onBase ? 'Base Mainnet' : 'Wrong Network';
+    networkHint.textContent = onBase
+      ? 'Wallet is connected to Base.'
+      : 'Switch to Base Network to continue.';
+    switchBaseBtn.hidden = onBase;
+    walletNetwork.classList.toggle('base', onBase);
+    walletNetwork.classList.toggle('wrong', !onBase);
+    updateSubmitState();
+  }
+
+  function updateWalletUI() {
+    if (!account) {
+      walletAddress.textContent = '';
+      setStatus('warn', 'Wallet not connected');
+      walletNetwork.hidden = true;
+      switchBaseBtn.hidden = true;
+    } else {
+      walletAddress.textContent = `${connectedProviderName} • ${shortAddress(account)}`;
+      setStatus('connected', `${connectedProviderName} connected • ${shortAddress(account)}`);
+      updateNetworkUI();
+    }
+    updateSubmitState();
+  }
+
+  function openPrize() {
+    previousFocus = document.activeElement;
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    updateEntryTotal();
+    window.setTimeout(() => entries.focus(), 80);
+  }
+
+  function closePrize() {
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    previousFocus?.focus?.();
+  }
+
+  function openWalletChooser() {
+    const list = getProviders();
+    walletChoices.replaceChildren();
+
+    if (!list.length) {
+      const notice = document.createElement('div');
+      notice.className = 'notice';
+      notice.style.marginTop = '14px';
+      notice.textContent = 'No injected EVM wallet was detected. Install or enable a compatible browser wallet, then reload the page.';
+      walletChoices.appendChild(notice);
+    }
+
+    list.forEach(({ provider: walletProvider, info }, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'wallet-choice';
+      const name = info?.name || `EVM Wallet ${index + 1}`;
+
+      const left = document.createElement('span');
+      const strong = document.createElement('strong');
+      strong.textContent = name;
+      const small = document.createElement('small');
+      small.textContent = 'EVM / EIP-1193 provider';
+      left.append(strong, document.createElement('br'), small);
+
+      const arrow = document.createElement('span');
+      arrow.textContent = '›';
+      button.append(left, arrow);
+      button.addEventListener('click', () => connectWallet(walletProvider, name));
+      walletChoices.appendChild(button);
+    });
+
+    walletModal.classList.add('show');
+    walletModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeWalletChooser() {
+    walletModal.classList.remove('show');
+    walletModal.setAttribute('aria-hidden', 'true');
+  }
+
+  function addDiscoveredProvider(detail) {
+    if (!detail?.provider) return;
+    if (!discovered.some((item) => item.provider === detail.provider)) {
+      discovered.push(detail);
+    }
+  }
+
+  function getProviders() {
+    const result = [...discovered];
+    const eth = window.ethereum;
+
+    if (Array.isArray(eth?.providers)) {
+      eth.providers.forEach((p) => {
+        if (p && !result.some((item) => item.provider === p)) {
+          result.push({
+            provider: p,
+            info: { name: p.isMetaMask ? 'MetaMask' : 'Injected EVM Wallet' }
+          });
+        }
+      });
+    } else if (eth && !result.some((item) => item.provider === eth)) {
+      result.push({
+        provider: eth,
+        info: { name: eth.isMetaMask ? 'MetaMask' : 'Injected EVM Wallet' }
+      });
+    }
+
+    return result;
+  }
+
+  async function connectWallet(walletProvider, name) {
+    try {
+      provider = walletProvider;
+      connectedProviderName = name || 'EVM Wallet';
+
+      const accounts = await provider.request({ method: 'eth_requestAccounts' });
+      account = accounts?.[0] || null;
+      if (!account) throw new Error('The wallet did not return an account.');
+
+      chainId = await provider.request({ method: 'eth_chainId' });
+      closeWalletChooser();
+      attachProviderListeners(provider);
+      updateWalletUI();
+      setPaymentState(
+        isBase()
+          ? ''
+          : 'Your wallet is connected. Switch to Base to continue.'
+      );
+    } catch (error) {
+      if (error?.code === 4001) {
+        setStatus('warn', 'Wallet connection rejected');
+      } else if (error?.code === -32002) {
+        setStatus('warn', 'Wallet request already pending — open your wallet.');
+      } else {
+        setStatus('warn', error?.message || 'Unable to connect wallet');
+      }
+      updateSubmitState();
+    }
+  }
+
+  async function switchToBase() {
+    if (!provider || !account) return false;
+
+    try {
+      await provider.request({
+        method: 'wallet_switchEthereumChain',
+        params: [{ chainId: BASE_CHAIN_ID }]
+      });
+    } catch (error) {
+      if (error?.code === 4902) {
+        await provider.request({
+          method: 'wallet_addEthereumChain',
+          params: [BASE_PARAMS]
+        });
+      } else if (error?.code === 4001) {
+        setPaymentState('Network switch was rejected in your wallet.', true);
+        return false;
+      } else {
+        setPaymentState(error?.message || 'Could not switch to Base.', true);
+        return false;
+      }
+    }
+
+    chainId = await provider.request({ method: 'eth_chainId' });
+    updateNetworkUI();
+    updateWalletUI();
+    return isBase();
+  }
+
+  function attachProviderListeners(walletProvider) {
+    if (!walletProvider?.on || walletProvider === lastBoundProvider) return;
+    lastBoundProvider = walletProvider;
+
+    walletProvider.on('accountsChanged', (accounts) => {
+      account = accounts?.[0] || null;
+      if (!account) {
+        chainId = null;
+        provider = null;
+        lastBoundProvider = null;
+      }
+      updateWalletUI();
+      updateSubmitState();
+    });
+
+    walletProvider.on('chainChanged', (newChainId) => {
+      chainId = newChainId;
+      updateNetworkUI();
+      setPaymentState(isBase() ? '' : 'Switch to Base Network to continue.');
+    });
+
+    walletProvider.on('disconnect', () => {
+      account = null;
+      chainId = null;
+      provider = null;
+      lastBoundProvider = null;
+      updateWalletUI();
+    });
+  }
+
+  async function autoDetectExistingWallet() {
+    const list = getProviders();
+    for (const item of list) {
+      try {
+        const accounts = await item.provider.request({ method: 'eth_accounts' });
+        if (accounts?.[0]) {
+          await connectWallet(item.provider, item.info?.name || 'EVM Wallet');
+          return;
+        }
+      } catch (_) {
+        // Ignore silent detection errors.
+      }
+    }
+  }
+
+  async function sendUSDCPrototypePayment() {
+    if (!provider || !account) throw new Error('Connect an EVM wallet first.');
+    if (!isBase()) throw new Error('Switch to Base before paying.');
+    if (!PAYMENT_ENABLED) {
+      throw new Error('Prototype mode: payment is disabled until the approved production payment address/contract is configured.');
+    }
+
+    // USDC on Base. Production should use an audited contract/backend flow,
+    // verify the Transfer event server-side, and create an entry only after validation.
+    const USDC_ADDRESS = '0xCC57CADe48526b327ded2c39c72E141a645847a8';
+    const amount = BigInt(clampEntries(entries.value)) * 1_000_000n;
+    const selector = 'a9059cbb';
+    const recipient = PAYMENT_RECIPIENT.slice(2).padStart(64, '0');
+    const value = amount.toString(16).padStart(64, '0');
+    const data = `0x${selector}${recipient}${value}`;
+
+    setPaymentState('Waiting for your wallet to approve the USDC payment…');
+    const txHash = await provider.request({
+      method: 'eth_sendTransaction',
+      params: [{ from: account, to: USDC_ADDRESS, value: '0x0', data }]
+    });
+
+    setPaymentState('Payment submitted. Waiting for Base confirmation…');
+    await waitForReceipt(txHash);
+    return txHash;
+  }
+
+  async function waitForReceipt(txHash) {
+    for (let attempt = 0; attempt < 90; attempt += 1) {
+      const receipt = await provider.request({
+        method: 'eth_getTransactionReceipt',
+        params: [txHash]
+      });
+
+      if (receipt) {
+        if (receipt.status === '0x1' || receipt.status === 1) return receipt;
+        throw new Error('The payment transaction failed on Base.');
+      }
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+    throw new Error('Confirmation is taking longer than expected. Verify the transaction on Base Explorer.');
+  }
+
+  launcher.addEventListener('click', openPrize);
+  closeBtn.addEventListener('click', closePrize);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closePrize();
+  });
+  walletModalClose.addEventListener('click', closeWalletChooser);
+  walletModal.addEventListener('click', (event) => {
+    if (event.target === walletModal) closeWalletChooser();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (walletModal.classList.contains('show')) closeWalletChooser();
+      else if (modal.classList.contains('show')) closePrize();
+    }
+  });
+
+  entries.addEventListener('input', updateEntryTotal);
+  entries.addEventListener('blur', updateEntryTotal);
+  age.addEventListener('change', updateSubmitState);
+
+  document.querySelectorAll('.entry-preset').forEach((button) => {
+    button.addEventListener('click', () => {
+      entries.value = button.dataset.entry;
+      updateEntryTotal();
+    });
+  });
+
+  $('entryMinus').addEventListener('click', () => {
+    entries.value = clampEntries(entries.value) - 1;
+    updateEntryTotal();
+  });
+
+  $('entryPlus').addEventListener('click', () => {
+    entries.value = clampEntries(entries.value) + 1;
+    updateEntryTotal();
+  });
+
+  connectBtn.addEventListener('click', openWalletChooser);
+  switchBaseBtn.addEventListener('click', switchToBase);
+
+  submit.addEventListener('click', async () => {
+    if (!age.checked) return;
+    if (!account) {
+      openWalletChooser();
+      return;
+    }
+    if (!isBase()) {
+      await switchToBase();
+      return;
+    }
+    if (!PAYMENT_ENABLED) {
+      setPaymentState('Prototype mode: no payment was taken and no live entry was created.', true);
+      return;
+    }
+
+    submit.disabled = true;
+    try {
+      const count = clampEntries(entries.value);
+      const txHash = await sendUSDCPrototypePayment();
+      successCount.textContent = count;
+      success.classList.add('show');
+      setPaymentState(`Payment confirmed: ${txHash.slice(0, 10)}…${txHash.slice(-8)}.`);
+    } catch (error) {
+      setPaymentState(
+        error?.code === 4001
+          ? 'Payment rejected in your wallet.'
+          : error?.message || 'Payment failed.',
+        true
+      );
+    } finally {
+      updateSubmitState();
+    }
+  });
+
+  window.addEventListener('eip6963:announceProvider', (event) => {
+    addDiscoveredProvider(event.detail);
+  });
+
+  // Ask all installed EIP-6963 wallets to announce themselves.
+  window.dispatchEvent(new Event('eip6963:requestProvider'));
+  window.setTimeout(() => {
+    window.dispatchEvent(new Event('eip6963:requestProvider'));
+    autoDetectExistingWallet();
+  }, 400);
+
+  // Initial state.
+  walletNetwork.hidden = true;
+  switchBaseBtn.hidden = true;
+  updateEntryTotal();
+})();
+</script>
+
+</body>
+</html>

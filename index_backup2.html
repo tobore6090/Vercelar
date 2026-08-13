@@ -1,0 +1,3469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robinals Landing Page Replica</title>
+
+  <style>
+    :root {
+  --bg: #020302;
+  --panel: #090909;
+  --panel-2: #0d0d0d;
+  --border: #2a2a2a;
+  --border-soft: #1b1b1b;
+  --text: #f4f4f4;
+  --muted: #8b8b8b;
+  --gold: #d6a72f;
+  --gold-soft: rgba(214, 167, 47, 0.18);
+  --pink: #ffc4dc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+html {
+  background: url("./Background.png") center center / cover no-repeat fixed;
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,0.035), transparent 1px) top / 100% 1px no-repeat,
+    radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.7) 70%);
+  opacity: 0.85;
+  z-index: 0;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   Navbar
+========================= */
+
+.navbar {
+  width: calc(100% - 48px);
+  height: 83px;
+  margin: 0px 24px 0px;
+  padding: 10px 22px;
+
+  position: sticky;
+  top: 0px;
+  z-index: 999;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  background: rgba(5, 5, 5, 0.9);
+  border: 1px solid rgba(214, 167, 47, 0.38);
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.025) inset,
+    0 18px 70px rgba(0, 0, 0, 0.55),
+    0 0 80px rgba(214, 167, 47, 0.08);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 250px;
+  min-width: 250px;
+
+  color: #ffffff;
+  text-decoration: none;
+  line-height: 1;
+}
+
+/* Controls the logo box size */
+.nav-logo-box {
+  width: 81px;
+  height: 81px;
+  min-width: 81px;
+  max-width: 81px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* Forces SVG to stay inside the nav */
+.nav-logo-box img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  display: block;
+}
+
+.nav-brand-text {
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Horizontal nav list */
+.nav-menu {
+  flex: 1;
+  max-width: 640px;
+  height: 52px;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+
+  padding: 0 34px;
+  margin: 0;
+
+  list-style: none;
+
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 999px;
+}
+
+.nav-menu ul {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: center;
+  gap: 108px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #9f9f9f;
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 850;
+  line-height: 1;
+  white-space: nowrap;
+
+  transition:
+    color 0.2s ease,
+    text-shadow 0.2s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--gold);
+  text-shadow: 0 0 18px rgba(214, 167, 47, 0.4);
+}
+
+.connect-btn {
+  width: 170px;
+  min-width: 170px;
+  height: 46px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  border: 1px solid rgba(214, 167, 47, 0.95);
+
+  background: #050505;
+  color: var(--gold);
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 0 0 1px rgba(214, 167, 47, 0.08) inset,
+    0 0 28px rgba(214, 167, 47, 0.12);
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.connect-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(214, 167, 47, 0.1);
+  color: #f0c84b;
+  box-shadow:
+    0 0 0 1px rgba(214, 167, 47, 0.18) inset,
+    0 0 36px rgba(214, 167, 47, 0.25);
+}
+
+/* =========================
+   Main
+========================= */
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 72px;
+  padding-bottom: 48px;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(129, 118, 52, 0.35);
+  background: rgba(0,0,0,0.56);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 10px;
+  line-height: 1;
+  color: #686868;
+  margin-bottom: 18px;
+  box-shadow: 0 0 16px rgba(214, 167, 47, 0.08);
+}
+
+.breadcrumb span {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.breadcrumb em {
+  color: #777;
+  font-style: normal;
+}
+
+h1 {
+  max-width: 850px;
+  font-size: clamp(48px, 6.1vw, 76px);
+  line-height: 0.82;
+  letter-spacing: -0.085em;
+  text-align: center;
+  font-weight: 950;
+  margin-bottom: 22px;
+  color: #ffffff;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+h1 .lime {
+  color: var(--gold);
+  text-shadow: none;
+}
+
+.hero-title {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-title::before,
+.hero-title::after {
+  content: attr(data-text);
+  white-space: pre-line;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.hero-title::before {
+  transform: translate(-3px, 2px);
+  color: #ff5f87;
+}
+
+.hero-title::after {
+  transform: translate(3px, -1px);
+  color: #6bc7ff;
+}
+
+.subtitle {
+  max-width: 430px;
+  text-align: center;
+  color: #b7b7b7;
+  font-size: 13px;
+  line-height: 1.25;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn {
+  height: 31px;
+  padding: 0 15px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: #d6a93a;
+  color: #050505;
+}
+
+.btn-secondary {
+  background: #060606;
+  color: #d6a93a;
+  border-color: #343434;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 45px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #303030;
+  background: #050505;
+  color: #919191;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.pill:first-child {
+  border-color: rgba(214, 167, 47, 0.72);
+  box-shadow: 0 0 12px rgba(214, 167, 47, 0.22);
+}
+
+.pill strong {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.pill b {
+  color: #fff;
+  font-weight: 800;
+}
+
+/* =========================
+   Logo Card
+========================= */
+
+.logo-card {
+  width: 214px;
+  height: 214px;
+  border: 1px solid #343434;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #111, #050505 55%, #080808);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 100px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.015) inset,
+    0 30px 90px rgba(214, 167, 47, 0.12),
+    0 0 120px rgba(214, 167, 47, 0.08);
+  overflow: hidden;
+}
+
+.logo {
+  width: 165px;
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* =========================
+   Steps
+========================= */
+
+.steps {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 32px 16px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.step-card {
+  width: 100%;
+  padding: 24px;
+  border: 1px solid rgba(255, 199, 77, 0.22);
+  border-radius: 14px;
+  background: rgba(8, 8, 8, 0.78);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.step-card.locked {
+  opacity: 0.85;
+}
+
+.step-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.step-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.step-index {
+  min-width: 42px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.04em;
+}
+
+.step-index.bonus {
+  min-width: 58px;
+}
+
+.step-title-area {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step-tag {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.48);
+  text-transform: lowercase;
+}
+
+.step-tag strong {
+  color: #d6a93a;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.status {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 1px solid rgba(214, 169, 58, 0.6);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #d6a93a;
+  white-space: nowrap;
+}
+
+.step-desc {
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.signal-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.signal-task span {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.form-group {
+  margin-top: 16px;
+}
+
+.input-label {
+  margin-bottom: 8px;
+  display: block;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.stats-box {
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+}
+
+.continue,
+.verify-btn {
+  height: 32px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 9px;
+  background: #d6a93a;
+  color: #050505;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.continue:hover,
+.verify-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.referral-card {
+  border-color: rgba(255, 199, 77, 0.36);
+}
+}
+.Campaign {
+height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 191, 84, 0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #d6a72f;
+  padding-bottom: 0px;
+    transform: translateY(-20px);
+
+}
+
+.input-label {
+  font-size: 9px;
+  color: #616161;
+  margin: 9px 0 7px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input {
+  height: 31px;
+  border: 1px solid #363636;
+  background: #101010;
+  border-radius: 4px;
+  flex: 1;
+  color: #777;
+  font-size: 10px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input.small {
+  max-width: 230px;
+}
+
+.input-icon {
+  color: #6f6f6f;
+  font-size: 11px;
+}
+
+.continue {
+  height: 31px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 5px;
+  background: #d6a93a;
+  color: #050505;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.step-desc {
+  font-size: 10px;
+  color: #686868;
+  margin-top: 8px;
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+  height: 40px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  color: #5c5c5c;
+  font-size: 10px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.chain {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #7a7a7a;
+}
+
+.chain strong {
+  color: var(--gold);
+}
+
+.handle {
+  color: #6f6f6f;
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 900px) {
+  .navbar {
+    width: calc(100% - 28px);
+    height: auto;
+    min-height: 82px;
+    margin: 14px;
+    padding: 14px;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .nav-brand {
+    width: auto;
+    min-width: auto;
+    flex: 1;
+  }
+
+  .nav-logo-box {
+    width: 74px;
+    height: 74px;
+    min-width: 74px;
+  }
+
+  .nav-menu {
+    order: 3;
+    width: 100%;
+    max-width: none;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .connect-btn {
+    width: 160px;
+    min-width: 160px;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    align-items: stretch;
+  }
+
+  .nav-brand,
+  .nav-menu,
+  .connect-btn {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .nav-menu {
+    height: auto;
+    padding: 12px;
+    gap: 18px;
+  }
+
+  .nav-menu a {
+    font-size: 12px;
+  }
+
+  main {
+    padding-top: 48px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  .subtitle {
+    max-width: 310px;
+  }
+
+  .logo-card {
+    margin-bottom: 64px;
+  }
+
+  footer {
+    padding-inline: 16px;
+  }
+
+  .chain {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .steps {
+    padding-inline: 14px;
+  }
+
+  .step-card {
+    padding: 20px;
+  }
+
+  .step-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .status {
+    align-self: flex-start;
+  }
+
+  .input-row,
+  .signal-task {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .continue,
+  .verify-btn {
+    width: 100%;
+  }
+}
+
+.wallet-info {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(214, 169, 58, 0.35);
+  border-radius: 10px;
+  background: rgba(214, 169, 58, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wallet-label {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+}
+
+.wallet-address {
+  color: #d6a93a;
+  font-size: 13px;
+  font-weight: 800;
+  word-break: break-all;
+}
+
+.wallet-error {
+  margin: 12px 0 0;
+  color: #ff6b6b;
+  font-size: 13px;
+}
+
+.step-card.completed {
+  border-color: rgba(49, 255, 145, 0.4);
+}
+
+.step-card.completed .status {
+  border-color: rgba(49, 255, 145, 0.7);
+  color: #31ff91;
+}
+
+.step-card.locked {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.step-card.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wallet-info {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid rgba(214, 169, 58, 0.35);
+  border-radius: 14px;
+  background: rgba(214, 169, 58, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wallet-info.connected {
+  border-color: rgba(49, 255, 145, 0.5);
+  background: rgba(49, 255, 145, 0.08);
+}
+
+.wallet-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wallet-address {
+  color: #d6a93a;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.wallet-info.connected .wallet-address {
+  color: #31ff91;
+}
+
+.wallet-error {
+  margin: 10px 0 0;
+  color: #ff6b6b;
+  font-size: 13px;
+}
+
+/* =========================
+   NON-US ELIGIBILITY GATE
+   ========================= */
+.eligibility-card {
+  width: 100%;
+  padding: 18px 20px;
+  margin-top: -4px;
+  border: 1px solid rgba(255, 91, 91, 0.45);
+  border-radius: 14px;
+  background: rgba(255, 91, 91, 0.055);
+}
+
+.eligibility-warning {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.eligibility-icon {
+  flex: 0 0 auto;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.eligibility-warning strong {
+  color: #ffb0b0;
+  font-size: 13px;
+}
+
+.eligibility-warning p {
+  margin-top: 6px;
+  color: rgba(255,255,255,0.72);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.eligibility-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.eligibility-checkbox input {
+  margin-top: 2px;
+  accent-color: #d6a93a;
+}
+
+.eligibility-message {
+  min-height: 16px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6b6b;
+}
+
+.step-card.eligibility-locked {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .eligibility-card {
+    padding: 16px;
+  }
+}
+
+
+.disconnect-active {
+  border-color: rgba(255, 89, 89, 0.8) !important;
+  color: #ff6b6b !important;
+}
+
+.step-card.completed {
+  border-color: rgba(49, 255, 145, 0.45);
+}
+
+.step-card.completed .status {
+  border-color: rgba(49, 255, 145, 0.7);
+  color: #31ff91;
+}
+
+.x-task-link {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.x-task-link:hover {
+  color: #d6a93a;
+  text-decoration: underline;
+}
+
+.verify-btn.verified {
+  background: #31ff91;
+  color: #050505;
+  cursor: not-allowed;
+}
+
+.whitelist-form {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-label {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+@media (max-width: 640px) {
+  .input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .verify-btn {
+    width: 100%;
+  }
+}
+
+.mint-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mint-modal {
+  position: relative;
+  width: min(100%, 460px);
+  padding: 28px;
+  border: 1px solid rgba(214, 169, 58, 0.45);
+  border-radius: 18px;
+  background: rgba(8, 8, 8, 0.96);
+  box-shadow: 0 0 40px rgba(214, 169, 58, 0.18);
+}
+
+.mint-modal h3 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.mint-modal p {
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.mint-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.mint-notice {
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid rgba(214, 169, 58, 0.35);
+  border-radius: 12px;
+  background: rgba(214, 169, 58, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mint-notice strong {
+  color: #d6a93a;
+  font-size: 13px;
+}
+
+.mint-notice span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mint-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.mint-modal-actions button {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .mint-modal-actions {
+    flex-direction: column;
+  }
+}
+
+.mint-modal-overlay[hidden] {
+  display: none;
+}
+
+.campaign-points {
+  margin: 16px auto;
+  padding: 12px 18px;
+  width: fit-content;
+  border: 1px solid rgba(214, 169, 58, 0.45);
+  border-radius: 999px;
+  background: rgba(214, 169, 58, 0.08);
+  color: #d6a93a;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   PREMIUM NAV MENU CONTAINER
+   ---------------------------------------------------------
+   Creates a luxury black/gold pill-style navigation container
+   with subtle depth and glow.
+   ========================================================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 52px;
+  padding: 0 10px;
+  border: 1px solid rgba(214, 169, 58, 0.18);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 18, 18, 0.95),
+    rgba(5, 5, 5, 0.92)
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 169, 58, 0.7),
+    0 0 28px rgba(214, 169, 58, 0.7);
+}
+
+.nav-links a {
+  position: relative;
+  padding: 0 34px;
+  color: rgba(214, 169, 58, 0.7);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.nav-links a:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 1px;
+  height: 18px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(214, 169, 58, 0.7),
+    transparent
+  );
+}
+
+.nav-links a:hover {
+  color: #d6a93a;
+  text-shadow: 0 0 12px rgba(214, 169, 58, 0.35);
+}
+
+/* =========================================================
+   REFERRAL PROGRAM STYLING
+   ---------------------------------------------------------
+   Styles referral code, referral link and stats box.
+   ========================================================= */
+
+.referral-card .input[readonly] {
+  cursor: text;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.referral-card .input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.referral-card .input-row .input {
+  flex: 1;
+}
+
+.stats-box {
+  padding: 14px 16px;
+  border: 1px solid rgba(214, 169, 58, 0.25);
+  border-radius: 14px;
+  background: rgba(214, 169, 58, 0.06);
+  color: rgba(214, 169, 58, 0.95);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#referralMessage {
+  margin-top: 10px;
+}
+
+#disconnectWalletBtn {
+  display: none !important;
+}
+  
+
+/* ================= PROPERTY PRIZE DRAW COMPONENT ================= */
+/* Vercelar Property Prize Draw component styles */
+.prize-launcher{position:fixed;right:24px;bottom:24px;z-index:90;display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #59471e;border-radius:999px;background:linear-gradient(135deg,#191408,#0d0d0d);color:#f4ce68;box-shadow:0 14px 40px rgba(0,0,0,.45);cursor:pointer;font-size:12px;font-weight:800;transition:.2s}
+.prize-launcher:hover{transform:translateY(-2px);border-color:#d6a93a}.prize-launcher-dot{width:8px;height:8px;border-radius:50%;background:#42d392;box-shadow:0 0 10px rgba(66,211,146,.7)}
+.prize-modal{position:fixed;inset:0;background:rgba(0,0,0,.86);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:28px;z-index:500}
+.prize-modal.show{display:flex}
+.prize-modal-box{width:min(1120px,100%);height:min(820px,calc(100vh - 56px));overflow:hidden;background:#0b0b0b;border:1px solid #5b4617;border-radius:24px;box-shadow:0 35px 120px rgba(0,0,0,.78);position:relative;display:grid;grid-template-columns:minmax(0,1.56fr) minmax(360px,.94fr);grid-template-rows:1fr 54px}
+.prize-modal-close{position:absolute;right:18px;top:17px;width:46px;height:46px;border:1px solid #333;border-radius:50%;background:rgba(10,10,10,.86);color:#999;font-size:25px;line-height:1;cursor:pointer;z-index:10;transition:.2s}.prize-modal-close:hover{color:#fff;border-color:#666;background:#161616}
+.prize-left{grid-column:1;grid-row:1;padding:38px 32px 28px;overflow:auto;border-right:1px solid #292929;background:radial-gradient(circle at 50% 0%,rgba(214,169,58,.055),transparent 34%),#0d0d0d}
+.prize-left::-webkit-scrollbar,.prize-right::-webkit-scrollbar{width:5px}.prize-left::-webkit-scrollbar-thumb,.prize-right::-webkit-scrollbar-thumb{background:#40341b;border-radius:20px}
+.prize-left-head{text-align:center;padding-right:20px}.prize-eyebrow{display:inline-flex;align-items:center;justify-content:center;color:#f4ce68;border:1px solid #59471e;background:rgba(214,169,58,.07);padding:8px 13px;border-radius:999px;font-size:10px;font-weight:850;letter-spacing:.65px}
+.prize-left h2{font-size:43px;line-height:1.06;letter-spacing:-2px;margin:19px 0 4px}.prize-left h2 span{color:#f4ce68}.prize-big{font-size:64px;line-height:1;font-weight:950;color:#f4ce68;letter-spacing:-4px;margin:11px 0 3px}.prize-sub{font-size:11px;color:#777}
+.prize-feature-image{height:220px;margin:24px 4px 18px;position:relative;overflow:hidden;border:1px solid #373737;border-radius:14px;background:#151515}.prize-feature-image img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.04)}.prize-feature-image:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.05) 68%);pointer-events:none}
+.prize-image-stats{position:absolute;left:12px;right:12px;bottom:10px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.18);border-radius:11px;overflow:hidden;background:rgba(8,8,8,.74);backdrop-filter:blur(12px)}.prize-image-stat{padding:12px 7px;text-align:center;border-right:1px solid rgba(255,255,255,.14)}.prize-image-stat:last-child{border-right:0}.prize-image-stat strong{display:block;color:#f4ce68;font-size:17px;line-height:1.1}.prize-image-stat span{display:block;color:#a0a0a0;font-size:9px;margin-top:4px}
+.prize-info-card{border:1px solid #493a1c;border-radius:13px;background:#0a0a0a;padding:16px 17px;margin-top:12px}.prize-info-card h3{font-size:13px;margin-bottom:5px}.prize-info-card p{font-size:10px;line-height:1.55;color:#777}.prize-info-card strong{color:#ddd}.prize-info-card.gold-card{border-color:#59471e}
+.prize-disclosure{margin-top:12px;border:1px solid #59471e;border-radius:13px;background:rgba(214,169,58,.035);padding:14px 16px;color:#737373;font-size:9px;line-height:1.55}.prize-disclosure strong{color:#f0c75e;letter-spacing:.2px}
+.prize-right{grid-column:2;grid-row:1;padding:39px 32px 24px;overflow:auto;background:linear-gradient(180deg,#0e0e0e,#0a0a0a)}.prize-right-head{margin-bottom:24px}.prize-right-head h3{font-size:20px;letter-spacing:-.5px}.prize-right-head p{margin-top:6px;color:#777;font-size:11px}
+.prize-entry-label{display:block;color:#777;font-size:10px;text-transform:uppercase;letter-spacing:.75px;margin:0 0 8px}.entry-stepper{height:56px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;border:1px solid #343434;border-radius:12px;background:#080808;overflow:hidden}.entry-stepper button{height:100%;border:0;background:#111;color:#aaa;font-size:25px;cursor:pointer;transition:.15s}.entry-stepper button:hover{background:#191919;color:#f4ce68}.entry-stepper input{width:100%;height:100%;border:0;outline:0;text-align:center;background:transparent;color:#fff;font-size:20px;font-weight:800}.entry-presets{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:9px}.entry-preset{height:34px;border:1px solid #2d2d2d;border-radius:8px;background:#0b0b0b;color:#aaa;font-size:10px;font-weight:700;cursor:pointer}.entry-preset:hover,.entry-preset.active{border-color:#d6a93a;color:#f4ce68;background:#17130a}
+.prize-amount{height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:0 14px;border:1px solid #343434;border-radius:11px;background:#080808}.prize-amount strong{font-size:18px;color:#fff}.prize-token{display:flex;align-items:center;gap:7px;color:#ddd;font-size:12px;font-weight:800}.usdc-icon{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#2775ca;color:#fff;font-size:12px;font-weight:900}.prize-amount-note{margin-top:7px;color:#666;font-size:10px}
+.prize-age{display:flex;gap:9px;align-items:flex-start;margin-top:20px;color:#999;font-size:10px;line-height:1.5}.prize-age input{margin-top:2px;accent-color:#d6a93a}.prize-age strong{color:#ddd}
+.wallet-status{display:flex;align-items:center;gap:8px;margin-top:18px;padding:12px 13px;border:1px solid #59471e;border-radius:10px;background:#0a0a0a;font-size:11px;color:#d7bb72}.wallet-status .status-dot{width:7px;height:7px;border-radius:50%;background:#d6a93a;flex:none}.wallet-status.connected{border-color:#27553f;color:#9be7c4}.wallet-status.connected .status-dot{background:#42d392;box-shadow:0 0 9px rgba(66,211,146,.65)}
+.wallet-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}.wallet-btn{height:46px;border:1px solid #3a3a3a;border-radius:10px;background:#111;color:#ddd;font-weight:800;font-size:11px;cursor:pointer;transition:.2s}.wallet-btn:hover{border-color:#9e7920;color:#f0c75e}.wallet-btn:disabled{opacity:.45;cursor:not-allowed}.wallet-btn.primary-wallet{border-color:#d6a93a;color:#f0c75e;background:rgba(214,169,58,.035)}
+.wallet-network{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:12px 13px;border:1px solid #292929;border-radius:10px;background:#0a0a0a}.wallet-network[hidden]{display:none}.wallet-network-main{display:flex;align-items:center;gap:9px;min-width:0}.wallet-network-main strong{display:block;font-size:11px;color:#ddd}.wallet-network-main small{display:block;margin-top:2px;color:#777;font-size:9px}.network-indicator{width:8px;height:8px;flex:none;border-radius:50%;background:#777}.wallet-network.base{border-color:#27553f}.wallet-network.base .network-indicator{background:#42d392;box-shadow:0 0 9px rgba(66,211,146,.65)}.wallet-network.wrong{border-color:#59471e}.wallet-network.wrong .network-indicator{background:#d6a93a;box-shadow:0 0 9px rgba(214,169,58,.45)}.switch-base-btn{display:none;height:36px;padding:0 12px;white-space:nowrap;font-size:9px;border-color:#9e7920;color:#f0c75e}.wallet-network.wrong .switch-base-btn{display:block}.wallet-address{margin-top:7px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;color:#888}
+.prize-submit{width:100%;height:50px;border:0;border-radius:10px;margin-top:18px;background:linear-gradient(135deg,#f0c75e,#d6a93a);color:#080808;font-weight:900;font-size:12px;cursor:pointer;transition:.2s}.prize-submit:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 9px 26px rgba(214,169,58,.18)}.prize-submit:disabled{opacity:.32;cursor:not-allowed}
+.prize-secure-note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:#666;font-size:9px}.prize-secure-note span{color:#8c8c8c}.prize-success{display:none;margin-top:12px;padding:12px;border-radius:10px;border:1px solid #27553f;background:rgba(66,211,146,.07);color:#9be7c4;font-size:10px;line-height:1.55}.prize-success.show{display:block}.payment-state{display:none;margin-top:10px;padding:11px;border-radius:10px;border:1px solid #294c3b;background:rgba(66,211,146,.06);color:#9be7c4;font-size:10px;line-height:1.55}.payment-state.show{display:block}.payment-state.error{border-color:#5b2c2c;background:rgba(255,107,107,.06);color:#ffb1b1}
+.prize-footer{grid-column:1 / -1;grid-row:2;border-top:1px solid #292929;background:#0b0b0b;display:flex;align-items:center;justify-content:center;gap:18px;color:#f0c75e;font-size:11px;font-weight:700}.prize-footer .sep{color:#5c5c5c}.prize-footer .shield{font-size:14px}
+@media(max-width:900px){.prize-modal{padding:14px}.prize-modal-box{height:min(900px,calc(100vh - 28px));grid-template-columns:1fr;grid-template-rows:auto auto 50px;overflow:auto}.prize-left{grid-column:1;grid-row:1;border-right:0;border-bottom:1px solid #292929;overflow:visible}.prize-right{grid-column:1;grid-row:2;overflow:visible}.prize-footer{grid-column:1;grid-row:3}.prize-feature-image{height:210px}}
+@media(max-width:620px){.prize-modal{padding:8px}.prize-modal-box{width:100%;height:calc(100vh - 16px);border-radius:18px}.prize-left{padding:30px 18px 22px}.prize-right{padding:28px 18px 22px}.prize-left h2{font-size:32px;letter-spacing:-1.3px}.prize-big{font-size:50px}.prize-feature-image{height:175px;margin-left:0;margin-right:0}.prize-image-stats{grid-template-columns:repeat(2,1fr)}.prize-image-stat:nth-child(2){border-right:0}.prize-image-stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}.prize-footer{font-size:9px;gap:9px}.prize-footer .sep{display:none}.prize-launcher{right:14px;bottom:14px}}
+.wallet-modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);z-index:700;display:none;align-items:center;justify-content:center;padding:20px}.wallet-modal.show{display:flex}.wallet-modal-card{width:min(430px,100%);background:#111;border:1px solid #3b301b;border-radius:18px;padding:22px;box-shadow:0 30px 90px rgba(0,0,0,.55)}.wallet-modal-card h3{font-size:18px}.wallet-modal-card p{font-size:11px;color:#777;line-height:1.55;margin-top:5px}.wallet-choice{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding:13px;border:1px solid #292929;border-radius:11px;background:#0b0b0b;color:#eee;cursor:pointer;text-align:left}.wallet-choice:hover{border-color:#9e7920;background:#14120d}.wallet-choice small{color:#777}.wallet-close{float:right;background:none;border:0;color:#888;font-size:22px;cursor:pointer}
+body.modal-open{overflow:hidden;}
+.prize-modal{overscroll-behavior:contain;}
+.prize-modal-box{isolation:isolate;}
+.prize-left,.prize-right{min-width:0;}
+.entry-stepper input{appearance:textfield;-moz-appearance:textfield;}
+.entry-stepper input::-webkit-outer-spin-button,.entry-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.prize-submit:disabled{opacity:.42;cursor:not-allowed;transform:none!important;box-shadow:none!important;}
+.wallet-network[hidden]{display:none!important;}
+.prize-success{overflow-wrap:anywhere;}
+  .prize-modal-box{display:flex;flex-direction:column;height:min(920px,calc(100vh - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;}
+  .prize-left,.prize-right{flex:0 0 auto;}
+  .prize-left{order:1;}
+  .prize-right{order:2;}
+  .prize-footer{order:3;flex:0 0 50px;}
+  .prize-modal{padding:6px;align-items:stretch;}
+  .prize-modal-box{height:calc(100dvh - 12px);max-height:none;border-radius:16px;}
+  .prize-modal-close{top:10px;right:10px;width:40px;height:40px;font-size:22px;}
+  .prize-left{padding:26px 14px 18px;}
+  .prize-right{padding:20px 14px 18px;}
+  .prize-left h2{font-size:28px;line-height:1.08;max-width:92%;}
+  .prize-big{font-size:44px;line-height:1;}
+  .prize-feature-image{height:150px;}
+  .entry-stepper{grid-template-columns:48px minmax(0,1fr) 48px;}
+  .entry-stepper button{min-height:48px;}
+  .entry-stepper input{min-width:0;font-size:18px;}
+  .entry-presets{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}
+  .entry-preset{min-width:0;padding:9px 4px;}
+  .prize-amount{min-height:54px;}
+  .wallet-network{flex-direction:column;align-items:stretch;}
+  .switch-base-btn{width:100%;}
+  .prize-launcher{left:12px;right:12px;bottom:12px;justify-content:center;width:auto;padding:12px 14px;}
+  .prize-left h2{font-size:25px;}
+  .prize-big{font-size:38px;}
+  .prize-sub{font-size:10px;}
+  .prize-info-card{padding:11px;}
+  .prize-entry-label{margin-top:2px;}
+
+#prizeWalletAddress{margin-top:7px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;color:#888}
+
+
+/* FINAL PRIZE DRAW LAUNCHER SIZE FIX */
+.prize-launcher {
+  left: auto !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  width: fit-content !important;
+  max-width: 240px !important;
+  min-width: 0 !important;
+  padding: 10px 14px !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  font-size: 11px !important;
+  gap: 8px !important;
+}
+
+@media (max-width: 620px) {
+  .prize-launcher {
+    left: auto !important;
+    right: 14px !important;
+    bottom: 14px !important;
+    width: fit-content !important;
+    max-width: calc(100vw - 28px) !important;
+    padding: 9px 12px !important;
+    font-size: 10px !important;
+  }
+}
+
+
+/* Integrated Pioneer NFT celebration styles */
+/* =========================================================
+   NFT MINT CELEBRATION + TEST CONTROL
+   ---------------------------------------------------------
+   The test button never sends a transaction and never writes
+   the NFT-minted state. It is safe to click repeatedly.
+   ========================================================= */
+.nft-test-controls {
+  width: min(100%, 720px);
+  margin: -8px auto 18px;
+  padding: 0 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.nft-test-btn {
+  height: 34px;
+  padding: 0 16px;
+  border: 1px dashed rgba(214, 169, 58, 0.65);
+  border-radius: 8px;
+  background: rgba(214, 169, 58, 0.08);
+  color: #d6a93a;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nft-test-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(214, 169, 58, 0.16);
+  box-shadow: 0 0 22px rgba(214, 169, 58, 0.16);
+}
+
+.nft-celebration-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.nft-celebration-overlay[hidden] {
+  display: none;
+}
+
+/* Real canvas confetti — intentionally no ribbons */
+.nft-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10010;
+  pointer-events: none;
+}
+
+.nft-celebration-card {
+  z-index: 10005;
+  position: relative;
+  width: min(100%, 480px);
+  padding: 34px 28px 28px;
+  text-align: center;
+  border: 1px solid rgba(214, 169, 58, 0.58);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(214, 169, 58, 0.18), transparent 38%),
+    linear-gradient(160deg, #151515, #060606 70%);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.025) inset,
+    0 0 70px rgba(214, 169, 58, 0.18),
+    0 30px 100px rgba(0,0,0,0.65);
+  overflow: hidden;
+}
+
+.nft-celebration-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,0.65);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.nft-celebration-kicker {
+  color: #d6a93a;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.nft-badge-visual {
+  width: 150px;
+  height: 150px;
+  margin: 18px auto 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(214, 169, 58, 0.9);
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.10) 0 12%, transparent 13%),
+    radial-gradient(circle, rgba(214,169,58,0.22), rgba(8,8,8,0.95) 68%);
+  box-shadow:
+    0 0 0 8px rgba(214,169,58,0.05),
+    0 0 45px rgba(214,169,58,0.28);
+  animation: nftBadgePop 0.55s cubic-bezier(.2,.9,.25,1.2);
+}
+
+.nft-badge-visual span {
+  font-size: 58px;
+  filter: drop-shadow(0 0 12px rgba(214,169,58,0.45));
+}
+
+.nft-celebration-card h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1.05;
+}
+
+.nft-celebration-card p {
+  margin: 0 auto;
+  max-width: 360px;
+  color: rgba(255,255,255,0.68);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nft-celebration-reward {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 8px 14px;
+  border: 1px solid rgba(49,255,145,0.45);
+  border-radius: 999px;
+  background: rgba(49,255,145,0.08);
+  color: #31ff91;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.nft-celebration-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.nft-celebration-actions button {
+  flex: 1;
+}
+
+@keyframes nftBadgePop {
+  0% { transform: scale(0.45) rotate(-10deg); opacity: 0; }
+  70% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .nft-test-controls {
+    padding-inline: 14px;
+  }
+
+  .nft-test-btn {
+    width: 100%;
+  }
+
+  .nft-celebration-actions {
+    flex-direction: column;
+  }
+}
+
+.mint-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mint-modal {
+  position: relative;
+  width: min(100%, 460px);
+  padding: 28px;
+  border: 1px solid rgba(214, 169, 58, 0.45);
+  border-radius: 18px;
+  background: rgba(8, 8, 8, 0.96);
+  box-shadow: 0 0 40px rgba(214, 169, 58, 0.18);
+}
+
+.mint-modal h3 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.mint-modal p {
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.mint-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.mint-notice {
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid rgba(214, 169, 58, 0.35);
+  border-radius: 12px;
+  background: rgba(214, 169, 58, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mint-notice strong {
+  color: #d6a93a;
+  font-size: 13px;
+}
+
+.mint-notice span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mint-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.mint-modal-actions button {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .mint-modal-actions {
+    flex-direction: column;
+  }
+}
+
+.mint-modal-overlay[hidden] {
+  display: none;
+}
+
+.campaign-points {
+  margin: 16px auto;
+  padding: 12px 18px;
+  width: fit-content;
+  border: 1px solid rgba(214, 169, 58, 0.45);
+  border-radius: 999px;
+  background: rgba(214, 169, 58, 0.08);
+  color: #d6a93a;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   PREMIUM NAV MENU CONTAINER
+   ---------------------------------------------------------
+   Creates a luxury black/gold pill-style navigation container
+   with subtle depth and glow.
+   ========================================================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 52px;
+  padding: 0 10px;
+  border: 1px solid rgba(214, 169, 58, 0.18);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 18, 18, 0.95),
+    rgba(5, 5, 5, 0.92)
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 169, 58, 0.7),
+    0 0 28px rgba(214, 169, 58, 0.7);
+}
+
+.nav-links a {
+  position: relative;
+  padding: 0 34px;
+  color: rgba(214, 169, 58, 0.7);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.nav-links a:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 1px;
+  height: 18px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(214, 169, 58, 0.7),
+    transparent
+  );
+}
+
+.nav-links a:hover {
+  color: #d6a93a;
+  text-shadow: 0 0 12px rgba(214, 169, 58, 0.35);
+}
+
+/* =========================================================
+   REFERRAL PROGRAM STYLING
+   ---------------------------------------------------------
+   Styles referral code, referral link and stats box.
+   ========================================================= */
+
+.referral-card .input[readonly] {
+  cursor: text;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.referral-card .input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.referral-card .input-row .input {
+  flex: 1;
+}
+
+.stats-box {
+  padding: 14px 16px;
+  border: 1px solid rgba(214, 169, 58, 0.25);
+  border-radius: 14px;
+  background: rgba(214, 169, 58, 0.06);
+  color: rgba(214, 169, 58, 0.95);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#referralMessage {
+  margin-top: 10px;
+}
+
+#disconnectWalletBtn {
+  display: none !important;
+}
+  
+/* =========================================================
+   ENHANCED NFT MINT CELEBRATION
+   ========================================================= */
+.nft-celebration-card {
+  width: min(100%, 620px);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 34px 28px 26px;
+}
+
+.nft-celebration-card::-webkit-scrollbar { width: 7px; }
+.nft-celebration-card::-webkit-scrollbar-thumb {
+  background: rgba(214,169,58,0.35);
+  border-radius: 99px;
+}
+
+.nft-badge-visual {
+  width: 190px;
+  height: 190px;
+  margin: 16px auto 18px;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 2px solid rgba(214,169,58,0.9);
+  background: #090909;
+  box-shadow:
+    0 0 0 8px rgba(214,169,58,0.05),
+    0 0 55px rgba(214,169,58,0.32);
+  animation: nftBadgePop 0.55s cubic-bezier(.2,.9,.25,1.2);
+}
+
+.nft-badge-visual img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  padding: 22px;
+  box-sizing: border-box;
+}
+
+.nft-celebration-card h2 {
+  max-width: 540px;
+  margin: 0 auto 10px;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.08;
+}
+
+.nft-celebration-card .nft-congrats-copy {
+  max-width: 510px;
+  font-size: 16px;
+  color: rgba(255,255,255,0.78);
+}
+
+.nft-celebration-referral {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid rgba(214,169,58,0.28);
+  border-radius: 16px;
+  background: rgba(214,169,58,0.055);
+  text-align: left;
+}
+
+.nft-celebration-referral-title {
+  margin-bottom: 7px;
+  color: #d6a93a;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nft-celebration-referral-copy {
+  margin: 0 0 11px;
+  color: rgba(255,255,255,0.72);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.nft-celebration-referral-row {
+  display: flex;
+  gap: 8px;
+}
+
+.nft-celebration-referral-row input {
+  min-width: 0;
+  flex: 1;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 9px;
+  outline: none;
+  background: rgba(0,0,0,0.45);
+  color: rgba(255,255,255,0.9);
+  font: inherit;
+  font-size: 12px;
+}
+
+.nft-celebration-referral-row button {
+  flex: 0 0 auto;
+  min-width: 94px;
+}
+
+.nft-share-copy {
+  margin: 12px 0 0;
+  color: rgba(255,255,255,0.52);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.nft-share-x-btn {
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: #fff;
+  color: #050505;
+  font-weight: 900;
+}
+
+.nft-share-x-btn:hover {
+  background: #e9e9e9;
+}
+
+.nft-share-x-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#celebrationReferralMessage {
+  min-height: 18px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .nft-celebration-card {
+    padding: 30px 17px 20px;
+  }
+
+  .nft-badge-visual {
+    width: 155px;
+    height: 155px;
+  }
+
+  .nft-celebration-referral-row {
+    flex-direction: column;
+  }
+
+  .nft-celebration-referral-row button {
+    width: 100%;
+  }
+}
+
+
+
+/* =========================================================
+   COMPACT NFT CELEBRATION + WORKING CONFETTI
+   ========================================================= */
+.nft-celebration-card {
+  width: min(100%, 560px);
+  max-height: 72vh;
+  overflow: hidden;
+  padding: 20px 22px 16px;
+}
+
+.nft-badge-visual {
+  width: 132px;
+  height: 132px;
+  margin: 10px auto 12px;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 5px rgba(214,169,58,0.05),
+    0 0 36px rgba(214,169,58,0.28);
+}
+
+.nft-badge-visual img {
+  padding: 14px;
+}
+
+.nft-celebration-card h2 {
+  max-width: 500px;
+  margin: 0 auto 8px;
+  font-size: clamp(25px, 4vw, 34px);
+  line-height: 1.04;
+}
+
+.nft-celebration-reward {
+  margin-top: 10px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.nft-celebration-referral {
+  margin-top: 12px;
+  padding: 11px;
+  border-radius: 12px;
+}
+
+.nft-celebration-referral-title {
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+
+.nft-celebration-referral-row {
+  gap: 6px;
+}
+
+.nft-celebration-referral-row input {
+  height: 34px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+.nft-celebration-referral-row button {
+  min-width: 76px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.nft-share-x-btn {
+  width: auto;
+  min-width: 154px;
+  height: 36px;
+  margin: 8px auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #191919, #050505);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.28), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nft-share-x-btn::before {
+  content: "𝕏";
+  width: 19px;
+  height: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #050505;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.nft-share-x-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255,255,255,0.55);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.36), 0 0 18px rgba(38,185,255,0.12);
+}
+
+#celebrationReferralMessage {
+  min-height: 0;
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.nft-celebration-actions {
+  margin-top: 10px;
+}
+
+.nft-celebration-actions button {
+  height: 34px;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .nft-celebration-card {
+    width: calc(100% - 24px);
+    max-height: 76vh;
+    padding: 18px 14px 14px;
+  }
+
+  .nft-badge-visual {
+    width: 112px;
+    height: 112px;
+    margin: 8px auto 10px;
+  }
+
+  .nft-celebration-card h2 {
+    font-size: 25px;
+  }
+
+  .nft-celebration-referral-row {
+    flex-direction: row;
+  }
+}
+
+
+/* FINAL POLISH — NFT CELEBRATION + PRIZE DRAW */
+.nft-celebration-overlay {
+  z-index: 10001 !important;
+}
+.nft-confetti-canvas {
+  z-index: 10010 !important;
+}
+.nft-celebration-card {
+  z-index: 10005 !important;
+}
+.nft-celebration-referral-row input {
+  min-width: 0;
+}
+.nft-share-x-btn {
+  width: 100%;
+  margin-top: 10px;
+  background: #050505 !important;
+  border: 1px solid rgba(255,255,255,.26) !important;
+  color: #fff !important;
+  font-weight: 900;
+}
+.nft-share-x-btn:hover {
+  background: #111 !important;
+  border-color: rgba(25,191,255,.65) !important;
+  transform: translateY(-1px);
+}
+#celebrationReferralMessage {
+  min-height: 18px;
+}
+#celebrationReferralMessage.success {
+  color: #31ff91;
+}
+.prize-feature-image img {
+  background: linear-gradient(135deg, #151515, #050505);
+}
+.prize-modal-box {
+  max-width: 1120px;
+}
+
+/* =========================================================
+   FINAL PROPERTY PRIZE DRAW DESKTOP LAYOUT FIX
+   ---------------------------------------------------------
+   Keeps:
+   - Prize information on the left
+   - Entry and payment process on the right
+   - Footer across the bottom
+
+   This overrides earlier conflicting mobile/flex rules.
+   ========================================================= */
+
+@media (min-width: 901px) {
+
+  .prize-modal {
+    padding: 28px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+
+  .prize-modal-box {
+    width: min(1120px, calc(100vw - 56px)) !important;
+    height: min(820px, calc(100vh - 56px)) !important;
+    max-width: 1120px !important;
+    max-height: calc(100vh - 56px) !important;
+
+    display: grid !important;
+    grid-template-columns:
+      minmax(0, 1.56fr)
+      minmax(360px, 0.94fr) !important;
+    grid-template-rows:
+      minmax(0, 1fr)
+      54px !important;
+
+    overflow: hidden !important;
+    border-radius: 24px !important;
+  }
+
+  /* LEFT SIDE: Prize information */
+
+  .prize-left {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    order: initial !important;
+
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 38px 32px 28px !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    border-right: 1px solid #292929 !important;
+    border-bottom: 0 !important;
+  }
+
+  /* RIGHT SIDE: Entry and payment */
+
+  .prize-right {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    order: initial !important;
+
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 39px 32px 24px !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  /* BOTTOM FOOTER */
+
+  .prize-footer {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    order: initial !important;
+
+    height: 54px !important;
+    min-height: 54px !important;
+    flex: none !important;
+  }
+
+  /* CLOSE BUTTON */
+
+  .prize-modal-close {
+    top: 17px !important;
+    right: 18px !important;
+    width: 46px !important;
+    height: 46px !important;
+    z-index: 50 !important;
+  }
+
+  /* LEFT HEADING */
+
+  .prize-left-head {
+    padding-right: 20px !important;
+    text-align: center !important;
+  }
+
+  .prize-left h2 {
+    max-width: none !important;
+    margin: 19px 0 4px !important;
+    font-size: 43px !important;
+    line-height: 1.06 !important;
+    letter-spacing: -2px !important;
+  }
+
+  .prize-big {
+    margin: 11px 0 3px !important;
+    font-size: 64px !important;
+    line-height: 1 !important;
+    letter-spacing: -4px !important;
+  }
+
+  /* PROPERTY IMAGE */
+
+  .prize-feature-image {
+    width: auto !important;
+    height: 220px !important;
+    margin: 24px 4px 18px !important;
+  }
+
+  /* ENTRY STEP CONTROLS */
+
+  .entry-stepper {
+    grid-template-columns:
+      48px
+      minmax(0, 1fr)
+      48px !important;
+  }
+
+  .entry-presets {
+    grid-template-columns:
+      repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  /* NETWORK ROW */
+
+  .wallet-network {
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+
+  .switch-base-btn {
+    width: auto !important;
+  }
+}
+
+</style>
+
+<body>
+  <div class="page">
+<header class="navbar">
+    <span class="nav-logo-box">
+     <img src="Vercelar-Navlogo.png" alt="Vercelar logo" />
+    </span>
+    <span class="nav-brand-text"></span>
+  </a>
+
+  <nav class="nav-menu" aria-label="Main navigation">
+    <ul class="nav-links">
+  <li><a href="#home" class="nav-red">Enter Exchange</a></li>
+  <li><a href="#about" class="nav-blue">About Vercelar</a></li>
+  <li><a href="#services" class="nav-purple">See Document</a></li>
+  <li><a href="#contact" class="nav-orange">Contact</a></li>
+</ul>
+  </nav>
+
+  <button class="connect-btn">Connect Wallet</button>
+</header>
+
+
+    <main>
+       <h1>
+        Own a peice of iconic <br> <span class="lime">real-estate properties</span> <br />
+         on chain.
+      </h1>
+
+      <p class="subtitle">
+        Vercelar is tokeninzing real estate properties globally
+      </p>
+
+      <div class="actions">
+        <button class="btn btn-primary">Claim WhiteList</button>
+        <button class="btn btn-secondary">See Document</button>
+      </div>
+
+      <div class="stats">
+        <div class="pill">“Wallets” <strong>540</strong></div>
+        <div class="pill">“signals” <strong>0x4f</strong></div>
+        <div class="pill">“wallet” <b>980</b></div>
+        <div class="pill">progress <strong>19%</strong></div>
+      </div>
+
+     
+  <section class="artifact-card logo-card" aria-label="Vercelar logo">
+    <div class="logo">
+    <img src="vercelar-logo.svg">
+  </div>
+
+  
+  </section>
+<div class="Campaign">
+             Complete Missions • Earn Points • Secure Your Genesis NFT
+            </div>
+      <section class="steps">
+
+<div class="campaign-points">
+  Total Points: <span id="totalPoints">0</span>
+</div>
+
+
+  <!-- Step 1: Wallet -->
+ <!-- Wallet -->
+<article class="step-card active" id="walletStep">
+  <div class="step-head">
+    <div class="step-left">
+      <span class="step-index">01</span>
+
+      <div class="step-title-area">
+        <div class="step-tag">Stage · <strong>wallet</strong></div>
+        <h3 class="step-title">Connect Wallet</h3>
+      </div>
+    </div>
+
+    <div class="status" id="walletPoints">
+      +100 Points
+    </div>
+  </div>
+
+  <p class="step-desc" id="walletDescription">
+    Connect your wallet to begin your Vercelar journey.
+  </p>
+
+  <div class="wallet-info" id="walletInfo">
+    <span class="wallet-label">Connected Wallet</span>
+    <span class="wallet-address" id="walletAddress">Not connected</span>
+  </div>
+
+  <p class="wallet-error" id="walletError"></p>
+
+  <div class="action-row">
+    <button class="continue" id="connectWalletBtn">
+      Connect Wallet
+    </button>
+
+    <button class="disconnect-btn" id="disconnectWalletBtn" hidden>
+      Disconnect
+    </button>
+  </div>
+</article>
+
+<!-- Eligibility gate: required before campaign tasks become available -->
+<article class="eligibility-card" id="eligibilityCard">
+  <div class="eligibility-warning">
+    <span class="eligibility-icon">⚠</span>
+    <div>
+      <strong>Important Eligibility Notice</strong>
+      <p>
+        U.S. citizens and residents are not permitted to participate in this campaign.
+        By continuing, you confirm that you are not a U.S. citizen or resident and that
+        you are otherwise eligible to participate.
+      </p>
+    </div>
+  </div>
+
+  <label class="eligibility-checkbox">
+    <input id="nonUsCitizenCheckbox" type="checkbox">
+    <span>I confirm that I am <strong>not a U.S. citizen or resident</strong> and am eligible to participate.</span>
+  </label>
+
+  <p class="eligibility-message" id="eligibilityMessage" role="status"></p>
+</article>
+
+<!-- Step 2: Community Signal Quest -->
+<article class="step-card active" id="communitySignalStep">
+  <div class="step-head">
+    <div class="step-left">
+      <span class="step-index">02</span>
+
+      <div class="step-title-area">
+        <div class="step-tag">Stage · <strong>Community Signal</strong></div>
+        <h3 class="step-title">Broadcast, Join and Earn</h3>
+      </div>
+    </div>
+
+    <div class="status" id="communitySignalStatus">+3000 Points</div>
+  </div>
+
+  <p class="step-desc">
+    Complete the Vercelar community signal quest by engaging on X and joining the Discord announcement channel.
+  </p>
+
+  <div class="task-list">
+    <div class="signal-task">
+      <span>
+        Follow
+        <a href="https://x.com/Vercelar" target="_blank" rel="noopener noreferrer">
+          @Vercelar
+        </a>
+        on X
+      </span>
+
+      <button class="verify-btn" id="verifyFollowXBtn" type="button">
+        Verify
+      </button>
+    </div>
+
+    <div class="signal-task">
+      <span>Like our pinned post on X</span>
+
+      <button class="verify-btn" id="verifyLikeXBtn" type="button">
+        Verify
+      </button>
+    </div>
+
+    <div class="signal-task">
+      <span>Repost our pinned post on X</span>
+
+      <button class="verify-btn" id="verifyRepostXBtn" type="button">
+        Verify
+      </button>
+    </div>
+
+    <div class="signal-task signal-task-column">
+      <span>
+        Create a post using <strong>#Vercelar</strong> and tag <strong>@Vercelar</strong>
+      </span>
+
+      <input
+        id="xPostLinkInput"
+        class="input"
+        type="url"
+        placeholder="Paste link to your X post"
+      >
+
+      <button class="verify-btn" id="verifyCreatePostBtn" type="button">
+          Verify
+      </button>
+    </div>
+
+
+    <div class="signal-task signal-task-column">
+       <span>Join Discord announcement channel</span>
+  
+  <input
+    id="discordIdInput"
+    class="input"
+    type="text"
+    placeholder="Discord username"
+  >
+
+  <button
+    class="verify-btn"
+    id="verifyDiscordBtn"
+    type="button">
+    Verify
+  </button>
+</div>
+
+    <div class="signal-task signal-task-column">
+      <span>
+        Read the Vercelar
+        <a
+          id="documentationLink"
+          href="litepaper.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          documentation
+        </a>
+      </span>
+
+      <button
+        class="verify-btn"
+        id="verifyDocumentationBtn"
+        type="button"
+      >
+        Verify
+      </button>
+    </div>
+
+   
+
+  <!-- ========================= -->
+<!-- Step 03: Waitlist -->
+<!-- ========================= -->
+<article class="step-card active" id="waitlistStep">
+  <div class="step-head">
+    <div class="step-left">
+      <span class="step-index">03</span>
+
+      <div class="step-title-area">
+        <div class="step-tag">Optional · <strong>Waitlist</strong></div>
+        <h3 class="step-title">Join the Waitlist</h3>
+      </div>
+    </div>
+
+    <div class="status" id="waitlistStatus">
+      Optional · +500 Points
+    </div>
+  </div>
+
+  <p class="step-desc">
+    Stay informed about upcoming releases, exclusive announcements, and early access opportunities by joining our waitlist.
+  </p>
+
+  <div class="task-list">
+    <div class="signal-task signal-task-column">
+
+      <label class="checkbox-row">
+        <input id="waitlistOptInCheckbox" type="checkbox">
+        <span>I would like to join the waitlist.</span>
+      </label>
+
+      <input
+        id="waitlistEmail"
+        class="input"
+        type="email"
+        placeholder="Enter your email address"
+      >
+
+      <button
+        class="verify-btn"
+        id="submitWaitlistBtn"
+        type="button">
+        Join Waitlist
+      </button>
+
+    </div>
+  </div>
+
+  <p class="wallet-error" id="waitlistMessage"></p>
+</article>
+
+
+<!-- ========================= -->
+<!-- Step 04: Whitelist -->
+<!-- ========================= -->
+<article class="step-card active" id="whitelistStep">
+
+  <div class="step-head">
+    <div class="step-left">
+      <span class="step-index">04</span>
+
+      <div class="step-title-area">
+        <div class="step-tag">Optional · <strong>Whitelist</strong></div>
+        <h3 class="step-title">Join the Whitelist</h3>
+      </div>
+    </div>
+
+    <div class="status" id="whitelistStatus">
+      Optional · +5000 Points
+    </div>
+  </div>
+
+  <p class="step-desc">
+    Reserve your place on the whitelist. Enter the amount you intend to contribute, then complete the payment process to confirm your participation.
+  </p>
+
+  <div class="task-list">
+
+    <div class="signal-task signal-task-column">
+
+      <label class="checkbox-row">
+        <input id="whitelistOptInCheckbox" type="checkbox">
+        <span>I would like to join the whitelist.</span>
+      </label>
+
+      <input
+        id="whitelistAmount"
+        class="input"
+        type="number"
+        min="0.01"
+        step="0.01"
+        placeholder="Contribution amount in ETH"
+      >
+
+      <button
+        class="verify-btn"
+        id="submitWhitelistInterestBtn"
+        type="button">
+        Continue
+      </button>
+
+    </div>
+
+  </div>
+
+  <div
+    class="payment-panel"
+    id="whitelistPaymentPanel"
+    hidden>
+
+    <p>
+      Complete your payment using the instructions below.
+    </p>
+
+    <a
+      href="payment.html"
+      target="_blank"
+      class="verify-link">
+      View Payment Instructions
+    </a>
+
+    <button
+      class="verify-btn"
+      id="notifyWhitelistPaymentBtn"
+      type="button">
+      I Have Completed Payment
+    </button>
+
+    <button
+      class="verify-btn"
+      id="checkWhitelistPaymentBtn"
+      type="button">
+      Verify Payment
+    </button>
+
+  </div>
+
+  <p class="wallet-error" id="whitelistMessage"></p>
+
+</article>
+
+  <!-- Step 4: Genesis NFT -->
+  <!-- NFT -->
+<article class="step-card locked" id="nftStep">
+  <div class="step-head">
+    <div class="step-left">
+      <span class="step-index">04</span>
+
+      <div class="step-title-area">
+        <div class="step-tag">stage · <strong>Genesis nft</strong></div>
+        <h3 class="step-title">Mint Genesis NFT</h3>
+      </div>
+    </div>
+
+    <div class="status" id="nftStatus">
+      +5000 Points
+    </div>
+  </div>
+
+  <p class="step-desc" id="nftDescription">
+    Complete all missions to unlock the Genesis NFT.<br>
+    Sepolia test minting currently requires 0.0001 ETH. Production pricing will be configured separately.
+  </p>
+
+  <div class="action-row">
+    <button class="continue" id="mintNftBtn" type="button">
+      Mint NFT
+    </button>
+  </div>
+
+  <p class="wallet-error" id="mintNftMessage"></p>
+</article>
+<!-- ========================= -->
+<!-- Bonus: Referral Program -->
+<!-- ========================= -->
+<article class="step-card referral-card" id="referralStep">
+  <div class="step-head">
+    <div class="step-left">
+      <span class="step-index bonus">BONUS</span>
+
+      <div class="step-title-area">
+        <div class="step-tag">Reward · <strong>Referrals</strong></div>
+        <h3 class="step-title">Invite Friends & Family</h3>
+      </div>
+    </div>
+
+    <div class="status" id="referralStatus">
+      +200 Points / Referral
+    </div>
+  </div>
+
+  <p class="step-desc">
+    Share your referral link. You earn +200 bonus points for each.
+  </p>
+
+  <div class="form-group">
+    <label class="input-label" for="preferredReferralCodeInput">
+      Preferred Referral Code
+    </label>
+
+    <div class="input-row">
+      <input
+        id="preferredReferralCodeInput"
+        class="input"
+        type="text"
+        placeholder="Choose a custom code, optional"
+      >
+
+      <button class="continue" id="saveReferralCodeBtn" type="button">
+        Save Code
+      </button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="input-label" for="referralLinkInput">
+      Referral Link
+    </label>
+
+    <div class="input-row">
+      <input
+        id="referralLinkInput"
+        class="input"
+        type="text"
+        placeholder="Connect wallet to generate referral link"
+        readonly
+      >
+
+      <button class="continue" id="copyReferralLinkBtn" type="button">
+        Copy Link
+      </button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <div class="input-label">Referral Statistics</div>
+
+    <div class="stats-box" id="referralStats">
+      Referrals: 0 | Bonus Points: 0
+    </div>
+  </div>
+
+  <p class="wallet-error" id="referralMessage"></p>
+</article>
+
+</section>
+
+<!-- Development-only NFT celebration test -->
+<div class="nft-test-controls" id="nftTestControls">
+  <button class="nft-test-btn" id="testMintPopupBtn" type="button">
+    TEST ONLY · Pioneer Badge Celebration
+  </button>
+</div>
+
+</main>
+<footer>
+      <div class="footer-brand">
+        <span class="brand-mark"></span>
+        robinals
+      </div>
+
+      <div class="chain">
+        chain · <strong>Robinhood</strong> · protocol · <strong>inscription</strong>
+      </div>
+
+      <div class="handle">@0x2efApp</div>
+   </footer>
+</div>
+
+<!-- NFT mint celebration -->
+<div class="nft-celebration-overlay" id="nftCelebrationModal" hidden>
+  <canvas id="nftConfettiCanvas" class="nft-confetti-canvas" aria-hidden="true"></canvas>
+  <div class="nft-celebration-card" role="dialog" aria-modal="true" aria-labelledby="nftCelebrationTitle">
+    <button class="nft-celebration-close" id="closeNftCelebration" type="button" aria-label="Close celebration">
+      ×
+    </button>
+
+    <div class="nft-celebration-kicker">Genesis NFT</div>
+
+    <div class="nft-badge-visual">
+      <img
+        id="nftCelebrationImage"
+        src="vercelar-logo.svg"
+        alt="Vercelar Pioneer Badge NFT"
+      >
+    </div>
+
+    <h2 id="nftCelebrationTitle">Congratulations, you have successfully minted the Pioneer Badge!</h2>
+
+    <div class="nft-celebration-reward">+5,000 Points</div>
+
+    <div class="nft-celebration-referral">
+      <div class="nft-celebration-referral-title">Invite your friends</div>
+      <div class="nft-celebration-referral-row">
+        <input
+          id="celebrationReferralLink"
+          type="text"
+          readonly
+          placeholder="Your referral link will appear here"
+          aria-label="Your Vercelar referral link"
+        >
+        <button class="continue" id="copyCelebrationReferralBtn" type="button">
+          Copy Link
+        </button>
+      </div>
+
+      <button class="continue nft-share-x-btn" id="shareNftOnXBtn" type="button">
+        Share on X
+      </button>
+
+      <p id="celebrationReferralMessage" role="status"></p>
+    </div>
+
+    <div class="nft-celebration-actions">
+      <button class="continue" id="closeNftCelebrationBtn" type="button">
+        Continue
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Mint modal goes here first -->
+<div class="mint-modal-overlay" id="mintModal" hidden>
+  <div class="mint-modal">
+    <button class="mint-modal-close" id="closeMintModal" type="button">
+      ×
+    </button>
+
+    <h3>Mint Genesis NFT</h3>
+
+    <p>
+      You are about to mint the Vercelar Genesis NFT.
+    </p>
+
+    <div class="mint-notice">
+      <strong>Refundable Anti-Bot Deposit</strong>
+      <span>
+        Minting requires the current contract-defined mint amount. The exact
+        ETH amount is loaded from the Pioneer NFT contract before you confirm.
+        This helps prevent bots from infiltrating the campaign.
+        <strong id="mintCostDisplay">Loading current mint amount...</strong>
+      </span>
+    </div>
+
+    <div class="mint-notice">
+      <strong>Refund Notice</strong>
+      <span>
+        Sepolia test funds are not production funds. Blockchain gas fees are separate
+        network fees and are not controlled by Vercelar.
+      </span>
+    </div>
+
+    <div class="mint-modal-actions">
+      <button class="disconnect-btn" id="cancelMintBtn" type="button">
+        Cancel
+      </button>
+
+      <button class="continue" id="confirmMintBtn" type="button">
+  I Understand, Continue
+</button>
+    </div>
+  </div>
+</div>
+<!-- Ethers.js library: required for NFT smart contract interaction -->
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+
+<!-- Main Vercelar app logic -->
+<script src="app.js"></script>
+
+
+
+<!-- ================= PROPERTY PRIZE DRAW: PRE-LAUNCH PROTOTYPE ================= -->
+<!-- =========================================================
+     PROPERTY PRIZE DRAW LAUNCHER + POPUP
+========================================================= -->
+<button class="prize-launcher" id="prizeLauncher" type="button">
+  <span class="prize-launcher-dot"></span>
+  $50,000 Property Prize Draw
+</button>
+
+<div class="prize-modal" id="prizeModal" aria-hidden="true">
+  <div class="prize-modal-box" role="dialog" aria-modal="true" aria-labelledby="prizeModalTitle">
+    <button class="prize-modal-close" id="prizeModalClose" type="button" aria-label="Close">×</button>
+
+    <section class="prize-left">
+      <div class="prize-left-head">
+        <div class="prize-eyebrow">18+ • PROPERTY PRIZE DRAW • PRE-LAUNCH PROTOTYPE</div>
+        <h2 id="prizeModalTitle">A chance to win <span>property value.</span></h2>
+        <div class="prize-big">$50,000</div>
+        <div class="prize-sub">Illustrative property prize pool • 20 potential winners</div>
+      </div>
+
+      <div class="prize-feature-image">
+        <img
+          src="./images/A1.jpg"
+          alt="Luxury property illustration"
+          loading="eager"
+          onerror="this.onerror=null;this.src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85";"
+        >
+        <div class="prize-image-stats">
+          <div class="prize-image-stat"><strong>$50,000</strong><span>Property Pool</span></div>
+          <div class="prize-image-stat"><strong>20</strong><span>Winners</span></div>
+          <div class="prize-image-stat"><strong>$1</strong><span>Per Entry</span></div>
+          <div class="prize-image-stat"><strong>✓</strong><span>Secure &amp; Transparent</span></div>
+        </div>
+      </div>
+
+      <div class="prize-info-card gold-card">
+        <h3>🏆 &nbsp;20 potential winners</h3>
+        <p>Illustrative concept: the prize pool is represented as shared property value. Final prize structure and allocation are subject to approved official rules.</p>
+      </div>
+
+      <div class="prize-info-card gold-card">
+        <h3>🎟 &nbsp;Multiple entries</h3>
+        <p>The prototype lets a participant select multiple illustrative entries. Final entry mechanics, odds and eligibility must be established before launch.</p>
+      </div>
+
+      <div class="prize-disclosure">
+        <strong>⚠ PRE-LAUNCH DISCLOSURE:</strong> This popup is a design/prototype flow only. It does not process the $1 payment, create a live entry, determine winners, or operate a real lottery. Before launch, obtain the required legal/regulatory approvals and publish compliant official rules, eligibility restrictions, odds/entry mechanics, prize terms and any required free-entry method. 18+ only.
+      </div>
+    </section>
+
+    <section class="prize-right">
+      <div class="prize-right-head">
+        <h3>Enter the draw</h3>
+        <p>Select the number of entries you would like.</p>
+      </div>
+
+      <label class="prize-entry-label" for="prizeEntries">Number of entries</label>
+      <div class="entry-stepper">
+        <button id="entryMinus" type="button" aria-label="Decrease entries">−</button>
+        <input id="prizeEntries" type="number" min="1" max="100" value="1" inputmode="numeric" aria-label="Number of entries">
+        <button id="entryPlus" type="button" aria-label="Increase entries">+</button>
+      </div>
+
+      <div class="entry-presets" aria-label="Entry presets">
+        <button class="entry-preset active" type="button" data-entry="1">1</button>
+        <button class="entry-preset" type="button" data-entry="5">5</button>
+        <button class="entry-preset" type="button" data-entry="10">10</button>
+        <button class="entry-preset" type="button" data-entry="20">20</button>
+        <button class="entry-preset" type="button" data-entry="50">50</button>
+      </div>
+
+      <div class="prize-amount">
+        <strong id="prizeTotal">$1.00</strong>
+        <div class="prize-token"><span class="usdc-icon">$</span> USDC</div>
+      </div>
+      <div class="prize-amount-note">$1.00 per entry • You can enter as many times as you like.</div>
+
+      <label class="prize-age">
+        <input id="prizeAge" type="checkbox">
+        <span>I confirm that I am <strong>18 years of age or older</strong> and understand this promotion is intended for adults only.</span>
+      </label>
+
+      <div class="wallet-status warn" id="walletStatus">
+        <span class="status-dot"></span>
+        <span id="walletStatusText">Wallet not connected</span>
+      </div>
+
+      <div class="wallet-actions">
+        <button class="wallet-btn primary-wallet" id="connectPrizeWallet" type="button">CONNECT EVM WALLET</button>
+      </div>
+
+      <!-- This panel is hidden until a wallet has actually connected. -->
+      <div class="wallet-network" id="walletNetwork" hidden>
+        <div class="wallet-network-main">
+          <span class="network-indicator" id="networkIndicator"></span>
+          <div>
+            <strong id="networkName">Network</strong>
+            <small id="networkHint">Checking network…</small>
+          </div>
+        </div>
+        <button class="wallet-btn switch-base-btn" id="switchBase" type="button">SWITCH TO BASE</button>
+      </div>
+
+      <div class="wallet-address" id="prizeWalletAddress"></div>
+      <div class="payment-state" id="paymentState"></div>
+
+      <button class="prize-submit" id="prizeSubmit" type="button" disabled>PAY &amp; ENTER</button>
+      <div class="prize-secure-note"><span>♙</span><span>Wallet connection only requests approval from your wallet.</span></div>
+
+      <div class="prize-success" id="prizeSuccess">
+        <strong>You're entered — prototype confirmation.</strong><br>
+        Your selected <span id="prizeSuccessCount">1</span> entry/entries have been simulated. <strong>No payment was taken and no real lottery entry was created.</strong>
+      </div>
+    </section>
+
+    <footer class="prize-footer">
+      <span class="shield">♢</span><span>Secure</span><span class="sep">•</span><span>Transparent</span><span class="sep">•</span><span>Fair</span>
+    </footer>
+  </div>
+</div>
+
+
+<div class="wallet-modal" id="walletModal" aria-hidden="true">
+  <div class="wallet-modal-card">
+    <button class="wallet-close" id="walletModalClose" type="button" aria-label="Close">×</button>
+    <h3>Choose an EVM wallet</h3>
+    <p>Select a wallet compatible with Ethereum/Base. The site uses the standard EIP-1193 provider interface and EIP-6963 discovery where available.</p>
+    <div id="walletChoices"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const launcher = $('prizeLauncher');
+  const modal = $('prizeModal');
+  const closeBtn = $('prizeModalClose');
+  const entries = $('prizeEntries');
+  const total = $('prizeTotal');
+  const age = $('prizeAge');
+  const submit = $('prizeSubmit');
+  const success = $('prizeSuccess');
+  const successCount = $('prizeSuccessCount');
+  const connectBtn = $('connectPrizeWallet');
+  const walletModal = $('walletModal');
+  const walletChoices = $('walletChoices');
+  const walletModalClose = $('walletModalClose');
+  const walletStatus = $('walletStatus');
+  const walletStatusText = $('walletStatusText');
+  const walletAddress = $('prizeWalletAddress');
+  const walletNetwork = $('walletNetwork');
+  const networkIndicator = $('networkIndicator');
+  const networkName = $('networkName');
+  const networkHint = $('networkHint');
+  const switchBaseBtn = $('switchBase');
+  const paymentState = $('paymentState');
+
+  const MIN_ENTRIES = 1;
+  const MAX_ENTRIES = 100;
+  const ENTRY_PRICE_USD = 1;
+  const BASE_CHAIN_ID = '0x2105'; // Base Mainnet, 8453
+
+  // Keep the prototype safe until the approved production address is supplied.
+  const PAYMENT_RECIPIENT = '0x21f70f6C15c7266d29736D31974d7A3A46132E15';
+  const PAYMENT_ENABLED = /^0x[a-fA-F0-9]{40}$/.test(PAYMENT_RECIPIENT);
+
+  const BASE_PARAMS = {
+    chainId: BASE_CHAIN_ID,
+    chainName: 'Base Mainnet',
+    nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+    rpcUrls: ['https://mainnet.base.org'],
+    blockExplorerUrls: ['https://basescan.org/']
+  };
+
+  let provider = null;
+  let account = null;
+  let chainId = null;
+  let connectedProviderName = 'EVM Wallet';
+  let previousFocus = null;
+  let lastBoundProvider = null;
+  const discovered = [];
+
+  const clampEntries = (value) => {
+    const n = Number.parseInt(value, 10);
+    return Number.isFinite(n)
+      ? Math.min(MAX_ENTRIES, Math.max(MIN_ENTRIES, n))
+      : MIN_ENTRIES;
+  };
+
+  const shortAddress = (address) =>
+    address ? `${address.slice(0, 6)}…${address.slice(-4)}` : '';
+
+  function isBase() {
+    return chainId === BASE_CHAIN_ID;
+  }
+
+  function setStatus(kind, text) {
+    walletStatus.className = `wallet-status ${kind}`;
+    walletStatusText.textContent = text;
+  }
+
+  function setPaymentState(text = '', error = false) {
+    paymentState.textContent = text;
+    paymentState.className = text
+      ? `payment-state show${error ? ' error' : ''}`
+      : 'payment-state';
+  }
+
+  function updateEntryTotal() {
+    const n = clampEntries(entries.value);
+    entries.value = n;
+    total.textContent = `$${(n * ENTRY_PRICE_USD).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })}`;
+
+    document.querySelectorAll('.entry-preset').forEach((button) => {
+      button.classList.toggle('active', Number(button.dataset.entry) === n);
+    });
+
+    success.classList.remove('show');
+    updateSubmitState();
+  }
+
+  function updateSubmitState() {
+    submit.disabled = !(
+      age.checked &&
+      account &&
+      isBase() &&
+      PAYMENT_ENABLED
+    );
+  }
+
+  function updateNetworkUI() {
+    if (!provider || !account) {
+      walletNetwork.hidden = true;
+      switchBaseBtn.hidden = true;
+      return;
+    }
+
+    walletNetwork.hidden = false;
+    const onBase = isBase();
+    networkIndicator.className = `network-indicator ${onBase ? 'ok' : 'bad'}`;
+    networkName.textContent = onBase ? 'Base Mainnet' : 'Wrong Network';
+    networkHint.textContent = onBase
+      ? 'Wallet is connected to Base.'
+      : 'Switch to Base Network to continue.';
+    switchBaseBtn.hidden = onBase;
+    walletNetwork.classList.toggle('base', onBase);
+    walletNetwork.classList.toggle('wrong', !onBase);
+    updateSubmitState();
+  }
+
+  function updateWalletUI() {
+    if (!account) {
+      walletAddress.textContent = '';
+      setStatus('warn', 'Wallet not connected');
+      walletNetwork.hidden = true;
+      switchBaseBtn.hidden = true;
+    } else {
+      walletAddress.textContent = `${connectedProviderName} • ${shortAddress(account)}`;
+      setStatus('connected', `${connectedProviderName} connected • ${shortAddress(account)}`);
+      updateNetworkUI();
+    }
+    updateSubmitState();
+  }
+
+  function openPrize() {
+    previousFocus = document.activeElement;
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    updateEntryTotal();
+    window.setTimeout(() => entries.focus(), 80);
+  }
+
+  function closePrize() {
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    previousFocus?.focus?.();
+  }
+
+  function openWalletChooser() {
+    const list = getProviders();
+    walletChoices.replaceChildren();
+
+    if (!list.length) {
+      const notice = document.createElement('div');
+      notice.className = 'notice';
+      notice.style.marginTop = '14px';
+      notice.textContent = 'No injected EVM wallet was detected. Install or enable a compatible browser wallet, then reload the page.';
+      walletChoices.appendChild(notice);
+    }
+
+    list.forEach(({ provider: walletProvider, info }, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'wallet-choice';
+      const name = info?.name || `EVM Wallet ${index + 1}`;
+
+      const left = document.createElement('span');
+      const strong = document.createElement('strong');
+      strong.textContent = name;
+      const small = document.createElement('small');
+      small.textContent = 'EVM / EIP-1193 provider';
+      left.append(strong, document.createElement('br'), small);
+
+      const arrow = document.createElement('span');
+      arrow.textContent = '›';
+      button.append(left, arrow);
+      button.addEventListener('click', () => connectWallet(walletProvider, name));
+      walletChoices.appendChild(button);
+    });
+
+    walletModal.classList.add('show');
+    walletModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeWalletChooser() {
+    walletModal.classList.remove('show');
+    walletModal.setAttribute('aria-hidden', 'true');
+  }
+
+  function addDiscoveredProvider(detail) {
+    if (!detail?.provider) return;
+    if (!discovered.some((item) => item.provider === detail.provider)) {
+      discovered.push(detail);
+    }
+  }
+
+  function getProviders() {
+    const result = [...discovered];
+    const eth = window.ethereum;
+
+    if (Array.isArray(eth?.providers)) {
+      eth.providers.forEach((p) => {
+        if (p && !result.some((item) => item.provider === p)) {
+          result.push({
+            provider: p,
+            info: { name: p.isMetaMask ? 'MetaMask' : 'Injected EVM Wallet' }
+          });
+        }
+      });
+    } else if (eth && !result.some((item) => item.provider === eth)) {
+      result.push({
+        provider: eth,
+        info: { name: eth.isMetaMask ? 'MetaMask' : 'Injected EVM Wallet' }
+      });
+    }
+
+    return result;
+  }
+
+  async function connectWallet(walletProvider, name) {
+    try {
+      provider = walletProvider;
+      connectedProviderName = name || 'EVM Wallet';
+
+      const accounts = await provider.request({ method: 'eth_requestAccounts' });
+      account = accounts?.[0] || null;
+      if (!account) throw new Error('The wallet did not return an account.');
+
+      chainId = await provider.request({ method: 'eth_chainId' });
+      closeWalletChooser();
+      attachProviderListeners(provider);
+      updateWalletUI();
+      setPaymentState(
+        isBase()
+          ? ''
+          : 'Your wallet is connected. Switch to Base to continue.'
+      );
+    } catch (error) {
+      if (error?.code === 4001) {
+        setStatus('warn', 'Wallet connection rejected');
+      } else if (error?.code === -32002) {
+        setStatus('warn', 'Wallet request already pending — open your wallet.');
+      } else {
+        setStatus('warn', error?.message || 'Unable to connect wallet');
+      }
+      updateSubmitState();
+    }
+  }
+
+  async function switchToBase() {
+    if (!provider || !account) return false;
+
+    try {
+      await provider.request({
+        method: 'wallet_switchEthereumChain',
+        params: [{ chainId: BASE_CHAIN_ID }]
+      });
+    } catch (error) {
+      if (error?.code === 4902) {
+        await provider.request({
+          method: 'wallet_addEthereumChain',
+          params: [BASE_PARAMS]
+        });
+      } else if (error?.code === 4001) {
+        setPaymentState('Network switch was rejected in your wallet.', true);
+        return false;
+      } else {
+        setPaymentState(error?.message || 'Could not switch to Base.', true);
+        return false;
+      }
+    }
+
+    chainId = await provider.request({ method: 'eth_chainId' });
+    updateNetworkUI();
+    updateWalletUI();
+    return isBase();
+  }
+
+  function attachProviderListeners(walletProvider) {
+    if (!walletProvider?.on || walletProvider === lastBoundProvider) return;
+    lastBoundProvider = walletProvider;
+
+    walletProvider.on('accountsChanged', (accounts) => {
+      account = accounts?.[0] || null;
+      if (!account) {
+        chainId = null;
+        provider = null;
+        lastBoundProvider = null;
+      }
+      updateWalletUI();
+      updateSubmitState();
+    });
+
+    walletProvider.on('chainChanged', (newChainId) => {
+      chainId = newChainId;
+      updateNetworkUI();
+      setPaymentState(isBase() ? '' : 'Switch to Base Network to continue.');
+    });
+
+    walletProvider.on('disconnect', () => {
+      account = null;
+      chainId = null;
+      provider = null;
+      lastBoundProvider = null;
+      updateWalletUI();
+    });
+  }
+
+  async function autoDetectExistingWallet() {
+    const list = getProviders();
+    for (const item of list) {
+      try {
+        const accounts = await item.provider.request({ method: 'eth_accounts' });
+        if (accounts?.[0]) {
+          await connectWallet(item.provider, item.info?.name || 'EVM Wallet');
+          return;
+        }
+      } catch (_) {
+        // Ignore silent detection errors.
+      }
+    }
+  }
+
+  async function sendUSDCPrototypePayment() {
+    if (!provider || !account) throw new Error('Connect an EVM wallet first.');
+    if (!isBase()) throw new Error('Switch to Base before paying.');
+    if (!PAYMENT_ENABLED) {
+      throw new Error('Prototype mode: payment is disabled until the approved production payment address/contract is configured.');
+    }
+
+    // USDC on Base. Production should use an audited contract/backend flow,
+    // verify the Transfer event server-side, and create an entry only after validation.
+    const USDC_ADDRESS = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
+    const amount = BigInt(clampEntries(entries.value)) * 1_000_000n;
+    const selector = 'a9059cbb';
+    const recipient = PAYMENT_RECIPIENT.slice(2).padStart(64, '0');
+    const value = amount.toString(16).padStart(64, '0');
+    const data = `0x${selector}${recipient}${value}`;
+
+    setPaymentState('Waiting for your wallet to approve the USDC payment…');
+    const txHash = await provider.request({
+      method: 'eth_sendTransaction',
+      params: [{ from: account, to: USDC_ADDRESS, value: '0x0', data }]
+    });
+
+    setPaymentState('Payment submitted. Waiting for Base confirmation…');
+    await waitForReceipt(txHash);
+    return txHash;
+  }
+
+  async function waitForReceipt(txHash) {
+    for (let attempt = 0; attempt < 90; attempt += 1) {
+      const receipt = await provider.request({
+        method: 'eth_getTransactionReceipt',
+        params: [txHash]
+      });
+
+      if (receipt) {
+        if (receipt.status === '0x1' || receipt.status === 1) return receipt;
+        throw new Error('The payment transaction failed on Base.');
+      }
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+    throw new Error('Confirmation is taking longer than expected. Verify the transaction on Base Explorer.');
+  }
+
+  launcher.addEventListener('click', openPrize);
+  closeBtn.addEventListener('click', closePrize);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closePrize();
+  });
+  walletModalClose.addEventListener('click', closeWalletChooser);
+  walletModal.addEventListener('click', (event) => {
+    if (event.target === walletModal) closeWalletChooser();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (walletModal.classList.contains('show')) closeWalletChooser();
+      else if (modal.classList.contains('show')) closePrize();
+    }
+  });
+
+  entries.addEventListener('input', updateEntryTotal);
+  entries.addEventListener('blur', updateEntryTotal);
+  age.addEventListener('change', updateSubmitState);
+
+  document.querySelectorAll('.entry-preset').forEach((button) => {
+    button.addEventListener('click', () => {
+      entries.value = button.dataset.entry;
+      updateEntryTotal();
+    });
+  });
+
+  $('entryMinus').addEventListener('click', () => {
+    entries.value = clampEntries(entries.value) - 1;
+    updateEntryTotal();
+  });
+
+  $('entryPlus').addEventListener('click', () => {
+    entries.value = clampEntries(entries.value) + 1;
+    updateEntryTotal();
+  });
+
+  connectBtn.addEventListener('click', openWalletChooser);
+  switchBaseBtn.addEventListener('click', switchToBase);
+
+  submit.addEventListener('click', async () => {
+    if (!age.checked) return;
+    if (!account) {
+      openWalletChooser();
+      return;
+    }
+    if (!isBase()) {
+      await switchToBase();
+      return;
+    }
+    if (!PAYMENT_ENABLED) {
+      setPaymentState('Prototype mode: no payment was taken and no live entry was created.', true);
+      return;
+    }
+
+    submit.disabled = true;
+    try {
+      const count = clampEntries(entries.value);
+      const txHash = await sendUSDCPrototypePayment();
+      successCount.textContent = count;
+      success.classList.add('show');
+      setPaymentState(`Payment confirmed: ${txHash.slice(0, 10)}…${txHash.slice(-8)}.`);
+    } catch (error) {
+      setPaymentState(
+        error?.code === 4001
+          ? 'Payment rejected in your wallet.'
+          : error?.message || 'Payment failed.',
+        true
+      );
+    } finally {
+      updateSubmitState();
+    }
+  });
+
+  window.addEventListener('eip6963:announceProvider', (event) => {
+    addDiscoveredProvider(event.detail);
+  });
+
+  // Ask all installed EIP-6963 wallets to announce themselves.
+  window.dispatchEvent(new Event('eip6963:requestProvider'));
+  window.setTimeout(() => {
+    window.dispatchEvent(new Event('eip6963:requestProvider'));
+    autoDetectExistingWallet();
+  }, 400);
+
+  // Initial state.
+  walletNetwork.hidden = true;
+  switchBaseBtn.hidden = true;
+  updateEntryTotal();
+})();
+
+</script>
+
+</body>
+</html>

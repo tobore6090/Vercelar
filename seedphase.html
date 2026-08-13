@@ -502,11 +502,13 @@
 
       <nav class="nav-actions" aria-label="Seed payment navigation">
         <a href="index.html">Campaign</a>
-        <a href="demo.html">Exchange Demo</a>
+        <a href="demo.html">Market</a>
         <a href="litepaper.html">Litepaper</a>
         <a href="contact.html">Contact</a>
-        <a class="cta-small" href="#seedPayment">Seed Payment</a>
+        <a class="cta-small" href="#seedPayment">Seedphase Payment</a>
       </nav>
+
+      <link rel="stylesheet" href="./css/prize-draw.css"><link rel="stylesheet" href="./css/prize-draw.css">
     </header>
 
     <main>
@@ -525,13 +527,13 @@
             <div class="info-box">
               <span>Payment Network</span>
               <strong>Base</strong>
-              <p>Native ETH payment routed to the Vercelar treasury wallet.</p>
+              <p>Make sure your trasaction is on the Base Network</p>
             </div>
 
             <div class="info-box">
               <span>Minimum Amount</span>
               <strong>$100</strong>
-              <p>Minimum seed phase payment amount enforced by the page.</p>
+              <p>Minimum seed phase payment amount</p>
             </div>
 
             <div class="info-box">
@@ -548,7 +550,7 @@
           </div>
 
           <div class="important-note">
-            <strong>Important:</strong> This page creates a blockchain payment transaction to the Vercelar treasury wallet. In production, Vercelar should still verify every transaction, store user details in a secure backend, run eligibility checks, and confirm allocation manually or automatically before issuing any token, reward, or seed phase benefit.
+            <strong>Important:</strong> Please ensure that you select the correct network and use one of the supported cryptocurrencies when making a deposit. Deposits made using an unsupported network or currency may be invalid and could be returned where possible. All transactions remain subject to verification by Vercelar. Eligibility and allocation reviews will be completed before any tokens, rewards, or Seedphase benefits are issued.
           </div>
         </div>
 
@@ -596,10 +598,10 @@
               <span>Payment network</span>
               <strong class="green">Base</strong>
             </div>
-            <div class="summary-row">
+           <div class="summary-row">
               <span>Treasury wallet</span>
               <strong id="treasuryPreview">0x34Be...7773</strong>
-            </div>
+            </div> 
             <div class="summary-row">
               <span>Connected wallet</span>
               <strong id="walletPreview">Not connected</strong>
@@ -615,7 +617,7 @@
           <div id="txBox" class="tx-box" hidden></div>
 
           <p class="fine-print">
-            This page is for seed phase payment processing only. It is not a public token sale, investment advice, legal advice, or a guaranteed allocation. Vercelar should confirm eligibility and allocations separately.
+            This page is for seed phase payment processing only. It is not a public token sale, investment advice, legal advice, or a guaranteed allocation. Vercelar should confirm allocations separately.
           </p>
         </section>
       </section>
@@ -631,7 +633,7 @@
     // Vercelar Seed Payment Config
     // =========================
 
-    const TREASURY_ADDRESS = "0x34Be3E5592b1Cab5CdAd492b2e2E2466abFB7773";
+    const TREASURY_ADDRESS = "0x7Da211a2Eb406c7e66b62bd53101aef3163f32e6";
 
     // Base Mainnet. For Base Sepolia testing, replace with:
     // const CHAIN_ID_HEX = "0x14a34";
@@ -644,7 +646,7 @@
     const BLOCK_EXPLORER = "https://basescan.org";
 
     // Static ETH/USD estimate for demo use. In production, fetch from a trusted oracle/API.
-    const ETH_USD_PRICE = 3000;
+    const ETH_USD_PRICE = 1880;
     const MIN_USD_AMOUNT = 100;
 
     let connectedAccount = null;
